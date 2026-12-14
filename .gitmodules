@@ -1,0 +1,4 @@
+[submodule "TheAssetEditor"]
+	path = TheAssetEditor
+	url = https://github.com/donkeyProgramming/TheAssetEditor.git
+	shallow = true

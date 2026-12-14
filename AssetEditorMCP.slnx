@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="AssetEditorMCP.Server/AssetEditorMCP.Server.csproj" />
+  <Project Path="Editors.AssetEditorMCP/Editors.AssetEditorMCP.csproj" />
+  <Project Path="Test.AssetEditorMCP/Test.AssetEditorMCP.csproj" />
+</Solution>

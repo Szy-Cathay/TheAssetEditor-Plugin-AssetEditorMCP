@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+.vs/
+.local/
+DevPlugins/
+packages/
+TestResults/
+*.user
+/PROGRESS.md

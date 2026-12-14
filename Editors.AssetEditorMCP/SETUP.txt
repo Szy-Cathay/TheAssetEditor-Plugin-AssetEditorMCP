@@ -1,0 +1,137 @@
+AssetEditorMCP  |  Local MCP over stdio
+
+1. In AssetEditor, open Settings > Plugin settings > AssetEditorMCP.
+   Allow local reads and save. The plugin starts with access off on a normal install.
+   Enable UI or write access only when needed. Changes apply to the next tool call.
+   By default clients running under your Windows account share these permissions.
+   Clients can send tool results and assets to their AI providers. Use trusted clients only.
+2. For individual access, require keys and add each client by name. Choose the allowed
+   actions for each one. Global UI and write permissions remain the upper limit.
+   Choose the matching format and copy the configuration BEFORE saving settings.
+   It contains a private key in ASSETEDITOR_MCP_CLIENT_KEY. Keep it out of chat,
+   shared project settings and version control. Only the digest is saved in AE.
+   Disable a client and save to block its next request. Replace lost keys and reconnect.
+   Recent calls shows the last 50 dispatches in this AE process, without asset contents.
+   Merge the entry into your client's existing settings. Keep other servers intact.
+   JSON clients using mcpServers include Claude Desktop and Gemini CLI.
+   VS Code uses the servers object in mcp.json. Codex uses config.toml.
+3. Reconnect and run ae_status, then ae_list_packs. With multiple running AE instances
+   set ASSETEDITOR_MCP_PID on the client-launched server to the intended AE process ID.
+   Up to four requests can connect at once. Editor calls run one at a time.
+   On a timeout or write conflict, read the target again before retrying.
+4. Use ae_get_capabilities and ae_editor_capabilities before opening a tab.
+   ae_open_editor creates a built-in Tools menu tab. ae_open_asset opens a file.
+   Check ae_editor_state before ae_close_tab. Closing requires UI access, confirm=true
+   and an unchanged, clean tab created by this stdio session. Close untracked tabs in AE.
+5. In Kitbash, read ae_kitbash_geometry before editing vertices or faces. Pass its
+   sourceSha256, review the plan, then repeat with confirm=true and the planSha256
+   as expectedSha256. Use the original undoId for undo and redo in the same session.
+   These edits affect the tab only. Save a new copy separately.
+6. For a four-angle PNG use multiView=true with ae_kitbash_preview or ae_vmd_preview.
+   To measure changes, repeat with the same size and angles, pass the earlier previewId
+   as compareTo and omit center and distance. Compare within the same session and tab.
+7. Use ae_texture_preview for PNG and DDS assets without opening an editor.
+   ae_texture_convert writes a new PNG or uncompressed BGRA8 DDS after plan review
+   and confirmation. It uses the top mip only. Check game format requirements separately.
+8. With AE's built-in glTF plugin enabled, ae_gltf_export writes a NEW .glb in the
+   exchange folder. Edit the static mesh externally and save a self-contained .glb.
+   Use ae_gltf_inspect, then ae_gltf_import for a new single-LOD RMV2. Review each plan
+   before confirming. No textures, material bindings, skin weights or animations transfer.
+9. For batches use ae_project_copy. Keep the receipt and manifestSha256 before confirming.
+   It skips matching files and blocks conflicts. After interruption check ae_project_verify
+   against the receipt, then replan with resumeSha256 set to the original manifestSha256.
+10. Use ae_animation_sample for local bone tracks. ae_animation_trim uses inclusive global
+    frames and keeps at least two per retained part. Use ae_animpack_entries to find a
+    child by index and sourceSha256, then ae_animpack_edit to extract, replace or remove it.
+    Both editing tools require a reviewed plan and save only new files.
+11. Inspect bind poses and inverse matrices with ae_skeleton_inspect. ae_skeleton_edit
+    creates a new skeleton pair. Verify its receipt after interruption. For a Kitbash
+    mesh use ae_kitbash_skin and ae_kitbash_set_weights. Weight edits are undoable.
+12. Check retargetPluginLoaded and riderPluginLoaded in ae_get_capabilities. With the
+    matching built-in editor enabled, ae_animation_retarget transfers a clip between
+    skeletons. ae_animation_rider converts mount-relative and synchronized motion.
+    Both require a reviewed plan. Check the new clip and slot assignments separately.
+13. With the built-in VFX editor enabled, use ae_vfx_inspect to review effective fields,
+    then ae_vfx_edit to create a new effect XML. Check before/after at all three tiers.
+14. Use ae_bmd_inspect and ae_bmd_move for object placement in a new prefab or map.
+    Use ae_csc_inspect and ae_csc_edit for composite scene duration and focus.
+    Verify the new copy. Editing the duration does not rescale animation tracks.
+15. Use ae_audio_inspect and ae_audio_convert for short PCM16 WAV and Wwise V132
+    WEM clips. Use ae_soundbank_inspect and ae_soundbank_extract for embedded media.
+    Conversion does not preserve loop or cue metadata. No automatic playback.
+16. Use ae_workflow_run to stage 1-12 operations. Each step has tool, packId,
+    path, sourceSha256, targetPath and optional operation-specific options.
+    A link_csc step can point a prefab at a new scene from ae_csc_edit.
+    Check the plan before confirming. Verify the receipt after an interruption.
+    Use ae_workflow_inspect for the whole project, then ae_workflow_build with
+    its complete receipt and a fresh .pack name. A build needs exchange access.
+
+For manual setup use the absolute path to server\AssetEditorMCP.Server.exe as the
+command, without arguments. The client starts it. It requires the x64 .NET 10
+runtime. No Codex, Python or Node installation is needed for the plugin itself.
+Run the server with --config json, --config vscode or --config codex only to print a
+shared configuration without keys. Never put these arguments in the client's launch command.
+
+For import and export, select a dedicated existing local exchange directory.
+Saving files in a folder project writes to disk immediately. Review any write
+plan before confirming. Do not retry a timed-out write before checking AE.
+To update or remove the plugin, disconnect clients and stop their server processes
+first. Use AssetEditor's plugin manager and restart AE. Remove unused client entries.
+
+简体中文
+
+1. 在 AssetEditor 的“设置 → 插件设置 → AssetEditorMCP”中开启读取并保存。
+   普通安装默认关闭访问，按需开启界面控制和写入权限。保存后下一次调用生效。
+   默认同一 Windows 账户的客户端共享授权。客户端可能把资产传给 AI 服务商，请仅信任必要的客户端。
+2. 可勾选“要求每个客户端使用独立密钥”，逐个添加并分配权限。全局界面和写入权限是上限。
+   保存前按所需格式复制配置，合并到现有客户端配置，保留其他服务。独立模式下配置中含有
+   ASSETEDITOR_MCP_CLIENT_KEY。请勿发到聊天或写入共享工程。AE 只保存密钥摘要。
+   停用并保存后，下一次调用即被拒绝。丢失密钥时重新生成并更新配置，再重连。
+   “最近调用”列出本次 AE 进程最近 50 条调用，不含资产内容。
+   共享模式也可直接指定 server\AssetEditorMCP.Server.exe 的绝对路径，启动参数留空。
+3. 重新连接后调用 ae_status 和 ae_list_packs。多开时在服务端环境变量
+   ASSETEDITOR_MCP_PID 指定目标 AssetEditor 的进程编号。
+4. 先用 ae_get_capabilities 和 ae_editor_capabilities 查询可用入口。
+   ae_open_editor 从内置工具菜单新建标签，ae_open_asset 用文件打开。
+   先看 ae_editor_state 的 canClose。ae_close_tab 需要界面权限和 confirm=true，
+   只关闭本次服务创建、未换文件且确认无改动的标签。未报告改动状态的标签请在 AE 中关闭。
+5. 编辑 Kitbash 顶点或面前，先用 ae_kitbash_geometry 获取编号和 sourceSha256。
+   核对预检结果后，用相同参数加 confirm=true 和 expectedSha256=planSha256 确认。
+   在同一会话中用原 undoId 撤销和重做。改动留在标签中，需要单独另存。
+6. ae_kitbash_preview 和 ae_vmd_preview 支持 multiView=true，一张图显示四个角度。
+   在同一会话和标签中保持尺寸和角度，把上次的 previewId 传给 compareTo，
+   省略 center 和 distance 即可沿用原机位，分别查看各角度的画面差异。
+7. ae_texture_preview 可直接查看包中的 PNG 和 DDS 及单独通道。
+   ae_texture_convert 预检确认后写入新的 PNG 或未压缩 BGRA8 DDS，只保留最大一级。
+   游戏所需的压缩格式和多级贴图请另行核对。
+8. 启用 AE 内置 glTF 插件后，用 ae_gltf_export 在交换目录创建静态 GLB。
+   外部编辑后保存为独立 GLB，用 ae_gltf_inspect 检查，再用 ae_gltf_import 新建单级 RMV2。
+   导入和导出均需预检确认。材质绑定、贴图、蒙皮权重和动画不参与转换。
+9. 用 ae_project_copy 预检批量复制。保留 receipt 和 manifestSha256，核对冲突后再确认。
+   中断后用 ae_project_verify 核验 receipt，再把原 manifestSha256 传给 resumeSha256
+   重新预检，只需补齐缺失文件。已有内容不同会阻止执行。
+10. 用 ae_animation_sample 查看骨骼局部通道。ae_animation_trim 按全局首尾帧裁剪，
+    包含两端，每个保留片段至少两帧。用 ae_animpack_entries 查询条目索引与源摘要，
+    再用 ae_animpack_edit 提取、替换或移除条目。两种写入都需预检确认，只创建新文件。
+11. 用 ae_skeleton_inspect 检查骨架及逆矩阵，用 ae_skeleton_edit 另存成对文件。
+    如果中断，请核对清单。Kitbash 蒙皮可用 ae_kitbash_skin 查询，使用
+    ae_kitbash_set_weights 改动指定顶点权重，再按需撤销。
+12. 在 ae_get_capabilities 中检查 retargetPluginLoaded 和 riderPluginLoaded。
+    启用相应内置插件后，ae_animation_retarget 可重定向动作，ae_animation_rider
+    可在挂接与同步骑乘模式间转换。都需核对计划再确认，动作槽位请另行核对。
+13. 启用内置特效编辑器后，使用 ae_vfx_inspect 查询生效参数，ae_vfx_edit
+    预检另存特效 XML。核对三个画质等级的修改前后数值，再确认执行。
+14. 用 ae_bmd_inspect 与 ae_bmd_move 查询物体和调整位置。用 ae_csc_inspect
+    与 ae_csc_edit 查询复合场景和调整总时长、焦点。均另存副本，不重排轨道。
+15. 用 ae_audio_inspect 与 ae_audio_convert 检查和转换短 WAV 和 WEM 音频。
+    用 ae_soundbank_inspect 和 ae_soundbank_extract 查询和提取内嵌媒体。
+    转换不保留循环和标记，不会自动播放。
+16. 用 ae_workflow_run 预检 1 至 12 步。每步含 tool、packId、path、
+    sourceSha256、targetPath 和可选的 options。link_csc 可让预制件副本
+    指向本批次生成的新场景。复核后确认执行，中断时按清单核验。
+    用 ae_workflow_inspect 清点整个工程，再用完整清单和新文件名调用
+    ae_workflow_build。构建需要写入和交换目录权限。
+
+导入和导出请使用已存在的本机专用交换目录。文件夹工程的写入立即生效。
+写入超时请先检查 AE 状态。更新或卸载前断开客户端并停止相应服务进程，
+然后使用 AE 的插件管理功能并重启 AE。卸载后可移除客户端中的配置条目。

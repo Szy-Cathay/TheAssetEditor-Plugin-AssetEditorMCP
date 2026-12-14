@@ -1,0 +1,27 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the selected version tag and its provenance
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  plugin:
+    # The pinned workflow restricts the build to read access. Its separate release
+    # job only runs for tags. Never pass a tag unless a maintainer opts in.
+    if: github.ref_type != 'tag' || (github.event_name == 'workflow_dispatch' && inputs.publish && startsWith(github.ref_name, 'v'))
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    uses: TheAssetEditorGroup/TheAssetEditor-Plugins/.github/workflows/build-plugin.yml@b86c2cfc313e0678e97a37e512a30cb796136851 # v1.0.0

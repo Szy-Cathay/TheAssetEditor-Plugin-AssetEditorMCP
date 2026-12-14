@@ -1,0 +1,78 @@
+<UserControl x:Class="AssetEditorMCP.McpSettingsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:loc="clr-namespace:Shared.Ui.Common;assembly=Shared.Ui">
+    <StackPanel Margin="8,0,8,8">
+        <TextBlock Text="{loc:Loc AssetEditorMCP.Access}" FontWeight="SemiBold" FontSize="16"/>
+        <TextBlock Text="{loc:Loc AssetEditorMCP.Scope}" Margin="0,5,0,10" TextWrapping="Wrap"/>
+        <TextBlock x:Name="OverrideNotice" Visibility="Collapsed" Margin="0,0,0,8" FontWeight="SemiBold"
+                   Text="{loc:Loc AssetEditorMCP.Override}" TextWrapping="Wrap"/>
+        <StackPanel x:Name="Permissions">
+            <CheckBox x:Name="EnabledGrant" IsChecked="{Binding Enabled, Mode=TwoWay}">
+                <TextBlock Text="{loc:Loc AssetEditorMCP.Enable}" TextWrapping="Wrap" FontWeight="SemiBold"/>
+            </CheckBox>
+            <StackPanel Margin="22,6,0,0" IsEnabled="{Binding IsChecked, ElementName=EnabledGrant}">
+                <CheckBox IsChecked="{Binding AllowUi, Mode=TwoWay}" Margin="0,0,0,5">
+                    <TextBlock Text="{loc:Loc AssetEditorMCP.Ui}" TextWrapping="Wrap"/>
+                </CheckBox>
+                <CheckBox IsChecked="{Binding AllowWrite, Mode=TwoWay}">
+                    <TextBlock Text="{loc:Loc AssetEditorMCP.Write}" TextWrapping="Wrap"/>
+                </CheckBox>
+                <TextBlock Text="{loc:Loc AssetEditorMCP.Folder}" TextWrapping="Wrap" Margin="0,9,0,4"/>
+                <TextBox x:Name="Exchange" Text="{Binding ExchangeFolder, UpdateSourceTrigger=PropertyChanged}"
+                         Padding="5,3" HorizontalScrollBarVisibility="Auto" AutomationProperties.Name="{loc:Loc AssetEditorMCP.Folder}"/>
+                <CheckBox x:Name="RequireKey" Margin="0,10,0,0" IsChecked="{Binding RequireClientKey, Mode=TwoWay}"
+                          Checked="AccessChanged" Unchecked="AccessChanged">
+                    <TextBlock Text="{loc:Loc AssetEditorMCP.Individual}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                </CheckBox>
+                <StackPanel x:Name="ClientPanel" Visibility="Collapsed">
+                    <TextBlock Text="{loc:Loc AssetEditorMCP.IndividualHint}" TextWrapping="Wrap" Margin="0,4,0,6"/>
+                    <TextBlock Text="{loc:Loc AssetEditorMCP.ClientName}" TextWrapping="Wrap"/>
+                    <DockPanel Margin="0,3,0,6">
+                        <Button x:Name="AddClient" DockPanel.Dock="Right" Padding="10,3" Margin="8,0,0,0"
+                                Content="{loc:Loc AssetEditorMCP.Add}" Click="AddProfile"/>
+                        <TextBox x:Name="NewName" MaxLength="40" Padding="5,3" AutomationProperties.Name="{loc:Loc AssetEditorMCP.ClientName}"/>
+                    </DockPanel>
+                    <ComboBox x:Name="ClientPicker" ItemsSource="{Binding Clients}" DisplayMemberPath="Name"
+                              SelectionChanged="ProfileChanged" AutomationProperties.Name="{loc:Loc AssetEditorMCP.Individual}"/>
+                    <StackPanel x:Name="Profile" DataContext="{Binding SelectedItem, ElementName=ClientPicker}" Visibility="Collapsed">
+                        <WrapPanel Margin="0,7,0,2">
+                            <CheckBox Margin="0,0,14,5" Content="{loc:Loc AssetEditorMCP.Active}" IsChecked="{Binding Enabled}"/>
+                            <CheckBox x:Name="ProfileUi" Margin="0,0,14,5" Content="{loc:Loc AssetEditorMCP.UiGrant}" IsChecked="{Binding AllowUi}"/>
+                            <CheckBox Margin="0,0,14,5" Content="{loc:Loc AssetEditorMCP.WriteGrant}" IsChecked="{Binding AllowWrite}"/>
+                            <CheckBox Margin="0,0,0,5" Content="{loc:Loc AssetEditorMCP.ExchangeGrant}" IsChecked="{Binding AllowExchange}"/>
+                        </WrapPanel>
+                        <WrapPanel>
+                            <Button x:Name="RenewClient" Content="{loc:Loc AssetEditorMCP.Renew}" Padding="9,3" Margin="0,0,8,0" Click="RenewProfile"/>
+                            <Button x:Name="RemoveClient" Content="{loc:Loc AssetEditorMCP.Remove}" Padding="9,3" Click="RemoveProfile"/>
+                        </WrapPanel>
+                    </StackPanel>
+                    <TextBlock x:Name="ProfileFeedback" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+        <Separator Margin="0,15,0,10"/>
+        <TextBlock Text="{loc:Loc AssetEditorMCP.Client}" FontWeight="SemiBold" FontSize="16"/>
+        <TextBlock Text="{loc:Loc AssetEditorMCP.Hint}" TextWrapping="Wrap" Margin="0,4,0,9"/>
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <ComboBox x:Name="Format" SelectionChanged="FormatChanged" AutomationProperties.Name="{loc:Loc AssetEditorMCP.Client}">
+                <ComboBoxItem Content="JSON · mcpServers" Tag="json"/>
+                <ComboBoxItem Content="VS Code · mcp.json" Tag="vscode"/>
+                <ComboBoxItem Content="Codex · config.toml" Tag="codex"/>
+            </ComboBox>
+            <Button x:Name="CopyButton" Grid.Column="1" Margin="8,0,0,0" Padding="12,4" Content="{loc:Loc AssetEditorMCP.Copy}" Click="Copy"/>
+        </Grid>
+        <TextBox x:Name="Snippet" IsReadOnly="True" Padding="7" Margin="0,7,0,0" FontFamily="Consolas"
+                 TextWrapping="Wrap" AutomationProperties.Name="{loc:Loc AssetEditorMCP.Client}" />
+        <TextBlock x:Name="Result" Margin="0,5,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        <Expander x:Name="Activity" Header="{loc:Loc AssetEditorMCP.History}" Expanded="RefreshHistory" Margin="0,5,0,0">
+            <StackPanel Margin="0,6,0,0">
+                <TextBlock Text="{loc:Loc AssetEditorMCP.HistoryHint}" TextWrapping="Wrap"/>
+                <Button Content="{loc:Loc AssetEditorMCP.Refresh}" Click="RefreshHistory" HorizontalAlignment="Left" Margin="0,6" Padding="10,3"/>
+                <TextBox x:Name="Entries" IsReadOnly="True" TextWrapping="Wrap" Padding="5" MaxHeight="150" VerticalScrollBarVisibility="Auto"
+                         AutomationProperties.Name="{loc:Loc AssetEditorMCP.History}"/>
+            </StackPanel>
+        </Expander>
+    </StackPanel>
+</UserControl>

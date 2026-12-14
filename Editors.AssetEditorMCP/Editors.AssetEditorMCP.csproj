@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <UseWPF>true</UseWPF>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <PluginId>asset-editor-mcp</PluginId>
+    <PluginName>AssetEditorMCP</PluginName>
+    <PluginDescription>Connect local MCP clients over stdio to inspect assets, manage editor tabs, preview variants and work with Kitbash and packs. Enable access in Plugin settings. Optionally assign individual client keys and permissions. Clients may send returned data to their AI provider.</PluginDescription>
+    <PluginHelpPage>SETUP.txt</PluginHelpPage>
+    <PluginAuthor>Szy-Cathay</PluginAuthor>
+    <AssetEditorBuiltInPlugin>false</AssetEditorBuiltInPlugin>
+    <CopyToDevPlugins>false</CopyToDevPlugins>
+    <OutputPath>$(PluginFolder)</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <Import Project="$(AeRoot)Editors\Plugin.props" />
+  <ItemGroup>
+    <ProjectReference Include="$(AeRoot)Shared\SharedCore\Shared.Core\Shared.Core.csproj" />
+    <ProjectReference Include="$(AeRoot)Shared\SharedUI\Shared.Ui\Shared.Ui.csproj" />
+    <ProjectReference Include="$(AeRoot)Shared\GameFiles\Shared.GameFormats.csproj" />
+    <ProjectReference Include="$(AeRoot)GameWorld\GameWorldCore\GameWorld.Core\GameWorld.Core.csproj" />
+    <ProjectReference Include="..\AssetEditorMCP.Server\AssetEditorMCP.Server.csproj" ReferenceOutputAssembly="false" AdditionalProperties="" />
+    <Compile Include="..\Protocol.cs" />
+    <Compile Include="..\ClientConfiguration.cs" />
+    <None Update="SETUP.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

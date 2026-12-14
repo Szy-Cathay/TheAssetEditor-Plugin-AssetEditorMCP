@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <OutputPath>$(PluginFolder)server\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol.Core" Version="2.4.1" />
+    <Compile Include="..\Protocol.cs" />
+    <Compile Include="..\ClientConfiguration.cs" />
+    <None Update="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(NuGetPackageRoot)microsoft.extensions.logging.abstractions\10.0.14\THIRD-PARTY-NOTICES.TXT"
+          Link="Microsoft-ThirdPartyNotices.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
