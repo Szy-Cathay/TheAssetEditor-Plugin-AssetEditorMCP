@@ -1,6 +1,6 @@
 # AssetEditorMCP 兼容性与覆盖范围
 
-适用版本 `2.0.0`。基线为 [AE master 的 49ce16c](https://github.com/donkeyProgramming/TheAssetEditor/commit/49ce16c906d1cc1ccfe0048ea75c7fb009d1f948)。工具是否可用还取决于宿主实际注册的接口、当前工程和客户端授权。
+适用版本 `2.0.1`。基线为 [AssetEditor v0.80](https://github.com/donkeyProgramming/TheAssetEditor/releases/tag/v0.80) 的 [c4e82b8](https://github.com/donkeyProgramming/TheAssetEditor/commit/c4e82b8c1e552ff5e7cadd789fe5c1e48e2cbfbd)。工具是否可用还取决于宿主实际注册的接口、当前工程和客户端授权。
 
 ## 客户端和协议
 
@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | [Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk) 2.3.0 | JSON | 实际握手，工具发现、错误返回、中文读写和 PNG 哈希验证通过 |
 | [TypeScript MCP SDK](https://github.com/modelcontextprotocol/typescript-sdk) 1.32.2 | 读取 VS Code 格式的启动参数 | 完成同组调用并验证图片。两款 SDK 使用不同密钥和服务进程连接同一个临时 AE 宿主，核验授权名称和跨会话关闭保护 |
-| Codex CLI | TOML | 隔离配置的 app-server 使用临时客户端密钥通过工具接口执行测试，未请求模型生成回复 |
+| Codex CLI | TOML | 在隔离的 `CODEX_HOME` 中用设置页生成的配置注册 stdio，通过临时 app-server 会话检查工具发现和只读调用，无模型请求 |
 | 独立 stdio 测试客户端 | 直接启动服务 | 覆盖 JSON-RPC、工具返回、权限与错误、模型编辑、打包和重新加载。4 个独立进程并发核对身份、只读限制和同一摘要的竞争写入 |
 | [Claude Desktop](https://modelcontextprotocol.io/docs/develop/connect-local-servers)、[Claude Code](https://code.claude.com/docs/en/mcp)、[Gemini CLI](https://geminicli.com/docs/tools/mcp-server/) | 在对应配置文件合并 `mcpServers.asseteditor` | 已提供标准 JSON 条目。尚未逐款运行 |
 | [VS Code](https://code.visualstudio.com/docs/agent-customization/mcp-servers) | `mcp.json` 的 `servers.asseteditor` | 已验证生成内容和命令路径。尚未在产品界面验收 |
@@ -38,13 +38,15 @@
 
 | 核对项 | 当前结论 |
 | --- | --- |
-| 宿主版本 | 开发源码标记为 `0.79.0`，具有插件接口。公开 [v0.79](https://github.com/donkeyProgramming/TheAssetEditor/releases/tag/v0.79) 缺少插件接口。请使用具备插件菜单的匹配构建 |
+| 宿主版本 | 官方 Windows 包 `AssetEditor_080.rar`，EXE 产品版本 `0.80.0+c4e82b8c1e552ff5e7cadd789fe5c1e48e2cbfbd`。根层清单的 `assetEditorVersion` 为 `0.80.0` |
 | 插件标识 | `asset-editor-mcp`、`Editors.AssetEditorMCP.dll`。已核对[内置标识表](https://github.com/TheAssetEditorGroup/TheAssetEditor-Plugins/blob/main/built-in.json)和社区目录 |
 | ZIP 布局 | 对照[目录校验器](https://github.com/TheAssetEditorGroup/TheAssetEditor-Plugins/blob/main/tools/plugin_list.py)。从 0.9.0 起，根层直接包含清单和入口 DLL。使用独立服务子目录，附本地中英文帮助和第三方声明。旧版带外层目录的 ZIP 仍可供 AE 本地安装测试 |
 | 安装与更新 | [安装回归](Test.AssetEditorMCP/MarketplaceTests.cs) 使用真实 `PluginListService`、`PluginInstaller` 和本地模拟下载。在临时目录拒绝损坏下载、验证从旧包升级、卸载、重新安装、加载及客户端调用。尚未访问线上目录执行用户安装 |
 | 构建与来源证明 | [仓库工作流](.github/workflows/build.yml) 引用[官方共享构建](https://github.com/TheAssetEditorGroup/TheAssetEditor-Plugins/blob/b86c2cfc313e0678e97a37e512a30cb796136851/.github/workflows/build-plugin.yml)。分支和 PR 用于检查。发布时选择匹配的 `vX.Y.Z` 标签并在手动工作流中启用 `publish` |
 | 源码和许可证 | [插件源码](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP) 采用 [MIT](LICENSE)。依赖采用各自许可，见[第三方声明](AssetEditorMCP.Server/THIRD-PARTY-NOTICES.txt) |
-| 正式收录 | [发布页](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases)提供带来源证明的 `asset-editor-mcp-X.Y.Z.zip` 及与包内一致的 `plugin.json`。首次收录需要[官方目录](https://github.com/TheAssetEditorGroup/TheAssetEditor-Plugins#add-your-plugin)合并 `plugins/asset-editor-mcp.json` 并刷新索引。在此之前可使用 AE 的“从文件安装” |
+| 正式收录 | [目录申请 #7](https://github.com/TheAssetEditorGroup/TheAssetEditor-Plugins/pull/7) 已合并。沿用原条目和 [2.0.0 发布记录](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.0.0)。本次 2.0.1 为本地候选，尚未发布 |
+
+v0.80 的[选版逻辑](https://github.com/donkeyProgramming/TheAssetEditor/blob/c4e82b8c1e552ff5e7cadd789fe5c1e48e2cbfbd/AssetEditor.Hosting/Plugins/PluginList.cs)优先选精确匹配宿主的最新版本。缺少匹配时，才会回退到面向较早宿主的版本。[浏览页](https://github.com/donkeyProgramming/TheAssetEditor/blob/c4e82b8c1e552ff5e7cadd789fe5c1e48e2cbfbd/AssetEditor/ViewModels/PluginBrowserViewModel.cs)仅在候选版本高于可管理的已装版本时提供更新。同 ID 的 2.0.1 与 2.0.0 同时列出时，v0.80 会选 2.0.1。开发目录挂载的版本由启动环境管理，市场无法更新或移除。切换前断开客户端并取消旧挂载。
 
 [离线核验](TECHNICAL.md#从源码构建)支持比较候选 SHA-256、独立清单与包内文件，检查插件和服务依赖清单的版本。本地核验不访问市场，也不生成发布来源证明。
 
@@ -89,7 +91,7 @@
 | `MusicDat_Editor` | 指定音乐 .dat | 缺少音乐脚本专用操作 |
 | `MusicProject_Editor` | .mproj | 缺少音乐工程专用操作 |
 
-补充核对了不注册编辑器的内置插件。`audio` 和 `game-file-reports` 提供报告菜单，`texture-import-export` 与 `gltf` 注册格式转换服务，`ipc` 处理外部打开请求。[TWUI](https://github.com/donkeyProgramming/TheAssetEditor/blob/49ce16c906d1cc1ccfe0048ea75c7fb009d1f948/Editors/TwuiEditor/Editor.Twui/TwuiPlugin.cs) 的图形编辑器仅在附加调试器时注册。当前提供菜单信息发现，不执行任意菜单、命令或脚本。只有 Kitbash 注册的视图模型实现 `IAcceptsImportedFile`，导入具体文件仍要通过宿主的 `CanImport` 检查。
+补充核对了不注册编辑器的内置插件。`audio` 和 `game-file-reports` 提供报告菜单，`texture-import-export` 与 `gltf` 注册格式转换服务，`ipc` 处理外部打开请求。[TWUI](https://github.com/donkeyProgramming/TheAssetEditor/blob/c4e82b8c1e552ff5e7cadd789fe5c1e48e2cbfbd/Editors/TwuiEditor/Editor.Twui/TwuiPlugin.cs) 的图形编辑器仅在附加调试器时注册。当前提供菜单信息发现，不执行任意菜单、命令或脚本。只有 Kitbash 注册的视图模型实现 `IAcceptsImportedFile`，导入具体文件仍要通过宿主的 `CanImport` 检查。
 
 ## 验证边界
 

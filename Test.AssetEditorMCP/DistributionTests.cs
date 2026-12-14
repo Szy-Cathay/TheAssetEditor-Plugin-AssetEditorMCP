@@ -33,7 +33,7 @@ public sealed partial class HostTests
     public void OfficialWorkflowPackagesOnlyTheApprovedFiles()
     {
         // The catalog workflow compresses this directory in its entirety.
-        var folder = Path.Combine(Root, "DevPlugins", "asset-editor-mcp");
+        var folder = BuildFolder;
         var fileList = File.ReadAllText(Path.Combine(Root, "scripts", "PluginFiles.psd1"));
         var expected = System.Text.RegularExpressions.Regex.Matches(fileList, "'([^']+)'")
             .Select(match => match.Groups[1].Value).ToArray();

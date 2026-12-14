@@ -34,8 +34,9 @@ namespace Test.AssetEditorMCP;
 public sealed partial class HostTests
 {
     private static readonly string Root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../.."));
-    private string Plugin = Environment.GetEnvironmentVariable("AE_MCP_TEST_FOLDER")
-        ?? Path.Combine(Root, "DevPlugins", "asset-editor-mcp");
+    private static readonly string BuildFolder = Path.Combine(
+        Environment.GetEnvironmentVariable("AE_MCP_DEV_PLUGINS") ?? Path.Combine(Root, "DevPlugins"), "asset-editor-mcp");
+    private string Plugin = Environment.GetEnvironmentVariable("AE_MCP_TEST_FOLDER") ?? BuildFolder;
     private readonly string exchange = Path.Combine(Root, ".local", Guid.NewGuid().ToString("N"));
     private Dispatcher ui = null!;
     private Thread thread = null!;

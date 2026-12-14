@@ -12,7 +12,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 if (!$AssetEditorExe) { $AssetEditorExe = Join-Path $root 'TheAssetEditor\AssetEditor\bin\Release\net10.0-windows\AssetEditor.exe' }
-if (!$PluginFolder) { $PluginFolder = Join-Path $root 'DevPlugins\asset-editor-mcp' }
+if (!$PluginFolder) { $PluginFolder = Join-Path ($env:AE_MCP_DEV_PLUGINS ?? (Join-Path $root 'DevPlugins')) 'asset-editor-mcp' }
 if (!$ExchangeFolder) { $ExchangeFolder = Join-Path $root '.local\Exchange' }
 $application = Get-Item -LiteralPath $AssetEditorExe
 $plugin = (Get-Item -LiteralPath $PluginFolder).FullName
@@ -24,7 +24,7 @@ if ($manifest.id -ne 'asset-editor-mcp' -or $version -ne $manifest.assetEditorVe
     throw 'AssetEditor and the plugin do not match. Check the build and plugin.json.'
 }
 $pending = Join-Path ([Environment]::GetFolderPath('UserProfile')) 'AssetEditor\PluginChanges\Pending'
-if ((Test-Path -LiteralPath $pending) -and (Get-ChildItem -LiteralPath $pending -File |
+if (!$CheckOnly -and (Test-Path -LiteralPath $pending) -and (Get-ChildItem -LiteralPath $pending -File |
     Where-Object Extension -In '.install','.remove')) {
     throw 'Pending plugin changes detected. Complete them in the normal AssetEditor installation first.'
 }

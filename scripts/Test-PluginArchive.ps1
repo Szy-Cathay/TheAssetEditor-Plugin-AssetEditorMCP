@@ -5,7 +5,8 @@ param(
     [Parameter(Mandatory)][string] $Archive,
     [ValidatePattern('^\d+\.\d+\.\d+$')][string] $ExpectedVersion,
     [ValidatePattern('^[a-fA-F0-9]{64}$')][string] $ExpectedSha256,
-    [string] $Manifest
+    [string] $Manifest,
+    [ValidatePattern('^\d+\.\d+\.\d+$')][string] $ExpectedAssetEditorVersion
 )
 $ErrorActionPreference = 'Stop'
 $allowed = (Import-PowerShellDataFile -LiteralPath (Join-Path $PSScriptRoot 'PluginFiles.psd1')).Files
@@ -45,6 +46,9 @@ try {
             throw 'Unexpected plugin identity, entry point, help page or version.'
         }
         if ($ExpectedVersion -and $ExpectedVersion -cne $plugin.version) { throw 'Unexpected plugin version.' }
+        if ($ExpectedAssetEditorVersion -and $ExpectedAssetEditorVersion -cne $plugin.assetEditorVersion) {
+            throw "Expected AssetEditor $ExpectedAssetEditorVersion, found $($plugin.assetEditorVersion)."
+        }
         if ($Manifest -and (Get-FileHash -LiteralPath $Manifest -Algorithm SHA256).Hash -ne $seen['plugin.json']) {
             throw 'Standalone manifest differs from plugin.json in the archive.'
         }

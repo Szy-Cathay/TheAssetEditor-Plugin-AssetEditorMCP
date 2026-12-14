@@ -12,7 +12,7 @@ assert.equal(type, 'stdio');
 assert.deepEqual(args, []);
 const { ASSETEDITOR_MCP_PID, ASSETEDITOR_MCP_CLIENT_KEY } = process.env;
 const transport = new StdioClientTransport({ command, args, env: { ASSETEDITOR_MCP_PID, ASSETEDITOR_MCP_CLIENT_KEY } });
-const client = new Client({ name: 'asseteditor-integration', version: '2.0.0' });
+const client = new Client({ name: 'asseteditor-integration', version: '2.0.1' });
 try {
     await client.connect(transport);
     assert.equal(client.getServerVersion().name, 'AssetEditorMCP');

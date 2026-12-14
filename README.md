@@ -1,16 +1,16 @@
 # AssetEditorMCP
 
-[English](README.en.md) · [下载插件](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/latest) · [客户端和市场兼容性](COMPATIBILITY.md) · [架构与工具清单](TECHNICAL.md) · [MIT 许可证](LICENSE)
+[English](README.en.md) · [历史发布](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases) · [客户端和市场兼容性](COMPATIBILITY.md) · [架构与工具清单](TECHNICAL.md) · [MIT 许可证](LICENSE)
 
 AssetEditor 的原生插件。支持 MCP 的智能体可以查询游戏资产、打开编辑器、编辑 Kitbash 网格与蒙皮、预览模型、处理动画、特效、场景和音频，并将多项改动组合成可复核的 Mod 工程。插件直接调用 AssetEditor 的服务，全程无需模拟键盘或鼠标。
 
-**2.0.0** 提供 80 个工具，适用于能在同一 Windows 账户下启动本机 stdio 服务的 MCP 客户端。插件自带服务程序，要求 Windows x64 和 .NET 10 运行时。使用时无需安装 Codex、Python 或 Node.js。仅接受远程 URL 的客户端无法直接连接。
+**2.0.1** 提供 80 个工具，适用于能在同一 Windows 账户下启动本机 stdio 服务的 MCP 客户端。插件自带服务程序，要求 Windows x64 和 .NET 10 运行时。使用时无需安装 Codex、Python 或 Node.js。仅接受远程 URL 的客户端无法直接连接。
 
-**先确认 AE 中有“设置 → 插件”。** 本版使用 [AE master 的 49ce16c](https://github.com/donkeyProgramming/TheAssetEditor/commit/49ce16c906d1cc1ccfe0048ea75c7fb009d1f948) 构建和测试。该提交内部版本仍为 `0.79.0`，公开发行的 v0.79 缺少插件接口。没有插件菜单时可按[构建说明](TECHNICAL.md#从源码构建)使用仓库固定的宿主版本。
+**本分支的 2.0.1 是 [AssetEditor v0.80](https://github.com/donkeyProgramming/TheAssetEditor/releases/tag/v0.80) 的本地测试候选。** 使用官方 Windows 包 `AssetEditor_080.rar`。插件 ID 沿用 `asset-editor-mcp`。[2.0.0](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.0.0) 面向内部版本为 `0.79.0` 的开发宿主。市场列出 2.0.1 后，已由 AE 管理的 2.0.0 可以在“浏览”中更新。
 
 ## 在 AE 中连接智能体
 
-1. 在 **设置 → 插件 → 浏览** 搜索 AssetEditorMCP。如果目录尚未显示，下载 [Release](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/latest) 中的 `asset-editor-mcp-2.0.0.zip`，用 **从文件安装** 直接选择 ZIP。请保留压缩包原样，避开 GitHub 自动生成的源码包。重启 AE 后打开 **设置 → 插件设置 → AssetEditorMCP**。也可使用下文的开发启动器，两种方式选其一。
+1. 在 **设置 → 插件 → 浏览 → 从文件安装** 选择完整的 2.0.1 候选 ZIP（[本机构建方法](TECHNICAL.md#从源码构建)），重启 AE，打开 **设置 → 插件设置 → AssetEditorMCP**。升级前保存工作并断开客户端。若 2.0.0 来自开发目录，先关闭 AE，取消该版本的 `ASSETEDITOR_PLUGIN_PATHS` 挂载，再从官方 EXE 启动。一次只加载一个版本。
 2. 普通安装默认关闭访问。勾选允许读取，按需开启界面控制、写入和专用交换目录。默认同一 Windows 账户下的客户端共享授权。需要限制各智能体能做的操作时，在首次保存前按下节启用独立密钥。客户端可能把资产内容发给 AI 服务商。请仅向可信客户端授权。
 3. 在同一设置页选格式并复制。合并到已有客户端配置，保留其他服务。支持 `mcpServers` 的客户端用 JSON，VS Code 的 `mcp.json` 选择 VS Code，Codex 的 `config.toml` 选择 Codex。也可以把命令设为插件目录下 `server\AssetEditorMCP.Server.exe` 的绝对路径，参数留空，传输方式选 stdio。
 4. 在 AE 中保存设置，重新连接客户端，先调用 `ae_status` 核对实例与权限，再调用 `ae_list_packs`。关闭读取授权并保存后，后续工具调用会被拒绝。正在执行的保存可能继续完成。插件不会写入任何客户端配置。

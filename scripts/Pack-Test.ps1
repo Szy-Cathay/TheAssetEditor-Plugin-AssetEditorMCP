@@ -1,11 +1,16 @@
 #requires -Version 7.0
 [CmdletBinding()]
-param([ValidatePattern('^[1-9][0-9]*$')][string] $Build = '1', [switch] $WithCodex, [switch] $CheckOnly)
+param(
+    [ValidatePattern('^[1-9][0-9]*$')][string] $Build = '1',
+    [switch] $WithCodex,
+    [switch] $CheckOnly,
+    [string] $PreviousArchive
+)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $root 'AssetEditorMCP.slnx'
 $test = Join-Path $root 'Test.AssetEditorMCP\Test.AssetEditorMCP.csproj'
-$source = Join-Path $root 'DevPlugins\asset-editor-mcp'
+$source = Join-Path ($env:AE_MCP_DEV_PLUGINS ?? (Join-Path $root 'DevPlugins')) 'asset-editor-mcp'
 $version = ([xml](Get-Content -LiteralPath (Join-Path $root 'Directory.Build.props') -Raw)).Project.PropertyGroup.Version
 $stage = Join-Path $root ('.local\package-' + [Guid]::NewGuid().ToString('N'))
 $dest = Join-Path $root "packages\test\AssetEditorMCP-$version-test.$Build.zip"
@@ -23,8 +28,9 @@ try {
         [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $file.FullName, $name)
     }
 } finally { $zip.Dispose() }
-$check = & (Join-Path $PSScriptRoot 'Test-PluginArchive.ps1') -Archive $archive -ExpectedVersion $version -Manifest (Join-Path $source 'plugin.json')
-Write-Output "Offline archive check passed for $($check.Id) $($check.Version), $($check.FileCount) files."
+$hostVersion = ([xml](Get-Content -LiteralPath (Join-Path $root 'TheAssetEditor\AssetEditor\AssetEditor.csproj') -Raw)).SelectSingleNode('/Project/PropertyGroup/Version').InnerText
+$check = & (Join-Path $PSScriptRoot 'Test-PluginArchive.ps1') -Archive $archive -ExpectedVersion $version -ExpectedAssetEditorVersion $hostVersion -Manifest (Join-Path $source 'plugin.json')
+Write-Output "Offline archive check passed for $($check.Id) $($check.Version), AssetEditor $($check.AssetEditorVersion), $($check.FileCount) files."
 $folder = Join-Path $stage 'extracted\asset-editor-mcp'
 [IO.Compression.ZipFile]::ExtractToDirectory($archive, $folder)
 foreach ($name in $files) {
@@ -46,7 +52,7 @@ try {
                 [pscustomobject]@{ Version = [version]$Matches[1]; Build = [int]$Matches[2]; Path = $_.FullName }
             }
         } | Sort-Object Version,Build -Descending | Select-Object -First 1
-    $env:AE_MCP_TEST_PREVIOUS = $previous.Path
+    $env:AE_MCP_TEST_PREVIOUS = if ($PreviousArchive) { (Get-Item -LiteralPath $PreviousArchive).FullName } else { $previous.Path }
     $env:AE_MCP_CODEX_EXE = if ($WithCodex) { (Get-Command codex.exe -CommandType Application).Source } else { $null }
     dotnet test $test --configuration Release --no-build --no-restore --logger 'console;verbosity=normal'
     if ($LASTEXITCODE) { throw 'Extracted package tests failed.' }

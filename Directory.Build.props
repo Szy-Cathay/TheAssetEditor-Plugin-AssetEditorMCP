@@ -3,10 +3,11 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>2.0.0</Version>
+    <Version>2.0.1</Version>
     <AeRoot>$(MSBuildThisFileDirectory)TheAssetEditor\</AeRoot>
     <ShouldUnsetParentConfigurationAndPlatform>false</ShouldUnsetParentConfigurationAndPlatform>
     <DevPluginsDirectory>$(MSBuildThisFileDirectory)DevPlugins\</DevPluginsDirectory>
+    <DevPluginsDirectory Condition="'$(AE_MCP_DEV_PLUGINS)' != ''">$(AE_MCP_DEV_PLUGINS)\</DevPluginsDirectory>
     <PluginFolder>$(DevPluginsDirectory)asset-editor-mcp\</PluginFolder>
   </PropertyGroup>
   <Import Project="$(AeRoot)Directory.Build.props" />

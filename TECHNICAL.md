@@ -4,7 +4,9 @@
 
 Windows x64，PowerShell 7，支持 `net10.0-windows` 的 SDK 和 .NET 10 Desktop Runtime。本次使用 SDK 11.0.100 和 Desktop Runtime 10.0.15。Kitbash 离屏测试需要支持 MonoGame HiDef 的图形设备。
 
-从项目根目录运行以下命令。Git 子模块固定在 [AE master 的 49ce16c](https://github.com/donkeyProgramming/TheAssetEditor/commit/49ce16c906d1cc1ccfe0048ea75c7fb009d1f948)。首次在干净环境构建时按宿主清单还原 MonoGame 工具。
+从项目根目录运行以下命令。Git 子模块固定在 [AssetEditor v0.80 的 c4e82b8](https://github.com/donkeyProgramming/TheAssetEditor/commit/c4e82b8c1e552ff5e7cadd789fe5c1e48e2cbfbd)。首次在干净环境构建时按宿主清单还原 MonoGame 工具。
+
+默认输出到 `DevPlugins\asset-editor-mcp`。要保留已有开发版，在构建前设置 `$env:AE_MCP_DEV_PLUGINS = Join-Path $PWD '.local\v201\DevPlugins'`，在同一 PowerShell 会话里构建、测试和打包。这个变量指定开发插件的父目录绝对路径。启动器也读取它，显式传入的 `-PluginFolder` 优先。更改开发目录或 EXE 路径都不会隔离 AE 的个人配置。仅生成客户端配置时可用 `-CheckOnly`，它不启动 AE，也不读取待安装队列。
 
 ```powershell
 git submodule update --init --recursive
@@ -16,13 +18,13 @@ dotnet test .\Test.AssetEditorMCP --configuration Release --no-build --no-restor
 pwsh -File .\scripts\Start-AssetEditorMCP.ps1 -CheckOnly
 ```
 
-生成本地测试包使用 `pwsh -File .\scripts\Pack-Test.ps1 -Build 2`。选择未使用的正整数编号。脚本拒绝覆盖已有 ZIP，按文件清单压缩，逐项比较解压文件哈希，再通过 AE 原生安装器在隔离目录安装并测试。通过后复制到 `packages\test` 并核对 ZIP 哈希。可选 `-WithCodex` 需要本地 `codex.exe`，使用独立的 `CODEX_HOME` 和临时会话，无模型请求。常规测试直接通过 stdio 调用 MCP。测试文件、日志和打包暂存位于 `.local`。
+生成本地测试包使用 `pwsh -File .\scripts\Pack-Test.ps1 -Build 1`。选择未使用的正整数编号。脚本拒绝覆盖已有 ZIP，按文件清单压缩，逐项比较解压文件哈希，再通过 AE 原生安装器在隔离目录安装并测试。通过后复制到 `packages\test` 并核对 ZIP 哈希。可选 `-WithCodex` 需要本地 `codex.exe`，使用独立的 `CODEX_HOME` 和临时会话，无模型请求。常规测试直接通过 stdio 调用 MCP。测试文件、日志和打包暂存位于 `.local`。
 
-加上 `-CheckOnly` 可重建、暂存、安装和测试，跳过复制到 `packages\test`。已有候选保留原样。打包和[离线核验脚本](scripts/Test-PluginArchive.ps1)共用[文件清单](scripts/PluginFiles.psd1)。核验脚本单独运行时只读 ZIP，检查路径、重复项、链接标记、文件大小、插件和服务依赖清单版本、服务运行时与所需 DLL。当前包内每项不得超过 32 MiB。另可传入可信的 `-ExpectedSha256` 和独立清单 `-Manifest` 比较字节摘要。只检查布局无法证明来源或确认可加载。
+加上 `-CheckOnly` 可重建、暂存、安装和测试，跳过复制到 `packages\test`。已有候选保留原样。打包和[离线核验脚本](scripts/Test-PluginArchive.ps1)共用[文件清单](scripts/PluginFiles.psd1)。核验脚本单独运行时只读 ZIP，检查路径、重复项、链接标记、文件大小、插件和服务依赖清单版本、服务运行时与所需 DLL。当前包内每项不得超过 32 MiB。另可传入可信的 `-ExpectedSha256` 和独立清单 `-Manifest` 比较字节摘要。打包时从宿主项目读取版本并与根层清单核对。核对官方 EXE 时取 `VersionInfo.ProductVersion` 中加号前的三段版本作为 `-ExpectedAssetEditorVersion`。只检查布局无法证明来源或确认可加载。
 
 ```powershell
 pwsh -File .\scripts\Pack-Test.ps1 -CheckOnly
-pwsh -File .\scripts\Test-PluginArchive.ps1 -Archive .\packages\test\AssetEditorMCP-2.0.0-test.2.zip -ExpectedVersion 2.0.0
+pwsh -File .\scripts\Test-PluginArchive.ps1 -Archive .\packages\test\AssetEditorMCP-2.0.1-test.1.zip -ExpectedVersion 2.0.1 -ExpectedAssetEditorVersion 0.80.0
 ```
 
 ## 客户端与安装回归
@@ -36,11 +38,11 @@ pwsh -File .\scripts\Test-PluginArchive.ps1 -Archive .\packages\test\AssetEditor
 - [独立授权和调用记录](Editors.AssetEditorMCP/ClientAccess.cs) 可按客户端分配。新建或轮换时生成 32 字节随机值，十六进制编码后放入服务进程的 `ASSETEDITOR_MCP_CLIENT_KEY`。JSON、VS Code 和 TOML 使用各自的环境变量配置。服务通过当前 Windows 账户的本机管道随请求传递密钥。AE 设置只保存 SHA-256 摘要，工具参数与响应不包含密钥。普通本机进程、配置文件和剪贴板仍应受信任，授权识别的是密钥持有者。CLI 的 `--config` 永远只输出无密钥模板。
 - 独立模式使用 `accessSource=client`。每次在调度线程检查总开关、唯一启用的授权和权限交集。缺失、重复、无效或停用的密钥均被拒绝。客户端名仅做展示。单独的 `allowExchange` 限制读取和写入交换目录，不限制直接写入选中的工程。`ae_save_pack` 保存已有包仅需写入，新输出还要交换目录授权。最近 50 条宿主调用只存内存，记录时间、授权名称、工具、结果类别和用时，不记参数或响应。这里的成功指宿主操作已返回，不保证客户端成功接收。
 - [客户端授权回归](Test.AssetEditorMCP/ClientAccessTests.cs) 运行不同密钥的 stdio 服务，覆盖只读、交换目录、即时停用、轮换、重复摘要、设置序列化与重读、开发权限上限。[设置页回归](Test.AssetEditorMCP/ClientPageTests.cs) 在离屏 WPF 页面创建并轮换临时密钥，核对三种配置、下一次打开时的隐藏状态、调用记录与移除后的连接拒绝。未写入个人配置。
-- [安装回归](Test.AssetEditorMCP/MarketplaceTests.cs) 通过 `AE_MCP_TEST_ARCHIVE` 指定 ZIP，优先于 `AE_MCP_TEST_FOLDER`。模拟下载只处理本地字节。加载前核对哈希、版本、入口和帮助页。打包脚本按版本号和候选编号选取本地最近的较低版本测试升级。测试不会连接线上商店或写入个人插件目录。
+- [安装回归](Test.AssetEditorMCP/MarketplaceTests.cs) 通过 `AE_MCP_TEST_ARCHIVE` 指定 ZIP，优先于 `AE_MCP_TEST_FOLDER`。模拟下载只处理本地字节。加载前核对哈希、版本、入口和帮助页。打包脚本默认选择本地测试包中最近的较低版本。验证正式包升级时，给 `Pack-Test.ps1` 加上 `-PreviousArchive .\packages\release\2.0.0\asset-editor-mcp-2.0.0.zip`。测试不会连接线上商店或写入个人插件目录。
 - [其他 SDK 联调](scripts/Test-McpClients.ps1) 使用 uv、Python 3.12、Node.js 和 npm，在 `.local` 中安装固定版本的 Python 与 TypeScript MCP SDK。仅测试需要这些工具。两个客户端各自启动独立服务进程，通过同一个测试宿主核对握手、工具描述、错误、UTF-8 读写和 PNG 哈希。以下命令在已构建的源码目录中运行。设置页截图使用单独的 WPF 测试进程。两项测试均无需桌面键鼠。
 
 ```powershell
-$zip = (Resolve-Path .\packages\test\AssetEditorMCP-2.0.0-test.2.zip).Path
+$zip = (Resolve-Path .\packages\test\AssetEditorMCP-2.0.1-test.1.zip).Path
 pwsh -File .\scripts\Test-McpClients.ps1 -PluginArchive $zip
 $oldArchive = $env:AE_MCP_TEST_ARCHIVE
 try {
@@ -86,7 +88,7 @@ dotnet test .\Test.AssetEditorMCP -c Release --no-build --no-restore --filter Fu
 
 用 `ae_open_asset` 指定 `Kitbash_Editor` 打开身体模型，保存返回的 `tabId`。分别在 `ae_import_into_tab` 前后用同一 `tabId` 调用 `ae_kitbash_scene`，检查参考数量和节点来源。顶点合计包含隐藏的 LOD。新导入的参考节点保持只读，未合并到可编辑模型。
 
-验证文件夹工程打包时只使用空的临时工程和新文件名。用 `ae_load_pack` 只读加载输出，按路径回读并比对内容。若工程设置启用 `EnablePackFileCorruptionDetection`，AE 的[序列化器](https://github.com/donkeyProgramming/TheAssetEditor/blob/49ce16c906d1cc1ccfe0048ea75c7fb009d1f948/Shared/SharedCore/Shared.Core/PackFiles/Serialization/PackFileSerializerWriter.cs)会添加三个 `packfile_corruction_detection` 文本文件。核对这三个文件和用户文件的实际内容，不能只按工程文件数判断成功与否。
+验证文件夹工程打包时只使用空的临时工程和新文件名。用 `ae_load_pack` 只读加载输出，按路径回读并比对内容。若工程设置启用 `EnablePackFileCorruptionDetection`，AE 的[序列化器](https://github.com/donkeyProgramming/TheAssetEditor/blob/c4e82b8c1e552ff5e7cadd789fe5c1e48e2cbfbd/Shared/SharedCore/Shared.Core/PackFiles/Serialization/PackFileSerializerWriter.cs)会添加三个 `packfile_corruction_detection` 文本文件。核对这三个文件和用户文件的实际内容，不能只按工程文件数判断成功与否。
 
 ## 架构
 
@@ -288,9 +290,9 @@ dotnet test .\Test.AssetEditorMCP -c Release --no-build --no-restore --filter Fu
 ## 自动生成 LOD
 
 - [生成逻辑](Editors.AssetEditorMCP/KitbashLods.cs) 接收当前 `tabId` 和明确的 `nodeIds`，只接受可编辑的 LOD 0 部件。默认向每个原有低精度层级追加副本，适合刚从参考组复制到 LOD 0 的部件。保留原有低精度网格和材质。当前标签内对同一来源重复追加会被拒绝。重新打开后节点 ID 和生成记录都会重置，先核对场景，避免重复添加已有部件。
-- `rebuild=true` 要求传入全部 LOD 0 网格 ID，按近景模型中的顺序生成各级副本，替换低精度层级中的旧网格和分组。多级模型保持层级数、切换距离和质量。单级模型也要求全部 ID，默认生成三组低精度网格。扩展单级模型时使用 [AE 默认距离](https://github.com/donkeyProgramming/TheAssetEditor/blob/49ce16c906d1cc1ccfe0048ea75c7fb009d1f948/Editors/Kitbashing/KitbasherEditor/Services/SceneSaving/GeometrySaveSettings.cs)，RMV2 V6 从 100、200、400、500、600 中依次取值，后续版本从 10 开始逐级增加 10，最后一级取 10,000。
+- `rebuild=true` 要求传入全部 LOD 0 网格 ID，按近景模型中的顺序生成各级副本，替换低精度层级中的旧网格和分组。多级模型保持层级数、切换距离和质量。单级模型也要求全部 ID，默认生成三组低精度网格。扩展单级模型时使用 [AE 默认距离](https://github.com/donkeyProgramming/TheAssetEditor/blob/c4e82b8c1e552ff5e7cadd789fe5c1e48e2cbfbd/Editors/Kitbashing/KitbasherEditor/Services/SceneSaving/GeometrySaveSettings.cs)，RMV2 V6 从 100、200、400、500、600 中依次取值，后续版本从 10 开始逐级增加 10，最后一级取 10,000。
 - `ratios` 是严格递减的三角面保留比例，每个值大于 0 且不超过 1，逐级以 LOD 0 为基准。支持 1 至 4 个低精度层级。省略比例时，追加模式先计算各级原有三角面数与 LOD 0 未选部件三角面数的比值。序列有效时 `ratioSource=authored`。无法计算、重建整模或扩展单级模型时用 AE 默认值 `[0.65, 0.3, 0.1, 0.03]` 对应的前几项，返回 `aeDefaults`。自定义时返回 `explicit`。
-- 首次调用返回估算值。传 `confirm=true` 才执行。按单个部件调用已加载的 Kitbash [原生减面器](https://github.com/donkeyProgramming/TheAssetEditor/blob/49ce16c906d1cc1ccfe0048ea75c7fb009d1f948/Editors/Kitbashing/KitbasherEditor/Services/SceneSaving/Lod/MeshDecimatorIntegration/DecimatorMeshOptimizer.cs)，保留各自的材质、顶点格式和骨骼绑定。极小部件、关闭减面的部件、比例为 1 或减面结果为空及部分无效结果会保留原精度，ID 列在 `unreducedNodeIds`。实际面数可能偏离目标，以返回结果为准。按未减面副本估算总量，适用下方导出规模限制。生成的各级网格使用同一个撤销 ID。
+- 首次调用返回估算值。传 `confirm=true` 才执行。按单个部件调用已加载的 Kitbash [原生减面器](https://github.com/donkeyProgramming/TheAssetEditor/blob/c4e82b8c1e552ff5e7cadd789fe5c1e48e2cbfbd/Editors/Kitbashing/KitbasherEditor/Services/SceneSaving/Lod/MeshDecimatorIntegration/DecimatorMeshOptimizer.cs)，保留各自的材质、顶点格式和骨骼绑定。极小部件、关闭减面的部件、比例为 1 或减面结果为空及部分无效结果会保留原精度，ID 列在 `unreducedNodeIds`。实际面数可能偏离目标，以返回结果为准。按未减面副本估算总量，适用下方导出规模限制。生成的各级网格使用同一个撤销 ID。
 - `ae_kitbash_preview` 增加可选整数 `lod`。指定时忽略该层级自身的隐藏开关，仍遵守模型、子分组和网格的可见性，排除参考组。返回 `triangles`、`visibleMeshes` 和机位信息。未指定时维持原先的可见场景预览。若多个 LOD 在场景里同时可见，建议指定层级分别比较。
 
 ## 跨 LOD 材质同步
@@ -301,7 +303,7 @@ dotnet test .\Test.AssetEditorMCP -c Release --no-build --no-restore --filter Fu
 
 ## VMD 组合与预览
 
-- [组合查询](Editors.AssetEditorMCP/VariantComposition.cs) 由 `packId` 和 `path` 定位入口。沿用 [AE 组合解析器](https://github.com/donkeyProgramming/TheAssetEditor/blob/49ce16c906d1cc1ccfe0048ea75c7fb009d1f948/GameWorld/GameWorldCore/GameWorld.Core/Services/VariantMeshCompositionResolver.cs) 的顺序，先尝试内联网格，再尝试外部引用。用 AE `ModelAssetResolver` 解析模型和材质，保留 XML 节点编号。候选本身或其后代有可用模型时选中，失败的分支不会混入结果。引用按当前游戏的有效覆盖顺序查找，入口本身仍来自指定包。忽略游戏的随机概率分配。
+- [组合查询](Editors.AssetEditorMCP/VariantComposition.cs) 由 `packId` 和 `path` 定位入口。沿用 [AE 组合解析器](https://github.com/donkeyProgramming/TheAssetEditor/blob/c4e82b8c1e552ff5e7cadd789fe5c1e48e2cbfbd/GameWorld/GameWorldCore/GameWorld.Core/Services/VariantMeshCompositionResolver.cs) 的顺序，先尝试内联网格，再尝试外部引用。用 AE `ModelAssetResolver` 解析模型和材质，保留 XML 节点编号。候选本身或其后代有可用模型时选中，失败的分支不会混入结果。引用按当前游戏的有效覆盖顺序查找，入口本身仍来自指定包。忽略游戏的随机概率分配。
 - `items` 包含每份 VMD 的根和选中分支上的槽位。`entryId` 和 `parentEntryId` 用于本次展开后的树，`nodeId`、`candidateNodeIds` 和 `selectedNodeId` 只适用于当前行的 `definition` 文件。`reference` 是引用目标，`geometry` 是实际几何。来源包含 `packId`、`packName`、`path` 和是否为游戏包的 `game` 标记。`status` 取 `root`、`default`、`fallback`、`explicit`、`empty` 或 `unresolved`。失败详情见 `warnings`。`hidden` 反映 AE 默认隐藏的 `stump_` 槽位及其后代。
 - `summary` 汇总所有页。`visibleModels` 是排除隐藏槽后的模型实例数，渲染器还会排除无法绑定或显示的部件。每页默认 50 行，最大 100。递归引用最多 32 层，内联和外部嵌套合计最多 96 层。遍历和解析计数上限为 4,096，VMD 及模型预检累计读取预算为 128 MiB。未选中分支的完整依赖检查另用 `ae_check_model_dependencies`。
 - `nodePath` 先列出每次进入外部 VMD 的引用节点编号，最后是当前文件内的 `nodeId`。例如 `[6, 2]` 表示从入口文件第 6 个节点进入外部文件，再定位其第 2 个节点。每个槽位还有一个 `slotKey`，根据沿途变体的路径、会话内 Pack 标识、源文件 SHA-256、引用节点和槽位编号生成。分页或其他分支的行数变化不影响它。重载 Pack、切换实际来源或修改沿途变体后，应重新查询。这个标识不校验模型或贴图内容。

@@ -9,8 +9,10 @@ using System.Text.Json;
 using GameWorld.Core.Rendering;
 using GameWorld.Core.WpfWindow;
 using AssetEditor.Hosting.Plugins;
+using AssetEditor.Services;
 using AssetEditor.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
+using Moq;
 using Shared.Core.Plugins;
 using Shared.Core.Services;
 using Shared.Core.Settings;
@@ -25,6 +27,61 @@ namespace Test.AssetEditorMCP;
 public sealed partial class HostTests
 {
     private const string PluginId = "asset-editor-mcp";
+
+    [Test]
+    public void BrowsePrefersTheMatchingHostAndUpdatesOnlyManagedOlderVersions()
+    {
+        var hostVersion = Version.Parse(AssetEditorHost.Version);
+        var current = PluginDiscovery.Read(Plugin).Manifest!;
+        Assert.That(current.Id, Is.EqualTo(PluginId));
+        Assert.That(current.AssetEditorVersion, Is.EqualTo(hostVersion.ToString()));
+        var candidate = Version.Parse(current.Version);
+        var legacy = new Version(2, 0, 0);
+        var release = new ListedRelease(candidate, hostVersion, [], "", new Uri("https://example.invalid/current.zip"), 1, new string('0', 64));
+        var olderHost = release with { Version = legacy, AssetEditorVersion = new Version(0, 79, 0) };
+        var listing = new ListedPlugin(PluginId, current.Name, "", "", new Uri("https://example.invalid/plugin"), [release, olderHost]);
+        Assert.That(listing.ChooseRelease(hostVersion), Is.EqualTo(release));
+        Assert.That(PluginListService.FindDownloads(listing, [listing], _ => false, hostVersion).Single().Release, Is.EqualTo(release));
+        var legacyOnly = listing with { Releases = [olderHost] };
+        Assert.That(legacyOnly.ChooseRelease(hostVersion), Is.EqualTo(olderHost));
+        Assert.That(listing.ChooseRelease(olderHost.AssetEditorVersion), Is.EqualTo(olderHost));
+
+        var root = Path.Combine(exchange, "browse");
+        var plugins = Path.Combine(root, "Plugins");
+        var installer = new PluginInstaller(plugins, Path.Combine(root, "PluginChanges"));
+        var managed = new PluginRecord(PluginId, current.Name, legacy.ToString(), olderHost.AssetEditorVersion.ToString(),
+            PluginSource.Folder, Path.Combine(plugins, PluginId), PluginStatus.Loaded);
+        PluginBrowserItem Browse(ListedPlugin catalogEntry, params PluginRecord[] records)
+        {
+            var changes = new PluginChangesViewModel(installer, new PluginCatalog(records),
+                new ApplicationSettingsService(), Mock.Of<IStandardDialogs>(), new LocalizationManager());
+            return new PluginBrowserItem(catalogEntry, null, changes, hostVersion, (key, _) => key);
+        }
+
+        var clean = Browse(listing);
+        Assert.That(clean.Version, Is.EqualTo(candidate));
+        Assert.That(clean.CanInstall, Is.True);
+        var installed = Browse(listing, managed);
+        Assert.That(installed.Version, Is.EqualTo(candidate));
+        Assert.That(installed.InstalledVersion, Is.EqualTo(legacy.ToString()));
+        Assert.That(installed.CanInstall, Is.True);
+        Assert.That(installed.InstallText, Is.EqualTo("Update"));
+        Assert.That(installed.CanRemove, Is.True);
+        var external = Browse(listing, managed with { Folder = Path.Combine(root, "DevPlugins", PluginId) });
+        Assert.That(external.CanInstall, Is.False);
+        Assert.That(external.CanRemove, Is.False);
+        Assert.That(external.Note, Is.EqualTo("Unmanaged"));
+
+        var manual = managed with { Version = current.Version, BuiltForVersion = current.AssetEditorVersion };
+        Assert.That(Browse(legacyOnly, manual).CanInstall, Is.False);
+        Assert.That(Browse(listing, manual).CanInstall, Is.False);
+
+        // A numerically higher build for an older host cannot displace the exact match.
+        var higher = olderHost with { Version = new Version(candidate.Major, candidate.Minor, candidate.Build + 1) };
+        var mixed = listing with { Releases = [higher, release, olderHost] };
+        Assert.That(Browse(mixed).Version, Is.EqualTo(candidate));
+        Assert.That(Browse(mixed, managed with { Version = higher.Version.ToString() }).CanInstall, Is.False);
+    }
 
     // Use the real installer and download verification, never the user profile or a live listing.
     private sealed class FixtureDownload(byte[] zip) : HttpMessageHandler
@@ -54,7 +111,8 @@ public sealed partial class HostTests
                 downloadUrl = "https://example.invalid/plugin.zip", size = data.Length, sha256 = Convert.ToHexString(SHA256.HashData(data)) } }
         };
         var entry = PluginList.Parse(JsonSerializer.Serialize(new { schemaVersion = 1, plugins = new[] { listed } })).Single();
-        var downloads = PluginListService.FindDownloads(entry, [entry], _ => false, Version.Parse(assetEditorVersion!));
+        Assert.That(assetEditorVersion, Is.EqualTo(AssetEditorHost.Version));
+        var downloads = PluginListService.FindDownloads(entry, [entry], _ => false, Version.Parse(AssetEditorHost.Version));
         var root = Path.Combine(exchange, "模拟安装 AE");
         var plugins = Path.Combine(root, "Plugins");
         var changes = Path.Combine(root, "PluginChanges");
@@ -72,6 +130,7 @@ public sealed partial class HostTests
             using var old = File.OpenRead(previous);
             var oldPackage = installer.Unpack(old);
             Assert.That(oldPackage.Manifest.Id, Is.EqualTo(PluginId));
+            Assert.That(Version.Parse(oldPackage.Manifest.Version), Is.LessThan(Version.Parse(version!)));
             installer.Stage(oldPackage);
             installer.ApplyPending();
             Assert.That(installer.Failures, Is.Empty);
