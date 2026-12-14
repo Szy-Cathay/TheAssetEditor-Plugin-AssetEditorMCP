@@ -44,7 +44,7 @@
 | 安装与更新 | [安装回归](Test.AssetEditorMCP/MarketplaceTests.cs) 使用真实 `PluginListService`、`PluginInstaller` 和本地模拟下载。在临时目录拒绝损坏下载、验证从旧包升级、卸载、重新安装、加载及客户端调用。尚未访问线上目录执行用户安装 |
 | 构建与来源证明 | [仓库工作流](.github/workflows/build.yml) 引用[官方共享构建](https://github.com/TheAssetEditorGroup/TheAssetEditor-Plugins/blob/b86c2cfc313e0678e97a37e512a30cb796136851/.github/workflows/build-plugin.yml)。分支和 PR 用于检查。发布时选择匹配的 `vX.Y.Z` 标签并在手动工作流中启用 `publish` |
 | 源码和许可证 | [插件源码](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP) 采用 [MIT](LICENSE)。依赖采用各自许可，见[第三方声明](AssetEditorMCP.Server/THIRD-PARTY-NOTICES.txt) |
-| 正式收录 | [目录申请 #7](https://github.com/TheAssetEditorGroup/TheAssetEditor-Plugins/pull/7) 已合并。沿用原条目和 [2.0.0 发布记录](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.0.0)。本次 2.0.1 为本地候选，尚未发布 |
+| 正式收录 | [目录申请 #7](https://github.com/TheAssetEditorGroup/TheAssetEditor-Plugins/pull/7) 已合并。[2.0.1](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.0.1) 沿用 [2.0.0](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.0.0) 的插件 ID。市场索引刷新前可从文件安装 |
 
 v0.80 的[选版逻辑](https://github.com/donkeyProgramming/TheAssetEditor/blob/c4e82b8c1e552ff5e7cadd789fe5c1e48e2cbfbd/AssetEditor.Hosting/Plugins/PluginList.cs)优先选精确匹配宿主的最新版本。缺少匹配时，才会回退到面向较早宿主的版本。[浏览页](https://github.com/donkeyProgramming/TheAssetEditor/blob/c4e82b8c1e552ff5e7cadd789fe5c1e48e2cbfbd/AssetEditor/ViewModels/PluginBrowserViewModel.cs)仅在候选版本高于可管理的已装版本时提供更新。同 ID 的 2.0.1 与 2.0.0 同时列出时，v0.80 会选 2.0.1。开发目录挂载的版本由启动环境管理，市场无法更新或移除。切换前断开客户端并取消旧挂载。
 

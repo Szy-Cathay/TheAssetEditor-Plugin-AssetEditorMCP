@@ -1,14 +1,14 @@
 # AssetEditorMCP
 
-[简体中文](README.md) · [Release history](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases) · [Setup reference](Editors.AssetEditorMCP/SETUP.txt) · [MIT license](LICENSE)
+[简体中文](README.md) · [Download 2.0.1](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.0.1) · [Setup reference](Editors.AssetEditorMCP/SETUP.txt) · [MIT license](LICENSE)
 
 Use an MCP client to work with assets directly in AssetEditor. The plugin exposes 80 tools for searching packs, managing editor tabs, previewing models, editing Kitbash meshes and preparing mods. The bundled server runs locally over stdio. No desktop automation, separate AI account, Python or Node.js installation is required by the plugin.
 
-## Install the 2.0.1 test build
+## Install AssetEditorMCP 2.0.1
 
-Use Windows x64, the .NET 10 runtime and [AssetEditor v0.80](https://github.com/donkeyProgramming/TheAssetEditor/releases/tag/v0.80) from `AssetEditor_080.rar`. This branch builds a local candidate for AE `0.80.0`. It keeps the ID `asset-editor-mcp` shared with [2.0.0](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.0.0), which targeted a development host marked `0.79.0`. Once 2.0.1 is listed, Browse can offer it as an update to an AE-managed copy of 2.0.0.
+Use Windows x64, the .NET 10 runtime and [AssetEditor v0.80](https://github.com/donkeyProgramming/TheAssetEditor/releases/tag/v0.80) from `AssetEditor_080.rar`. The plugin keeps the ID `asset-editor-mcp`. Once the catalog lists 2.0.1, Browse can update an AE-managed copy of [2.0.0](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.0.0). For a developer copy, close AE and remove its entry from `ASSETEDITOR_PLUGIN_PATHS` before launching the official EXE. Load only one copy at a time.
 
-1. Save your work and disconnect clients before updating. Select **Settings → Plugins → Browse → Install from file** and choose the intact 2.0.1 test ZIP. To build one locally, [build from source](#build-from-source) and run `pwsh -File .\scripts\Pack-Test.ps1 -Build 1` with an unused build number. For a developer copy, close AE and remove its entry from `ASSETEDITOR_PLUGIN_PATHS` before launching the official EXE. Load only one copy at a time.
+1. Save your work and disconnect clients before updating. Search for **AssetEditorMCP** under **Settings → Plugins → Browse** and install or update to 2.0.1. You can also download [asset-editor-mcp-2.0.1.zip](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/download/v2.0.1/asset-editor-mcp-2.0.1.zip) and select the intact ZIP with **Install from file**.
 2. Restart AE. Open **Settings → Plugin settings → AssetEditorMCP**. Access starts off. Allow local reads and leave UI control and writes off for a first connection. Only choose a dedicated exchange folder if you need file transfers.
 3. Select a configuration format and copy the entry into your client's private settings. If clients should have different permissions, [create their keys](#permissions-and-privacy) before saving. Save the AE settings and reconnect the client.
 4. Load your game and packs in AE. Try the prompt below. The client must be able to start a local process under the same Windows account. A client that only accepts remote URLs cannot connect directly.
