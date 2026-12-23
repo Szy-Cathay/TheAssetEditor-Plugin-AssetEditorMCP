@@ -1,35 +1,188 @@
 # AssetEditorMCP
 
-[English](README.en.md) · [下载 2.0.1](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.0.1) · [客户端和市场兼容性](COMPATIBILITY.md) · [架构与工具清单](TECHNICAL.md) · [MIT 许可证](LICENSE)
+[English](README.en.md) · [下载 2.0.1](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.0.1) · [连接说明](#在-ae-中连接智能体) · [常见问题](#常见问题) · [更多用法](#可直接交给智能体的任务) · [工具清单](TECHNICAL.md)
 
-AssetEditor 的原生插件。支持 MCP 的智能体可以查询游戏资产、打开编辑器、编辑 Kitbash 网格与蒙皮、预览模型、处理动画、特效、场景和音频，并将多项改动组合成可复核的 Mod 工程。插件直接调用 AssetEditor 的服务，全程无需模拟键盘或鼠标。
+想知道游戏里某件盔甲的模型放在哪儿？装好这个插件，就能直接问 AI。**AssetEditor（下面简称 AE）负责打开游戏文件，AI 负责听你的要求，插件把它们连起来。**
 
-**2.0.1** 提供 80 个工具，适用于能在同一 Windows 账户下启动本机 stdio 服务的 MCP 客户端。插件自带服务程序，要求 Windows x64 和 .NET 10 运行时。使用时无需安装 Codex、Python 或 Node.js。仅接受远程 URL 的客户端无法直接连接。
+第一次先试一件小事，**让 AI 报出 AE 里选的游戏，不改任何文件**。以后每次用，打开 AE 和 AI 软件就行，不用重新安装。
 
-**2.0.1 适用于官方 [AssetEditor v0.80](https://github.com/donkeyProgramming/TheAssetEditor/releases/tag/v0.80)。** 使用 Windows 包 `AssetEditor_080.rar`。插件 ID 沿用 `asset-editor-mcp`。市场列出 2.0.1 后，已由 AE 管理的 [2.0.0](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.0.0) 可以在“浏览”中更新。若旧版来自开发目录，先关闭 AE 并取消该版本的 `ASSETEDITOR_PLUGIN_PATHS` 挂载，确保只加载一个版本。
+## 开始前
+
+- 用 **64 位 Windows（x64）**。在同一台电脑、同一个 Windows 账户下运行 AE 和 AI 软件。
+- 已经能打开 **AE v0.80**？直接去[装插件](#第一步-装插件)。还没装的话，下载 [AssetEditor_080.rar](https://github.com/donkeyProgramming/TheAssetEditor/releases/download/v0.80/AssetEditor_080.rar)，把里面的文件**全部解压到同一个文件夹**，打开里面的 `AssetEditor.exe`。如果提示缺少 .NET，去[微软下载页](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)找到 **.NET Desktop Runtime 10.0**，点 **Windows → x64**，安装后再打开 AE。
+- 准备一个能在本机启动程序的 AI 软件，例如 Codex 或 Claude Desktop。这个功能叫 **本地 MCP（stdio）**。如果添加工具时只能填网址，就不能直接连接。插件自带连接程序，无需另装 Python 或 Node.js。
+
+## 第一步 装插件
+
+如果 AE 是英文界面，点 **File → Settings → General**，在 **Selected language** 里选中文，点 **Save**，按提示重启。
+
+1. 在 AE 左上角点 **文件 → 设置 → 插件 → 浏览**。
+2. 在搜索框输入 `AssetEditorMCP`，点一下搜到的插件。在右边核对作者 **Szy-Cathay** 和版本 **2.0.1**，点 **安装**。已装 2.0.0 的用户请先看[升级说明](#升级和移除)。
+3. 看到 **需要重启** 后，点 **保存**。保存手头的工作，完全退出 AE，再打开 `AssetEditor.exe`。
+4. 点 **文件 → 设置 → 插件设置**。能看到 **AssetEditorMCP** 就装好了。点它，留在这一页。
+
+<details>
+<summary>搜不到插件？点这里看怎样用 ZIP 安装</summary>
+
+1. 下载 [asset-editor-mcp-2.0.1.zip](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/download/v2.0.1/asset-editor-mcp-2.0.1.zip)。保留整个 ZIP，**不要解压**。下载页里的 `Source code` 和 `plugin.json` 都不用选。
+2. 回到 AE 的 **文件 → 设置 → 插件 → 浏览**，点 **从文件安装...**，选刚下载的 ZIP。
+3. 按上面第 3、4 小步重启并检查。两种安装方法选一种就够了。
+
+</details>
 
 ## 在 AE 中连接智能体
 
-1. 升级前保存工作并断开客户端。在 **设置 → 插件 → 浏览** 中搜索 **AssetEditorMCP**，选择 2.0.1 安装或更新。也可以下载 [asset-editor-mcp-2.0.1.zip](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/download/v2.0.1/asset-editor-mcp-2.0.1.zip)，用 **从文件安装** 直接选择完整 ZIP。重启 AE 后打开 **设置 → 插件设置 → AssetEditorMCP**。
-2. 普通安装默认关闭访问。勾选允许读取，按需开启界面控制、写入和专用交换目录。默认同一 Windows 账户下的客户端共享授权。需要限制各智能体能做的操作时，在首次保存前按下节启用独立密钥。客户端可能把资产内容发给 AI 服务商。请仅向可信客户端授权。
-3. 在同一设置页选格式并复制。合并到已有客户端配置，保留其他服务。支持 `mcpServers` 的客户端用 JSON，VS Code 的 `mcp.json` 选择 VS Code，Codex 的 `config.toml` 选择 Codex。也可以把命令设为插件目录下 `server\AssetEditorMCP.Server.exe` 的绝对路径，参数留空，传输方式选 stdio。
-4. 在 AE 中保存设置，重新连接客户端，先调用 `ae_status` 核对实例与权限，再调用 `ae_list_packs`。关闭读取授权并保存后，后续工具调用会被拒绝。正在执行的保存可能继续完成。插件不会写入任何客户端配置。
+### 第二步 先让 AI 只能看
 
-首次接入可直接让智能体执行以下只读检查。
+在 **AssetEditorMCP → 本机访问权限** 下，第一次照这样选。
 
-> 调用 `ae_status` 和 `ae_get_capabilities`，告诉我当前游戏、AE 进程和可用权限。用 `ae_list_packs` 列出已加载的包，再用 `ae_search_assets` 找出最多 5 个 .rigid_model_v2 文件。不要打开标签、写文件或保存。
+| 页面上的选项 | 第一次怎么选 |
+| --- | --- |
+| 允许本机 MCP 客户端读取已加载的资产 | ✅ 勾选，让 AI 看见 AE 已打开的内容 |
+| 允许打开文件和控制编辑器标签页 | 不勾选 |
+| 允许编辑并保存文件和工程 | 不勾选 |
+| 交换目录 | 留空 |
 
-多个智能体可以同时连接同一个 AE。每个实例最多同时收发 4 个请求，编辑器操作依次执行。多个智能体要改同一个文件时，先读取当前摘要，提交时携带预期摘要。遇到冲突或超时，先重新读取目标再决定是否重试。
+默认情况下，同一 Windows 账户下的其他本机 MCP 客户端也能使用这些权限。AI 软件可能把读到的文件内容或图片发给服务商。只给可信的软件授权。如果只想让指定的软件连接，先[给它单独配一把密钥](#为不同智能体分别授权)。
 
-**升级和移除**　先保存自己的工作并断开客户端，在 AE 的插件页更新或卸载后重启。更新后重新检查服务路径和权限。卸载后从客户端配置中移除 `asseteditor` 对应条目。第三方库的许可见[随包声明](AssetEditorMCP.Server/THIRD-PARTY-NOTICES.txt)。
+### 第三步 把连接信息交给 AI 软件
 
-在插件的 `server` 目录运行以下命令可以单独生成不含密钥的共享配置。**不要将 `--config` 传给客户端启动命令**，该模式输出后立即退出。
+1. 往下找到 **连接客户端**。在下表中只看自己用的那一行，选好格式。
+2. 点 **复制配置**，等页面提示已复制，再点右下角的 **保存**。AE 会提示重启。只改插件权限时，下一次调用就会生效，可以让 AE 保持打开。
+3. 按表格右栏找到设置文件。遇到带 `%` 的路径，按 `Win+E`，在窗口上方的地址栏输入路径，按回车。用记事本打开文件，按表格提示粘贴。**别把配置发到聊天框。**
 
-```powershell
-.\AssetEditorMCP.Server.exe --config json
-.\AssetEditorMCP.Server.exe --config vscode
-.\AssetEditorMCP.Server.exe --config codex
+| 你用的软件 | 在 AE 里选 | 在哪里粘贴 |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/mcp/)（Windows 本机） | `Codex · config.toml` | 默认打开 `%USERPROFILE%\.codex` 里的 `config.toml`。在文件末尾另起一行，贴上整段。已有 `[mcp_servers.asseteditor]` 就更新原来那一段，别加第二份。 |
+| [Claude Desktop](https://modelcontextprotocol.io/docs/develop/connect-local-servers) | `JSON · mcpServers` | 点 **Settings → Developer → Edit Config**，打开 `claude_desktop_config.json`。按下面的 JSON 提示粘贴。 |
+| [VS Code 的 Copilot](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) | 用户文件 `mcp-config.json` 用 `JSON · mcpServers` | 默认在 `%USERPROFILE%\.copilot` 里。也可以按 `Ctrl+Shift+P`，运行 `MCP: Add Server`，选本地命令和个人配置，按下方说明填。 |
+| 已经在用 VS Code 的 `mcp.json`，里面写着 `servers` | `VS Code · mcp.json` | 打开原来的 `mcp.json`，把 `asseteditor` 加进 `servers`。 |
+
+**如果文件还不存在**，新建一个记事本文档，按 `Ctrl+V` 粘贴。在对应文件夹里另存为表里的文件名，保存类型选“所有文件”，避免多出 `.txt`。如果已经有内容，先留一份备份，保留原有设置和其他工具。已有 JSON 配置请先展开下面的说明。
+
+<details>
+<summary>JSON 文件里已经有内容，怎么加进去？</summary>
+
+- 空文件或只有 `{}` 时，直接用 AE 复制的整段替换。
+- 已有 `mcpServers` 时，只复制里面从 `"asseteditor"` 开始到它配对的 `}` 为止的部分，放进原来的 `mcpServers` 里。两个工具之间加一个英文逗号，最后一项后面不加。`servers` 的写法相同。
+- 只有其他设置时，把 `"mcpServers": { ... }` 这一项放在最外层的 `{ }` 里面，与原来的设置用英文逗号隔开。已经有 `asseteditor` 时只替换那一项。
+
+</details>
+
+<details>
+<summary>想核对配置长什么样？这里有三个例子和手动填法</summary>
+
+以下是没有密钥的示例。**优先用 AE 的“复制配置”**，它会自动填好你电脑上的位置。手动照抄时，把 `command` 的值换成 AE 生成的那一行里的完整路径，保留双反斜杠。
+
+**Codex · config.toml**
+
+```toml
+[mcp_servers.asseteditor]
+command = "C:\\Users\\Alex\\AssetEditor\\Plugins\\asset-editor-mcp\\server\\AssetEditorMCP.Server.exe"
+tool_timeout_sec = 75
 ```
+
+**JSON · mcpServers**
+
+```json
+{
+  "mcpServers": {
+    "asseteditor": {
+      "command": "C:\\Users\\Alex\\AssetEditor\\Plugins\\asset-editor-mcp\\server\\AssetEditorMCP.Server.exe",
+      "args": []
+    }
+  }
+}
+```
+
+**VS Code · mcp.json**
+
+```json
+{
+  "servers": {
+    "asseteditor": {
+      "type": "stdio",
+      "command": "C:\\Users\\Alex\\AssetEditor\\Plugins\\asset-editor-mcp\\server\\AssetEditorMCP.Server.exe",
+      "args": []
+    }
+  }
+}
+```
+
+**如果软件让你逐格填写**，在 AE 的 **文件 → 设置 → 插件 → 已安装** 里选中 AssetEditorMCP，点 **打开文件夹**，进入 `server`。右键点 `AssetEditorMCP.Server.exe`，选择“复制文件地址”。名称填 `asseteditor`，类型选 `stdio`，命令填刚复制的完整路径（去掉首尾引号，用单反斜杠），参数留空。让 AI 软件启动它，不用双击。
+
+</details>
+
+按 `Ctrl+S` 保存文件。完全退出 AI 软件再打开，开一个新对话。若提示是否信任这个工具，先核对它指向刚安装的 `AssetEditorMCP.Server.exe`。
+
+### 第四步 试一句话
+
+**现在才打开 AI 的聊天框。** 复制下面这段发给它。
+
+```text
+请实际调用 ae_status 和 ae_get_capabilities，告诉我 AE 当前选了哪个游戏、插件版本是多少、能不能控制界面或写文件。
+再用 ae_list_packs 告诉我加载了几个游戏资源包。只查看，不打开标签，不改文件。调用失败就告诉我报错原文。
+```
+
+**怎样知道接通了？** AI 能读出版本 `2.0.1` 和游戏名。按上面的设置，`allowUi` 和 `allowWrite` 都是 `false`。也可以回到 AE 的 **插件设置 → AssetEditorMCP → 最近调用**，点 **刷新**，看看 `ae_status` 旁边是否写着 **成功**。
+
+**显示 0 个包也可能已经接通。** Pack 是用来装模型、贴图等游戏文件的包。要让 AI 找东西，先让 AE 打开这些包。
+
+1. 在 AE 点 **文件 → 设置 → 常规**，在 **选择游戏** 里选好游戏。
+2. 找到 **游戏 data 目录**，点对应游戏那行的 **...**，选游戏安装目录下装有 `.pack` 文件的 `data` 文件夹，点 **保存**。
+3. 按提示重启 AE。如果还没自动加载，点 **文件 → 打开游戏 Pack**，再点你的游戏。等加载完成，再发一次上面的话。
+
+## 接通了可以做什么
+
+下面每次挑一句发给 AI。前两句只要读取权限就够了。
+
+**找模型**。先试试找名字里带 `sword`（剑）的文件。没找到可以换成 `head`（头）。
+
+```text
+在已加载的包里，用 ae_search_assets 搜索文件名包含 sword 的 .rigid_model_v2 模型，最多列 5 个。告诉我文件路径和来自哪个包，不改文件。
+```
+
+**看模型**。如果你已经在 AE 的 Kitbash 模型编辑器里打开了一个模型，可以这样问。
+
+```text
+用 ae_kitbash_preview 给我看当前 Kitbash 模型的四个角度，放在一张图里。没有打开的模型就告诉我，不要自己打开或修改文件。
+```
+
+**让 AI 打开刚找到的模型**。先勾选 **允许打开文件和控制编辑器标签页**，点 **保存**，写入仍然关着。回到找模型的那段对话。
+
+```text
+把刚才列表里的第一个模型用 Kitbash 打开，告诉我打开的是哪个文件。没有结果就停下。不要编辑、保存或关闭其他标签。
+```
+
+**准备改文件时**，先备份，在测试工程里试。勾选 **允许编辑并保存文件和工程** 后，文件夹工程的改动可能立刻写到电脑上。保存普通 Pack 时，同一个包里其他待保存的改动也可能一起保存。建议先让 AI 列出会改哪些文件，确认后再动手。
+
+**需要导入或导出时**，先在电脑上新建一个专用文件夹，把完整路径填到 **交换目录** 并保存。导出时用新文件名。这个目录只管文件交换，不能阻止有写入权限的 AI 修改当前工程。
+
+## 常见问题
+
+| 遇到什么 | 先这样做 |
+| --- | --- |
+| 没有“插件设置”或找不到 AssetEditorMCP | 确认打开的是 [AE v0.80](https://github.com/donkeyProgramming/TheAssetEditor/releases/tag/v0.80)。在 **插件 → 已安装** 检查插件是否启用。若显示“需要重启”，退出 AE 再打开。 |
+| AI 找不到 `ae_status` | 检查文件名和配置格式，确认没多出 `.txt`。回 AE 重新复制配置，检查路径，再重启 AI 软件。 |
+| 有工具，但连接失败或拒绝访问 | 开着 AE，检查读取权限是否勾选并保存。启用独立密钥后要用对应配置。只看到工具清单还不能证明连上了 AE。 |
+| 提示有多个 AE | 保存工作，先只留目标窗口。需要同时运行多个时，给客户端启动的服务设置 `ASSETEDITOR_MCP_PID` 为目标进程编号。重启后重新核对。 |
+| 能读版本，却搜不到模型 | 检查游戏和资源包。搜游戏包要在**文件名**里给出至少 3 个字母或数字，例如 `sword`。只填扩展名会报错。 |
+| 预览只有文字 | 确认 AI 软件能显示 MCP 返回的 PNG 图片。 |
+| 写入超时或冲突 | 先别再点保存。上一次操作可能已经完成，让 AI 重新读取目标文件和摘要，再检查差异。 |
+
+**随时停止访问**。取消勾选读取权限并保存，后续调用就会被拒绝。已经开始的保存可能继续完成。
+
+## 升级和移除
+
+先保存工作，退出连接 AE 的 AI 软件。在 **文件 → 设置 → 插件** 里操作，完成后保存设置并重启 AE。
+
+- **升级**。在 AE v0.80 的 **浏览** 里找到 AssetEditorMCP，点 **更新**。由 AE 安装的 2.0.0 可这样升级到 2.0.1。重启后核对权限，重新复制配置并试一次 `ae_status`。
+- **移除**。在 **已安装** 里选中插件，点 **移除**。再从 AI 软件的配置中删掉 `asseteditor` 对应的条目和密钥，保留其他设置。
+- **以前用过开发版**。关闭 AE，先从 `ASSETEDITOR_PLUGIN_PATHS` 中移除旧版对应路径，避免同时加载两份 `asset-editor-mcp`。
+
+---
+
+**到这里就可以日常使用了。** 想继续学，可以看[更多对话示例](#可直接交给智能体的任务)、[模型预览](#kitbash-编辑和模型预览)、[客户端兼容性](COMPATIBILITY.md)和[全部 80 个工具](TECHNICAL.md)。插件使用 [MIT 许可证](LICENSE)，另见[第三方库声明](AssetEditorMCP.Server/THIRD-PARTY-NOTICES.txt)。
 
 ## 为不同智能体分别授权
 
@@ -41,6 +194,18 @@ AssetEditor 的原生插件。支持 MCP 的智能体可以查询游戏资产、
 独立模式下，加载参考包、导入导出文件和向交换目录生成新 Pack 还需要交换目录授权。该授权仅约束交换目录。允许写入的客户端仍能修改选中的工程，文件夹工程可能直接写盘。详见[权限与测试](TECHNICAL.md#客户端与安装回归)。
 
 ## 在本机试用
+
+以下是开发者用源码测试的步骤。**从插件市场或 ZIP 安装的用户无需运行 `run.cmd`。**
+
+多个智能体可连接同一个 AE。每个实例最多同时收发 4 个请求，编辑器操作依次执行。修改同一文件前先读取当前摘要，提交时携带预期摘要。冲突或超时后先重新读取目标。
+
+如需单独生成不含密钥的配置，在插件的 `server` 目录运行以下任一命令。`--config` 打印后就退出，客户端的启动参数请留空。
+
+```powershell
+.\AssetEditorMCP.Server.exe --config json
+.\AssetEditorMCP.Server.exe --config vscode
+.\AssetEditorMCP.Server.exe --config codex
+```
 
 已构建的工作区可直接使用。首次获取源码时，先按[构建说明](TECHNICAL.md#从源码构建)准备子模块和宿主。
 
@@ -86,7 +251,7 @@ pwsh -File .\scripts\Start-AssetEditorMCP.ps1 -CheckOnly
 
 预览已有标签只需读取权限。客户端需要支持 MCP 图片内容才能显示 PNG。预览由 AE 的渲染器生成，不会截取桌面，也不会移动用户的相机。
 
-1. 在独立测试工程中用 `.\run.cmd -AllowUI -AllowWrite` 启动 AE。打开模型后用 `ae_list_tabs` 和 `ae_kitbash_scene` 确认当前标签、网格 ID、LOD 和可编辑状态。
+1. 在独立测试工程中操作。若要让 AI 打开和编辑模型，在插件设置里允许界面控制和写入（开发启动器可用 `.\run.cmd -AllowUI -AllowWrite`）。打开模型后用 `ae_list_tabs` 和 `ae_kitbash_scene` 确认当前标签、网格 ID、LOD 和可编辑状态。
 2. 用 `ae_kitbash_preview` 获取初始图。保留返回的 `center`、`distance`、`yaw` 和 `pitch`，下次用相同参数并将 `size` 设为上次返回的 `width`，即可对比同机位画面。
 3. 通过 `ae_import_into_tab` 导入的参考保持只读。用 `ae_kitbash_copy` 把所需网格复制到现有可编辑 LOD，后续使用返回的新 ID。原参考仍在场景中，设置 `includeReferences=false` 可单独查看编辑结果。
 4. 用 `ae_kitbash_select` 高亮部件，再给 `ae_kitbash_transform` 传入明确的网格 ID。不同材质的部件可以一起变换。需要将兼容网格合为一个时，才调用 `ae_kitbash_merge`。
