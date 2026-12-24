@@ -10,7 +10,7 @@ namespace AssetEditorMCP;
 
 // Bind only the public entry points of AE's optional, already-loaded glTF plugin. A missing
 // converter must not disable read-only pack inspection, Kitbash, or the other MCP tools.
-internal sealed class NativeGltf
+internal sealed partial class NativeGltf
 {
     private const string ExportNs = "Editors.GltfImportExport.Exporting.Exporters.RmvToGltf.";
     private const string ImportNs = "Editors.GltfImportExport.Importing.Importers.GltfToRmv.";
@@ -74,7 +74,7 @@ internal sealed class NativeGltf
         export.Invoke(exporter, [options]);
         var write = scene.GetMethods().Single(m => m.Name == "WriteGLB" && m.GetParameters().Length == 1);
         var segment = (ArraySegment<byte>)write.Invoke(sink.Scene ?? throw Incompatible(), [null])!;
-        return segment.Count <= AssetData.MaxSize ? segment.ToArray() : throw new InvalidDataException("GLB exceeds 64 MiB.");
+        return segment.Count <= AssetData.MaxSize ? segment.ToArray() : throw new InvalidDataException("GLB exceeds the AE byte array limit.");
     }
 
     internal RmvFile BuildStatic(object root, IPackFileContainer target, string name, string destination)
@@ -95,12 +95,13 @@ internal sealed class NativeGltf
 internal class GltfMemorySink : DispatchProxy
 {
     public GltfMemorySink() { }
+    internal bool EmbedTextures { get; set; }
     internal object? Scene { get; private set; }
 
     protected override object? Invoke(MethodInfo? method, object?[]? args)
     {
         if (method?.Name != "Save" || args is not { Length: 2 or 3 } || Scene != null ||
-            (args.Length == 3 && args[2] is IEnumerable<string> files && files.Any()))
+            (!EmbedTextures && args.Length == 3 && args[2] is IEnumerable<string> files && files.Any()))
             throw new InvalidOperationException("Expected one self-contained scene with no sidecar files.");
         Scene = args[0];
         return null;

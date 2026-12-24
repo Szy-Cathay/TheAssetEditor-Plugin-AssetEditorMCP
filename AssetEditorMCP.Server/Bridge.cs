@@ -42,7 +42,7 @@ internal static class Bridge
         try
         {
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
-            timeout.CancelAfter(TimeSpan.FromSeconds(60));
+            timeout.CancelAfter(request.IsBulk ? TimeSpan.FromMinutes(16) : TimeSpan.FromSeconds(60));
             await using var pipe = new NamedPipeClientStream(".", Endpoint(), PipeDirection.InOut,
                 PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly, TokenImpersonationLevel.Identification);
             await pipe.ConnectAsync(3000, timeout.Token);

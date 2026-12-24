@@ -19,8 +19,6 @@ internal sealed record AnimationLayout(AnimationFile File, int DurationOffset, A
 
     internal static AnimationLayout Parse(byte[] bytes)
     {
-        if (bytes.Length > 16 * 1024 * 1024)
-            throw new InvalidDataException("Use an animation up to 16 MiB.");
         using var stream = new MemoryStream(bytes, writable: false);
         using var input = new BinaryReader(stream, Encoding.UTF8);
         int Count(int max, string field, int min = 0)
@@ -104,9 +102,9 @@ internal sealed record AnimationLayout(AnimationFile File, int DurationOffset, A
             int rawSize = Channels(2) * 12 + Channels(3) * 8;
             if (version != 8)
                 stride = rawSize;
-            int count = Count(12000, "frame count");
+            int count = Count(Array.MaxLength, "frame count");
             frames += Math.Max(1, count);
-            if (frames > 12000 || frames * bones > 1_000_000 || (stride != 0 && count == 0))
+            if (frames * bones > Array.MaxLength / 40 || (stride != 0 && count == 0))
                 throw new InvalidDataException("Invalid or excessive animation frames.");
             blocks[part] = new(partStart, (int)stream.Position, stride, count);
             Skip(checked(stride * count));

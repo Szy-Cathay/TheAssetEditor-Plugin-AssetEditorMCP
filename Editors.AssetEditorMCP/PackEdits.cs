@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 using Shared.Core.Games;
 using Shared.Core.PackFiles;
 using Shared.Core.PackFiles.Models;
+using System.Reflection;
 using Shared.Core.PackFiles.Models.FileSources;
 using Shared.Core.PackFiles.Utility;
 using Shared.Core.ToolCreation;
@@ -120,7 +121,7 @@ internal sealed partial class EditorTools
     {
         using var input = File.OpenRead(path);
         if (input.Length > AssetData.MaxSize)
-            throw new InvalidDataException("Import exceeds 64 MiB.");
+            throw new InvalidDataException("Import exceeds the AE byte array limit.");
         var bytes = new byte[input.Length];
         input.ReadExactly(bytes);
         return bytes;
@@ -135,20 +136,24 @@ internal sealed partial class EditorTools
         return new { fileName = r.FileName, bytes = data.Length, sha256 = AssetData.Hash(data) };
     }
 
+    // SaveToDisk rewrites the container header. Copy flags and dependencies without sharing mutable state.
+    private static PFHeader PackHeader(IPackFileContainer pack) =>
+        pack.GetType().GetProperty("Header")?.GetValue(pack) as PFHeader
+            ?? throw new InvalidOperationException("AE cannot expose this pack header for a copy.");
+
     private object Save(Request r)
     {
         if (!r.Confirm)
             throw new ArgumentException("Explicit confirm=true is required for a pack save.");
         var target = Editable(r.PackId);
         var folder = target.ContainerType == PackFileContainerType.SystemFolder;
-        var newOutput = folder || string.IsNullOrEmpty(target.SystemFilePath);
+        var copy = !folder && !string.IsNullOrEmpty(target.SystemFilePath) && r.FileName != null;
+        var newOutput = folder || copy || string.IsNullOrEmpty(target.SystemFilePath);
         if (newOutput && !current.Exchange)
             throw new UnauthorizedAccessException("Saving a new pack requires exchange folder access.");
         var excludedTabs = editors.HasUnsavedChanges();
         if (excludedTabs && !(r.PackFilesOnly && newOutput && ui))
             throw new InvalidOperationException("Finish unsaved editor changes first. For a NEW output with UI access, packFilesOnly=true explicitly excludes unsaved tabs.");
-        if (!newOutput && r.FileName != null)
-            throw new ArgumentException("An existing pack can only be saved to its current path.");
         var path = newOutput ? Paths.Exchange(exchange, r.FileName, true) : target.SystemFilePath!;
         if (!path.EndsWith(".pack", StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException("A .pack filename is required.");
@@ -174,8 +179,8 @@ internal sealed partial class EditorTools
         }
         if (r.ModelPaths != null)
         {
-            if (r.ModelPaths.Length is < 1 or > 16)
-                throw new ArgumentException("Supply 1-16 modelPaths or omit the dependency guard.");
+            if (r.ModelPaths.Length == 0)
+                throw new ArgumentException("Supply nonempty modelPaths or omit the dependency guard.");
             foreach (var model in r.ModelPaths.Select(Paths.Asset).Distinct())
             {
                 var check = ModelCheck(target, model);
@@ -183,14 +188,42 @@ internal sealed partial class EditorTools
                     throw new InvalidDataException($"Pack save blocked for {model}: {issue.Status} {issue.Path}. Review ae_check_model_dependencies.");
             }
         }
-        packs.SavePackContainer(target, path, createBackup: !newOutput);
+        if (folder || copy)
+        {
+            // A folder's normal SaveToDisk duplicates the entire project in MemorySource objects.
+            // Let AE serialize detached, disk-backed entries instead. Never repoint the live source.
+            var game = GameInformationDatabase.GetGameById(target.PackFileSettings.Game);
+            // 0.81 keeps the writable container internal. Bind only this known host API, never a client type or method.
+            var type = typeof(IPackFileContainer).Assembly.GetType("Shared.Core.PackFiles.Models.Containers.PackFileContainer", true)!;
+            var factory = type.GetMethods(BindingFlags.Public | BindingFlags.Static).Single(m =>
+                m.Name == "CreatePackFile" && m.GetParameters().Length == 4 && m.GetParameters()[3].IsOptional);
+            var output = (IPackFileContainer)factory.Invoke(null, [target.Name, game.Game, path, null])!;
+            if (copy)
+            {
+                var original = PackHeader(target);
+                var destination = PackHeader(output);
+                destination.ByteMask = original.ByteMask;
+                destination.DependantFiles = [.. original.DependantFiles];
+            }
+            var add = type.GetMethod("AddOrUpdateFile", [typeof(string), typeof(PackFile)])!
+                .CreateDelegate<Action<string, PackFile>>(output);
+            var save = type.GetMethod("SaveToDisk", [typeof(string), typeof(bool), typeof(GameInformation)])!
+                .CreateDelegate<Action<string, bool, GameInformation>>(output);
+            output.PackFileSettings.IgnoredFilesWhenSerializing = new(target.PackFileSettings.IgnoredFilesWhenSerializing);
+            output.PackFileSettings.EnablePackFileCorruptionDetection = target.PackFileSettings.EnablePackFileCorruptionDetection;
+            foreach (var (relative, entry) in target.GetAllFiles())
+                add(relative, new PackFile(entry.Name, entry.DataSource));
+            save(path, false, game);
+        }
+        else
+            packs.SavePackContainer(target, path, createBackup: !newOutput);
         var stamp = PackFileStamp.Read(path) ?? throw new IOException("Saved pack missing after save.");
-        if (!folder)
+        if (!folder && !copy)
         {
             diskVersions.AddOrUpdate(target, stamp);
             savedHere.AddOrUpdate(target, path);
         }
-        return new { packId = Id(target), output = current.Exchange ? path : Path.GetFileName(path), bytes = stamp.Length, folderBuild = folder,
+        return new { packId = Id(target), output = current.Exchange ? path : Path.GetFileName(path), bytes = stamp.Length, folderBuild = folder, detachedCopy = copy,
             backupRequested = !newOutput, excludedUnsavedTabs = excludedTabs, checkedModels = r.ModelPaths,
             pendingPackChanges = packs.HasUnsavedChanges(target) };
     }

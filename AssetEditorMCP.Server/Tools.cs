@@ -4,7 +4,7 @@ using ModelContextProtocol.Server;
 
 namespace AssetEditorMCP;
 
-internal static class Tools
+internal static partial class Tools
 {
     [McpServerTool(Name = "ae_status", ReadOnly = true, OpenWorld = false)]
     [Description("Return connected AssetEditor process, game, plugin version, permissions and unsaved state.")]
@@ -43,31 +43,31 @@ internal static class Tools
         Bridge.Call(new("inspect", packId, path), ct);
 
     [McpServerTool(Name = "ae_workflow_inspect", ReadOnly = true, OpenWorld = false)]
-    [Description("Inventory a small loaded non-game mod pack or folder (up to 128 files and 128 MiB), producing a sorted path+SHA256 receipt and model dependency checks. Review blockers and unchecked files before ae_workflow_build. Does not include unsaved editor tabs.")]
-    public static Task<CallToolResult> WorkflowInspect(string packId, CancellationToken ct) =>
-        Bridge.Call(new("workflowIndex", PackId: packId), ct);
+    [Description("Inventory a loaded non-game project, with sorted receipt and model dependency checks. Page files with offset and limit (1-128). Pass returned snapshot for subsequent pages of the same review. Omit for a fresh scan. For large builds use the complete manifestSha256. Review blockers and unchecked files before ae_workflow_build. Does not include unsaved editor tabs.")]
+    public static Task<CallToolResult> WorkflowInspect(string packId, CancellationToken ct, int offset = 0, int limit = 128, string? snapshot = null) =>
+        Bridge.Call(new("workflowIndex", PackId: packId, Offset: offset, Limit: limit, SourceSha256: snapshot), ct);
 
     [McpServerTool(Name = "ae_workflow_run", Destructive = false, OpenWorld = false)]
-    [Description("Stage 1-12 steps in memory for one editable targetPackId. Each step specifies tool, packId, path, sourceSha256, targetPath and options (only operation-specific parameters). Supported: ae_vfx_edit, ae_bmd_move, ae_csc_edit, ae_audio_convert, ae_soundbank_extract, ae_animation_trim, ae_texture_convert, ae_copy_asset, and link_csc {index,scenePath} referencing another CSC output. Sources must exist before the run. No overwrite. Review canApply, steps and receipt then repeat with confirm=true and expectedSha256=planSha256. Folder writes are immediate. On interruption verify receipt, replan with resumeSha256=manifestSha256. Does not save a pack.")]
+    [Description("Stage one or more steps in memory for one editable targetPackId. Each step specifies tool, packId, path, sourceSha256, targetPath and options (only operation-specific parameters). Supported: ae_vfx_edit, ae_bmd_move, ae_csc_edit, ae_audio_convert, ae_soundbank_extract, ae_animation_trim, ae_texture_convert, ae_copy_asset, ae_soundbank_extract_raw, ae_soundbank_event, ae_texture_compress, ae_meta_edit, ae_data_edit, ae_animation_keyframes, and link_csc {index,scenePath} referencing another CSC output. Sources must exist before the run. No overwrite. Review canApply, steps and receipt then repeat with confirm=true and expectedSha256=planSha256. Folder writes are immediate. On interruption verify receipt, replan with resumeSha256=manifestSha256. Does not save a pack.")]
     public static Task<CallToolResult> WorkflowRun(string targetPackId, WorkflowStep[] steps, CancellationToken ct,
-        string? resumeSha256 = null, bool confirm = false, string? expectedSha256 = null) =>
-        Bridge.Call(new("workflowRun", TargetPackId: targetPackId, Steps: steps, SourceSha256: resumeSha256,
+        string? resumeSha256 = null, bool confirm = false, string? expectedSha256 = null, int offset = 0, int limit = 128) =>
+        Bridge.Call(new("workflowRun", Offset: offset, Limit: limit, TargetPackId: targetPackId, Steps: steps, SourceSha256: resumeSha256,
             Confirm: confirm, ExpectedSha256: expectedSha256), ct);
 
     [McpServerTool(Name = "ae_workflow_build", Destructive = false, OpenWorld = false)]
-    [Description("Build the entire active new mod pack or folder into a NEW .pack in the exchange folder. Requires exact receipt from ae_workflow_inspect, clean editor tabs and model checks. Review plan, then repeat with confirm=true and expectedSha256=planSha256. Reopens the saved pack read-only for hash verification. Never publishes.")]
-    public static Task<CallToolResult> WorkflowBuild(string packId, ReceiptFile[] receipt, string fileName, CancellationToken ct,
+    [Description("Build the entire active mod pack or folder into a NEW .pack in the exchange folder. For an existing pack, builds a detached copy without saving the original. Requires either complete receipt or manifestSha256 from ae_workflow_inspect, clean tabs and model checks. Only after reviewing unresolved references set allowDependencyIssues=true to package unchanged content with warnings. Review plan, then repeat with confirm=true and expectedSha256=planSha256. Reopens the saved pack read-only for hash verification. Never publishes.")]
+    public static Task<CallToolResult> WorkflowBuild(string packId, string fileName, CancellationToken ct, ReceiptFile[]? receipt = null, string? manifestSha256 = null, bool allowDependencyIssues = false,
         bool confirm = false, string? expectedSha256 = null) =>
-        Bridge.Call(new("workflowBuild", PackId: packId, Receipt: receipt, FileName: fileName,
+        Bridge.Call(new("workflowBuild", PackId: packId, SourceSha256: manifestSha256, AllowDependencyIssues: allowDependencyIssues, Receipt: receipt, FileName: fileName,
             Confirm: confirm, ExpectedSha256: expectedSha256), ct);
 
     [McpServerTool(Name = "ae_audio_inspect", ReadOnly = true, OpenWorld = false)]
-    [Description("Decode a short PCM16 WAV or Wwise V132 Vorbis WEM using AE. Returns sample rate, channels, frame count, seconds, peak, RMS and 32 time bins of normalized peaks. Mono/stereo <=60 seconds. No playback.")]
+    [Description("Decode a PCM16 WAV or Wwise V132 Vorbis WEM using AE. Returns sample rate, channels, frame count, seconds, peak, RMS and 32 time bins of normalized peaks. Mono/stereo <=60 seconds. No playback.")]
     public static Task<CallToolResult> AudioInspect(string packId, string path, CancellationToken ct) =>
         Bridge.Call(new("audioInfo", packId, path), ct);
 
     [McpServerTool(Name = "ae_audio_convert", Destructive = false, OpenWorld = false)]
-    [Description("Render a short WAV/WEM to a NEW .wav (PCM16) or .wem (lossy Vorbis V132). Optional decoded sample frame range [startFrame,endFrame), gainDb -60 to +12. No resampling. Does not copy cues or loop metadata. Review plan then repeat with confirm=true, expectedSha256=planSha256. Folder projects write immediately.")]
+    [Description("Render a WAV/WEM to a NEW .wav (PCM16) or .wem (lossy Vorbis V132). Optional decoded sample frame range [startFrame,endFrame), gainDb -60 to +12. No resampling. Does not copy cues or loop metadata. Review plan then repeat with confirm=true, expectedSha256=planSha256. Folder projects write immediately.")]
     public static Task<CallToolResult> AudioConvert(string packId, string path, string sourceSha256, string targetPackId, string targetPath,
         CancellationToken ct, int startFrame = 0, int? endFrame = null, float gainDb = 0, bool confirm = false, string? expectedSha256 = null) =>
         Bridge.Call(new("audioConvert", packId, path, SourceSha256: sourceSha256, TargetPackId: targetPackId, TargetPath: targetPath,
@@ -79,7 +79,7 @@ internal static class Tools
         Bridge.Call(new("bankInfo", packId, path, Offset: offset, Limit: limit, Audio: new(Id: id)), ct);
 
     [McpServerTool(Name = "ae_soundbank_extract", Destructive = false, OpenWorld = false)]
-    [Description("Extract a unique, complete short V132 WEM by embedded media id from ae_soundbank_inspect to a NEW .wem. Keeps original encoded bytes. Review plan then repeat with confirm=true and expectedSha256=planSha256. Folder projects write immediately.")]
+    [Description("Extract a unique, complete V132 WEM by embedded media id from ae_soundbank_inspect to a NEW .wem. Keeps original encoded bytes. Review plan then repeat with confirm=true and expectedSha256=planSha256. Folder projects write immediately.")]
     public static Task<CallToolResult> BankExtract(string packId, string path, uint id, string sourceSha256, string targetPackId,
         string targetPath, CancellationToken ct, bool confirm = false, string? expectedSha256 = null) =>
         Bridge.Call(new("bankExtract", packId, path, SourceSha256: sourceSha256, TargetPackId: targetPackId, TargetPath: targetPath,
@@ -163,7 +163,7 @@ internal static class Tools
         Bridge.Call(new("skin", TabId: tabId, NodeIds: [nodeId]), ct);
 
     [McpServerTool(Name = "ae_kitbash_set_weights", Destructive = true, OpenWorld = false)]
-    [Description("Replace influences on 1-16384 vertices of one editable weighted mesh in the active Kitbash tab. Supply sourceSha256, distinct boneIndices and matching positive weights. Normalizes to byte precision. Review plan and repeat with confirm=true and expectedSha256=planSha256. Returns an undoId. Does not save files.")]
+    [Description("Replace influences on selected vertices of one editable weighted mesh in the active Kitbash tab. Supply sourceSha256, distinct boneIndices and matching positive weights. Normalizes to byte precision. Review plan and repeat with confirm=true and expectedSha256=planSha256. Returns an undoId. Does not save files.")]
     public static Task<CallToolResult> KitbashSetWeights(string tabId, string nodeId, string sourceSha256, int[] vertexIds,
         int[] boneIndices, float[] weights, CancellationToken ct, bool confirm = false, string? expectedSha256 = null) =>
         Bridge.Call(new("meshWeights", TabId: tabId, NodeIds: [nodeId], SourceSha256: sourceSha256,
@@ -189,26 +189,26 @@ internal static class Tools
         Bridge.Call(new("animEntries", packId, path, Query: query, Offset: offset, Limit: limit), ct);
 
     [McpServerTool(Name = "ae_animpack_edit", Destructive = false, OpenWorld = false)]
-    [Description("Use sourceSha256 and index from ae_animpack_entries. extract creates a NEW pack asset with the same extension. remove or replace creates a NEW .animpack preserving all other raw files. For replace supply replacementPackId and replacementPath for a loaded asset with matching extension. Does not validate inner file semantics. Review plan, repeat with confirm=true and expectedSha256=planSha256. Folder projects write immediately.")]
+    [Description("Use sourceSha256 and index from ae_animpack_entries. extract creates a NEW pack asset with the same extension. rename (newName is an internal path with the same extension), remove or replace creates a NEW .animpack preserving all other raw files. For replace supply replacementPackId and replacementPath for a loaded asset with matching extension. Does not validate inner file semantics. Review plan, repeat with confirm=true and expectedSha256=planSha256. Folder projects write immediately.")]
     public static Task<CallToolResult> AnimpackEdit(string packId, string path, string sourceSha256, int index,
         string action, string targetPackId, string targetPath, CancellationToken ct, string? replacementPackId = null,
-        string? replacementPath = null, bool confirm = false, string? expectedSha256 = null) =>
+        string? replacementPath = null, string? newName = null, bool confirm = false, string? expectedSha256 = null) =>
         Bridge.Call(new("animEdit", packId, path, SourceSha256: sourceSha256, TargetPackId: targetPackId,
-            TargetPath: targetPath, Entry: new(index, action, replacementPackId, replacementPath), Confirm: confirm,
+            TargetPath: targetPath, Entry: new(index, action, replacementPackId, replacementPath, newName), Confirm: confirm,
             ExpectedSha256: expectedSha256), ct);
 
     [McpServerTool(Name = "ae_project_copy", Destructive = false, OpenWorld = false)]
-    [Description("Plan 1-64 pack assets [{packId,path,targetPath?}] for the active editable targetPackId. Deduplicates matching destinations, skips identical existing files and never replaces a different file. includeDependencies requires unchanged model paths and expands non-game references. Other mod dependencies require includeExternal. Check canApply, items and overrides, then repeat with confirm=true and expectedSha256=planSha256. Check state and receipt. If interrupted verify with ae_project_verify, replan with resumeSha256=manifestSha256 and confirm the new plan. Requires writes. Folder projects write immediately. Does not save a pack.")]
+    [Description("Plan pack assets (offset, limit 1-256 page the report, full plan applies) [{packId,path,targetPath?}] for the active editable targetPackId. Deduplicates matching destinations, skips identical existing files and never replaces a different file. includeDependencies requires unchanged model paths and expands non-game references. Other mod dependencies require includeExternal. Check canApply, items and overrides, then repeat with confirm=true and expectedSha256=planSha256. Check state and each receipt page. If interrupted verify with ae_project_verify, replan with resumeSha256=manifestSha256 and confirm the new plan. Requires writes. Folder projects write immediately. Does not save a pack.")]
     public static Task<CallToolResult> ProjectCopy(string targetPackId, ProjectFile[] files, CancellationToken ct,
         bool includeDependencies = false, bool includeExternal = false, string? resumeSha256 = null,
-        bool confirm = false, string? expectedSha256 = null) =>
+        bool confirm = false, string? expectedSha256 = null, int offset = 0, int limit = 128) =>
         Bridge.Call(new("projectCopy", TargetPackId: targetPackId, Project: new(files, includeDependencies, includeExternal),
-            SourceSha256: resumeSha256, Confirm: confirm, ExpectedSha256: expectedSha256), ct);
+            SourceSha256: resumeSha256, Confirm: confirm, ExpectedSha256: expectedSha256, Offset: offset, Limit: limit), ct);
 
     [McpServerTool(Name = "ae_project_verify", ReadOnly = true, OpenWorld = false)]
     [Description("Verify the receipt [{path,sha256}] from ae_project_copy in any one loaded packId, including a reloaded pack. Reports matching, changed, missing and excluded entries without modifying files or requiring exchange access. Only listed paths are checked.")]
-    public static Task<CallToolResult> ProjectVerify(string packId, ReceiptFile[] receipt, CancellationToken ct) =>
-        Bridge.Call(new("projectVerify", PackId: packId, Receipt: receipt), ct);
+    public static Task<CallToolResult> ProjectVerify(string packId, ReceiptFile[] receipt, CancellationToken ct, int offset = 0, int limit = 128) =>
+        Bridge.Call(new("projectVerify", PackId: packId, Receipt: receipt, Offset: offset, Limit: limit), ct);
 
     [McpServerTool(Name = "ae_gltf_inspect", ReadOnly = true, OpenWorld = false)]
     [Description("Validate a self-contained static binary glTF 2.0 (.glb) in the exchange folder. Returns file SHA-256 and scene statistics. No external URIs, skins, animations, morphs or compressed geometry. Requires exchange access and AE's built-in glTF plugin.")]
@@ -351,14 +351,14 @@ internal static class Tools
         Bridge.Call(new("geometry", TabId: tabId, NodeIds: [nodeId], Offset: offset, Limit: limit, Geometry: new(element, ids)), ct);
 
     [McpServerTool(Name = "ae_kitbash_edit_vertices", Destructive = true, OpenWorld = false)]
-    [Description("Move specific vertices of one editable mesh in the active Kitbash tab by translation [x,y,z] in local bind space and/or uvOffset [u,v] on the primary UV. Preserves authored normals, tangents and weights. Use 1-16384 distinct vertexIds and sourceSha256 from ae_kitbash_geometry. Review affected faces, then repeat with confirm=true and expectedSha256=planSha256. One undoable edit. Requires UI and writes. No save.")]
+    [Description("Move specific vertices of one editable mesh in the active Kitbash tab by translation [x,y,z] in local bind space and/or uvOffset [u,v] on the primary UV. Preserves authored normals, tangents and weights. Use distinct vertexIds and sourceSha256 from ae_kitbash_geometry. Review affected faces, then repeat with confirm=true and expectedSha256=planSha256. One undoable edit. Requires UI and writes. No save.")]
     public static Task<CallToolResult> EditVertices(string tabId, string nodeId, int[] vertexIds, string sourceSha256,
         CancellationToken ct, float[]? translation = null, float[]? uvOffset = null, bool confirm = false, string? expectedSha256 = null) =>
         Bridge.Call(new("meshVertices", TabId: tabId, NodeIds: [nodeId], SourceSha256: sourceSha256, Translation: translation,
             Geometry: new("vertices", vertexIds, uvOffset), Confirm: confirm, ExpectedSha256: expectedSha256), ct);
 
     [McpServerTool(Name = "ae_kitbash_edit_faces", Destructive = true, OpenWorld = false)]
-    [Description("Edit one mesh in the active Kitbash tab. action copy duplicates the chosen triangles as a new sibling, split separates them from the remainder, remove keeps only the remainder. Use 1-16384 distinct zero-based faceIds and sourceSha256 from ae_kitbash_geometry. Cannot leave an empty mesh. Review counts, then repeat with confirm=true and expectedSha256=planSha256. Use returned nodeIds and re-query geometry after edits. Requires UI and writes. Undoable, no save.")]
+    [Description("Edit one mesh in the active Kitbash tab. action copy duplicates the chosen triangles as a new sibling, split separates them from the remainder, remove keeps only the remainder. Use distinct zero-based faceIds and sourceSha256 from ae_kitbash_geometry. Cannot leave an empty mesh. Review counts, then repeat with confirm=true and expectedSha256=planSha256. Use returned nodeIds and re-query geometry after edits. Requires UI and writes. Undoable, no save.")]
     public static Task<CallToolResult> EditFaces(string tabId, string nodeId, int[] faceIds, string action, string sourceSha256,
         CancellationToken ct, bool confirm = false, string? expectedSha256 = null) =>
         Bridge.Call(new("meshFaces", TabId: tabId, NodeIds: [nodeId], SourceSha256: sourceSha256,
@@ -417,14 +417,14 @@ internal static class Tools
         Bridge.Call(new("meshRedo", TabId: tabId, UndoId: undoId), ct);
 
     [McpServerTool(Name = "ae_open_editor", Destructive = false, OpenWorld = false)]
-    [Description("Create a new tab without a file using a built-in AE Tools menu editorId with opensWithoutFile=true. Requires UI access. To open a specific file use ae_open_asset instead. Some editors cannot report unsaved changes and must be closed manually.")]
+    [Description("Create a new tab without a file using a built-in AE Tools menu editorId with opensWithoutFile=true. Requires UI access. To open a specific file use ae_open_asset instead. For untracked editors check ae_editor_state.canCloseUntracked.")]
     public static Task<CallToolResult> OpenEditor(string editorId, CancellationToken ct) =>
         Bridge.Call(new("openEditor", EditorId: editorId), ct);
 
     [McpServerTool(Name = "ae_close_tab", Destructive = true, OpenWorld = false)]
-    [Description("Close one clean, change-tracked tab created by this stdio session. Check ae_editor_state.canClose first. Requires UI access and confirm=true. Never saves or discards unsaved edits. Cannot close pre-existing tabs or separate windows.")]
-    public static Task<CallToolResult> CloseTab(string tabId, bool confirm, CancellationToken ct) =>
-        Bridge.Call(new("closeTab", TabId: tabId, Confirm: confirm), ct);
+    [Description("Close one clean, change-tracked tab created by this stdio session. Check ae_editor_state.canClose first. Requires UI access and confirm=true. For tabs without change tracking only, allowUntracked=true with write access accepts risk of discarding unreported edits. Only if canCloseReverted=true, closeReverted=true and write access allow closing a Kitbash tab after all edits by this session were undone, or a VFX tab restored byte-for-byte to its unchanged source. Other unsaved changes remain blocked. Cannot close pre-existing tabs or separate windows.")]
+    public static Task<CallToolResult> CloseTab(string tabId, bool confirm, CancellationToken ct, bool allowUntracked = false, bool closeReverted = false) =>
+        Bridge.Call(new("closeTab", TabId: tabId, Confirm: confirm, AllowUntracked: allowUntracked, CloseReverted: closeReverted), ct);
 
     [McpServerTool(Name = "ae_open_asset", Destructive = false, OpenWorld = false)]
     [Description("Open or select an asset tab in AE. Specify editorId from ae_asset_info if multiple editors match. Requires UI control.")]
@@ -478,7 +478,7 @@ internal static class Tools
         Bridge.Call(new("export", packId, path, FileName: fileName), ct);
 
     [McpServerTool(Name = "ae_save_pack", Destructive = true, OpenWorld = false)]
-    [Description("Save all pending pack changes with AE first-save backup. For unsaved packs or folder builds provide a NEW .pack fileName in the exchange folder. Confirm with confirm=true only when the user intends to save. Unsaved tabs block saving by default. On a new output with UI access, packFilesOnly=true excludes unsaved tabs. Supply modelPaths (1-16) to recheck dependencies and block saving if any listed model is not ready.")]
+    [Description("Save all pending pack changes with AE first-save backup. Provide a NEW .pack fileName in the exchange folder for a new pack or folder. For an existing pack, omit fileName to update in place or supply a new fileName to save a detached copy without changing the original or its pending changes. Confirm with confirm=true only when the user intends to save. Unsaved tabs block saving by default. On a new output with UI access, packFilesOnly=true excludes unsaved tabs. Supply nonempty modelPaths to recheck dependencies and block saving if any listed model is not ready.")]
     public static Task<CallToolResult> Save(string packId, bool confirm, CancellationToken ct, string? fileName = null,
         bool packFilesOnly = false, string[]? modelPaths = null) =>
         Bridge.Call(new("save", packId, FileName: fileName, Confirm: confirm, PackFilesOnly: packFilesOnly, ModelPaths: modelPaths), ct);

@@ -56,7 +56,7 @@ internal sealed partial class EditorTools
         if (!BmdFileNames.IsBmd(path) || r.Query is not (null or "prop" or "prefab" or "vfx" or "csc" or "pointLight" or "spotLight" or "sound"))
             throw new ArgumentException("Specify an AE BMD filename and a supported kind.");
         var ext = Path.GetExtension(path);
-        var bytes = SourceOfType(r, ext, 4 * 1024 * 1024);
+        var bytes = SourceOfType(r, ext);
         if (bytes.Length < 10 || !bytes.AsSpan().StartsWith("FASTBIN0"u8) || BitConverter.ToUInt16(bytes, 8) is < 11 or > 27)
             throw new InvalidDataException("Expected a FASTBIN0 scene, versions 11 through 27.");
         var sourceSha256 = AssetData.Hash(bytes);
@@ -105,7 +105,7 @@ internal sealed partial class EditorTools
     private object CompositeScene(Request r)
     {
         CheckPage(r);
-        var bytes = SourceOfType(r, ".csc", 4 * 1024 * 1024);
+        var bytes = SourceOfType(r, ".csc");
         var layout = CscLayout.Check(bytes);
         var assembly = BuiltinAssembly(CscPlugin) ?? throw new InvalidOperationException("Enable AE's built-in CSC editor and restart.");
         const string ns = "Editors.CscEditor.Data.";

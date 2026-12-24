@@ -60,7 +60,7 @@ public sealed partial class HostTests
         Logging.Configure(Serilog.Events.LogEventLevel.Error, exchange);
         if (Environment.GetEnvironmentVariable("AE_MCP_TEST_ARCHIVE") is { Length: > 0 } archive)
             Plugin = InstallTestPackage(archive).GetAwaiter().GetResult();
-        SetEnv("ASSETEDITOR_MCP_EXCHANGE", exchange);
+        SetEnv("ASSETEDITOR_MCP_EXCHANGE", Environment.GetEnvironmentVariable("AE_MCP_TEST_NO_EXCHANGE") == "1" ? null : exchange);
         SetEnv("ASSETEDITOR_MCP_CLIENT_KEY", null);
         SetEnv("ASSETEDITOR_MCP_ALLOW_UI", "1");
         SetEnv("ASSETEDITOR_MCP_ALLOW_WRITE", "1");
@@ -79,7 +79,8 @@ public sealed partial class HostTests
                 .OfType<System.Reflection.AssemblyConfigurationAttribute>().Single().Configuration;
             var builtins = Path.Combine(Root, "TheAssetEditor", "AssetEditor", "bin", configuration, "net10.0-windows", "Plugins");
             var config = new DependencyInjectionConfig(AssetEditorHost.CreateSetup(), loadResources: false,
-                pluginSearchPaths: [Plugin], builtInPluginsFolder: builtins);
+                pluginSearchPaths: Environment.GetEnvironmentVariable("AE_MCP_PEER_PLUGINS") is string peerRoot
+                    ? [Plugin, ..Directory.GetDirectories(peerRoot)] : [Plugin], builtInPluginsFolder: builtins);
             var dialogs = new Mock<IMessageDialogs>(MockBehavior.Strict);
             dialogs.Setup(d => d.ShowWaitCursor()).Returns(() => Mock.Of<IWaitCursor>());
             host = config.Build(true, services =>
@@ -303,6 +304,9 @@ public sealed partial class HostTests
         var testPack = packs.Single(p => p.GetProperty("selected").GetBoolean());
         var testId = testPack.GetProperty("packId").GetString()!;
         CheckGameWorkflow(call, packId, testId);
+        if (Environment.GetEnvironmentVariable("AE_MCP_CODEX_EXE") == null)
+            CheckRiggedExchange(packId, path, testId);
+        CheckProductionAssets(packId, testId, geometry);
         CheckGameEffect(call, packId, testId);
         CheckGameScenes(call, packId, testId);
         CheckGameAudio(call, packId, testId);
@@ -418,6 +422,7 @@ public sealed partial class HostTests
         TestContext.Out.WriteLine($"Kitbash sheet: {sheet.GetProperty("sha256")}");
         CheckWeightedGeometry(call, tabId, nodeIds[0], combined, View);
         CheckGameSkin(call, tabId, nodeIds[0], testId);
+        if (Environment.GetEnvironmentVariable("AE_MCP_CODEX_EXE") == null) CheckWeightTools(tabId, nodeIds[0], heads[0]);
         Assert.That(client.Reject("ae_kitbash_merge", new { tabId, nodeIds, confirm = true }),
             Does.Contain("material").IgnoreCase);
         var transform = call("ae_kitbash_transform", new { tabId, nodeIds, translation = new[] { 0.32, 0, 0 },
@@ -564,7 +569,7 @@ public sealed partial class HostTests
         using var auto = new StdioClient(Plugin, pin: false);
         var result = auto.Send("tools/list", new { });
         var tools = result.GetProperty("tools").EnumerateArray().ToArray();
-        Assert.That(tools.Select(t => t.GetProperty("name").GetString()).Distinct().Count(), Is.EqualTo(80));
+        Assert.That(tools.Select(t => t.GetProperty("name").GetString()).Distinct().Count(), Is.EqualTo(124));
         var policy = client.Call("ae_get_capabilities").GetProperty("tools").EnumerateArray().ToArray();
         Assert.That(policy.Select(t => t.GetProperty("name").GetString()), Is.EquivalentTo(tools.Select(t => t.GetProperty("name").GetString())));
         Assert.That(policy.All(t => t.GetProperty("permitted").GetBoolean()), Is.True);
@@ -860,6 +865,16 @@ public sealed partial class HostTests
         var copy = copied.GetProperty("nodeIds")[0].GetString()!;
         var pair = new[] { node, copy };
         client.Reject("ae_kitbash_merge", new { tabId, nodeIds = pair, confirm = false });
+        void SetCopyAttachment(string? point) => ui.Invoke(() =>
+        {
+            var manager = host.GetRequiredService<IEditorManager>();
+            var tab = manager.GetAllEditors()[manager.GetCurrentEditor()];
+            var state = host.GetRequiredService<IScopeRepository>().GetRequiredService<SelectionManager>(tab).GetState();
+            ((GameWorld.Core.SceneNodes.Rmv2MeshNode)state.SelectedObjects().Single()).AttachmentPointName = point!;
+        });
+        SetCopyAttachment("test_socket");
+        Assert.That(client.Reject("ae_kitbash_merge", new { tabId, nodeIds = pair, confirm = true }), Does.Contain("attachment"));
+        SetCopyAttachment(null);
         var merged = client.Call("ae_kitbash_merge", new { tabId, nodeIds = pair, confirm = true });
         Assert.That(merged.GetProperty("vertices").GetInt32(), Is.EqualTo(2 * original.GetProperty("vertices").GetInt32()));
         client.Reject("ae_kitbash_transform", new { tabId, nodeIds, translation = move });

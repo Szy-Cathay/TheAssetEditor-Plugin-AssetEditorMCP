@@ -70,7 +70,7 @@ internal sealed partial class EditorTools
         if (!string.Equals(sourceSha256, r.SourceSha256, StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("Stale geometry. Refresh ae_kitbash_skin.");
         var options = r.Rig ?? throw new ArgumentException("Supply weights.");
-        var vertices = ElementIds(options.VertexIds, geometry.VertexArray.Length, 16384);
+        var vertices = ElementIds(options.VertexIds, geometry.VertexArray.Length, geometry.VertexArray.Length);
         var indices = ElementIds(options.BoneIndices, skeleton.BoneCount, geometry.WeightCount);
         if (options.Weights is not { } weights || weights.Length != indices.Length || weights.Any(w => w <= 0 || !float.IsFinite(w)))
             throw new ArgumentException("Supply a positive weight for each bone.");

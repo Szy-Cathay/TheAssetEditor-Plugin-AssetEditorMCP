@@ -17,7 +17,7 @@ internal sealed partial class EditorTools
         using var stream = new MemoryStream(bytes, writable: false);
         using var input = new BinaryReader(stream);
         int count = input.ReadInt32();
-        if (count is < 0 or > 65536 || count > (bytes.Length - 4) / 7)
+        if (count < 0 || count > (bytes.Length - 4) / 7)
             throw new InvalidDataException("Invalid animation pack entry count.");
         var entries = new ChildFile[count];
         var utf8 = new UTF8Encoding(false, true);
@@ -62,8 +62,8 @@ internal sealed partial class EditorTools
             throw new InvalidOperationException("Refresh ae_animpack_entries before editing.");
         var entries = ReadAnimationIndex(source);
         var options = r.Entry ?? throw new ArgumentException("Entry required.");
-        if (options.Index < 0 || options.Index >= entries.Length || options.Action is not ("extract" or "replace" or "remove"))
-            throw new ArgumentException("Use a listed index and extract, replace or remove.");
+        if (options.Index < 0 || options.Index >= entries.Length || options.Action is not ("extract" or "replace" or "remove" or "rename"))
+            throw new ArgumentException("Use a listed index and extract, replace, rename or remove.");
         var child = entries[options.Index];
         var ext = Path.GetExtension(child.Name).ToLowerInvariant();
         byte[]? replacement = null;
@@ -75,6 +75,30 @@ internal sealed partial class EditorTools
         }
         else if (options.ReplacementPackId != null || options.ReplacementPath != null)
             throw new ArgumentException("Only replace accepts replacement inputs.");
+        if (options.Action == "rename")
+        {
+            var name = Paths.Asset(options.NewName);
+            var encoded = Encoding.UTF8.GetBytes(name);
+            if (encoded.Length > 1024 || string.IsNullOrEmpty(ext) || Path.GetExtension(name) != ext ||
+                entries.Any(x => x.Name.Replace('/','\\').Equals(name,StringComparison.OrdinalIgnoreCase)))
+                throw new ArgumentException("Choose a unique internal path of the same file type, up to 1024 UTF-8 bytes.");
+            int tail = child.DataOffset - sizeof(int);
+            long size = child.RecordOffset + 2L + encoded.Length + source.Length - tail;
+            if (size > AssetData.MaxSize) throw new InvalidDataException("The result exceeds the AE limit.");
+            using var buffer = new MemoryStream((int)size);
+            using var binary = new BinaryWriter(buffer);
+            binary.Write(source,0,child.RecordOffset);
+            binary.Write((short)encoded.Length);
+            binary.Write(encoded);
+            binary.Write(source,tail,source.Length-tail);
+            var renamed = buffer.GetBuffer();
+            var verify = ReadAnimationIndex(renamed);
+            if (verify.Length != entries.Length || verify[child.Index].Name != name ||
+                verify[child.Index].Digest(renamed) != child.Digest(source))
+                throw new InvalidDataException("Entry verification failed.");
+            return NewAssetPlan(r,".animpack",source,renamed,new { options.Action,child.Index,child.Name,newName = name,child.Size });
+        }
+        if (options.NewName != null) throw new ArgumentException("Only rename accepts newName.");
         var extract = options.Action == "extract";
         byte[] output;
         if (extract)
@@ -88,10 +112,10 @@ internal sealed partial class EditorTools
             var after = child.DataOffset + child.Size;
             var remaining = source.Length - after;
             int count = entries.Length - (replacement == null ? 1 : 0);
-            var length = (replacement == null ? child.RecordOffset : child.DataOffset + replacement.Length) + remaining;
+            long length = (replacement == null ? child.RecordOffset : (long)child.DataOffset + replacement.Length) + remaining;
             if (count < 1 || length > AssetData.MaxSize)
-                throw new ArgumentException("Result would be empty or over 64 MiB.");
-            using var stream = new MemoryStream(length);
+                throw new ArgumentException("Result would be empty or too large for AE.");
+            using var stream = new MemoryStream((int)length);
             using var writer = new BinaryWriter(stream);
             writer.Write(count);
             writer.Write(source, 4, child.RecordOffset - 4);
@@ -102,7 +126,7 @@ internal sealed partial class EditorTools
                 writer.Write(replacement);
             }
             writer.Write(source, after, remaining);
-            output = stream.ToArray();
+            output = stream.GetBuffer();
             if (ReadAnimationIndex(output).Length != count)
                 throw new InvalidDataException("Animation pack readback failed.");
         }

@@ -1,0 +1,628 @@
+﻿来源,模块,源码标识,分类,可调用入口或限制
+AE,AnimationFragmentEditor,CopyFullPathActionCommand,部分对应,ae_animpack_entries、ae_animpack_edit、ae_animation_batch_export。条目提取、移除、替换和原动作导出，未复刻独立槽表导出器
+AE,AnimationFragmentEditor,CreateEmptyWarhammer3AnimSetFileActionCommand,保留,示例库、模板或专用报告未提供一一对应的执行入口
+AE,AnimationFragmentEditor,CreateEmptyWarhammer3AnimSetFileCommand,保留,示例库、模板或专用报告未提供一一对应的执行入口
+AE,AnimationFragmentEditor,CreateExampleAnimationDbCommand,保留,示例库、模板或专用报告未提供一一对应的执行入口
+AE,AnimationFragmentEditor,ExportAnimationSlotCommand,部分对应,ae_animpack_entries、ae_animpack_edit、ae_animation_batch_export。条目提取、移除、替换和原动作导出，未复刻独立槽表导出器
+AE,AnimationFragmentEditor,ExportAnimationSlotsWh2ActionCommand,部分对应,ae_animpack_entries、ae_animpack_edit、ae_animation_batch_export。条目提取、移除、替换和原动作导出，未复刻独立槽表导出器
+AE,AnimationFragmentEditor,ExportAnimationSlotsWh3ActionCommand,部分对应,ae_animpack_entries、ae_animpack_edit、ae_animation_batch_export。条目提取、移除、替换和原动作导出，未复刻独立槽表导出器
+AE,AnimationFragmentEditor,GenerateMetaJsonDataReportCommand,保留,示例库、模板或专用报告未提供一一对应的执行入口
+AE,AnimationFragmentEditor,OpenActionCommand,部分对应,ae_animpack_entries、ae_animpack_edit、ae_animation_batch_export。条目提取、移除、替换和原动作导出，未复刻独立槽表导出器
+AE,AnimationFragmentEditor,Process,部分对应,ae_animpack_entries、ae_animpack_edit、ae_animation_batch_export。条目提取、移除、替换和原动作导出，未复刻独立槽表导出器
+AE,AnimationFragmentEditor,RedoCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,AnimationFragmentEditor,RemoveActionCommand,专用入口,ae_animpack_edit
+AE,AnimationFragmentEditor,RemoveSelectedFileCommand,专用入口,ae_animpack_edit
+AE,AnimationFragmentEditor,RenameActionCommand,专用入口,ae_animpack_edit
+AE,AnimationFragmentEditor,RenameSelectedFileCommand,专用入口,ae_animpack_edit
+AE,AnimationFragmentEditor,SaveActionCommand,部分对应,ae_animpack_entries、ae_animpack_edit、ae_animation_batch_export。条目提取、移除、替换和原动作导出，未复刻独立槽表导出器
+AE,AnimationFragmentEditor,UndoCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,AnimationReTarget,ClearRelativeBoneCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,AnimationReTarget,ResetSelectedBoneCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,AnimationReTarget,ShowBoneMappingWindowCommand,部分对应,ae_editor_bind、ae_animation_retarget。显式指定骨骼映射及输出，独立对话框不调用
+AE,AnimationReTarget,ShowSaveSettingsCommand,部分对应,ae_editor_bind、ae_animation_retarget。显式指定骨骼映射及输出，独立对话框不调用
+AE,AnimationReTarget,UpdateAnimationCommand,部分对应,ae_editor_bind、ae_animation_retarget。显式指定骨骼映射及输出，独立对话框不调用
+事件,AnimationReTarget,BatchButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AnimationReTarget,BrowseButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AnimationReTarget,CancelButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AnimationReTarget,CloseButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AnimationReTarget,OkButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AnimationReTarget,SaveButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,AssetEditor,BrowseCommand,保留,依赖资源管理器或本机目录选择，文件交换使用单独授权的目录
+AE,AssetEditor,CancelCommand,保留,主窗体生命周期或停靠布局，不能替代为文档操作
+AE,AssetEditor,ClearAssetEditorFolderCommand,保留,依赖资源管理器或本机目录选择，文件交换使用单独授权的目录
+AE,AssetEditor,ClearCommand,保留,宿主通用页面动作或全局设置，未提供对象级入口
+AE,AssetEditor,ClearConsoleCommand,保留,宿主内部调试及日志界面，未提供稳定的结构化结果
+AE,AssetEditor,ClearRecentPackFilesCommand,保留,宿主通用页面动作或全局设置，未提供对象级入口
+AE,AssetEditor,CloseAllToolsCommand,部分对应,ae_editor_state、ae_close_tab。按会话逐个核对文件和未保存状态
+AE,AssetEditor,CloseOtherToolsCommand,部分对应,ae_editor_state、ae_close_tab。按会话逐个核对文件和未保存状态
+AE,AssetEditor,CloseToolCommand,部分对应,ae_editor_state、ae_close_tab。按会话逐个核对文件和未保存状态
+AE,AssetEditor,CloseToolsToLeftCommand,部分对应,ae_editor_state、ae_close_tab。按会话逐个核对文件和未保存状态
+AE,AssetEditor,CloseToolsToRightCommand,部分对应,ae_editor_state、ae_close_tab。按会话逐个核对文件和未保存状态
+AE,AssetEditor,CloseWindowActionCommand,保留,主窗体生命周期或停靠布局，不能替代为文档操作
+AE,AssetEditor,ClosingCommand,保留,主窗体生命周期或停靠布局，不能替代为文档操作
+AE,AssetEditor,Command,保留,通用绑定或框架标识，缺少独立业务语义
+AE,AssetEditor,CreateNewPackCommand,专用入口,ae_create_pack
+AE,AssetEditor,CreateNewProjectCommand,部分对应,ae_list_packs、ae_load_pack、ae_project_copy、ae_workflow_build。已加载游戏包与受支持工程，不能更换全局游戏目录
+AE,AssetEditor,DownloadRmeCommand,保留,宿主升级器或下载器，超出插件市场的包操作范围
+AE,AssetEditor,ImportPackAsAsProjectCommand,部分对应,ae_list_packs、ae_load_pack、ae_project_copy、ae_workflow_build。已加载游戏包与受支持工程，不能更换全局游戏目录
+AE,AssetEditor,ImportPackAsProjectCommand,部分对应,ae_list_packs、ae_load_pack、ae_project_copy、ae_workflow_build。已加载游戏包与受支持工程，不能更换全局游戏目录
+AE,AssetEditor,ImportReferencePackCommand,专用入口,ae_load_pack
+AE,AssetEditor,InstallCommand,部分对应,ae_plugin_market。限插件市场对象，非宿主更新
+AE,AssetEditor,InstallFromFileCommand,部分对应,ae_plugin_market。限插件市场对象，非宿主更新
+AE,AssetEditor,OpenAboutCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,OpenAboutWindowCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,OpenAnimatedPropTutorialCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,OpenAnimationBasicsTutorialCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,OpenApplicationFolderCommand,保留,依赖资源管理器或本机目录选择，文件交换使用单独授权的目录
+AE,AssetEditor,OpenAssetEdBasic0TutorialCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,OpenAssetEdBasic1TutorialCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,OpenAssetEditorFolderCommand,保留,依赖资源管理器或本机目录选择，文件交换使用单独授权的目录
+AE,AssetEditor,OpenCommand,专用入口,ae_open_editor、ae_open_asset
+AE,AssetEditor,OpenDiscordCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,OpenEditorCommand,专用入口,ae_open_editor、ae_open_asset
+AE,AssetEditor,OpenFolderCommand,保留,依赖资源管理器或本机目录选择，文件交换使用单独授权的目录
+AE,AssetEditor,OpenGamePackCommand,部分对应,ae_list_packs、ae_load_pack、ae_project_copy、ae_workflow_build。已加载游戏包与受支持工程，不能更换全局游戏目录
+AE,AssetEditor,OpenGamePacksCommand,部分对应,ae_list_packs、ae_load_pack、ae_project_copy、ae_workflow_build。已加载游戏包与受支持工程，不能更换全局游戏目录
+AE,AssetEditor,OpenHelpCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,OpenHelpPageCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,OpenKostalynTutorialCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,OpenLicenseCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,OpenModdingWikiCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,OpenPackForEditingCommand,专用入口,ae_load_pack
+AE,AssetEditor,OpenPatreonCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,OpenProjectCommand,部分对应,ae_list_packs、ae_load_pack、ae_project_copy、ae_workflow_build。已加载游戏包与受支持工程，不能更换全局游戏目录
+AE,AssetEditor,OpenProjectFolderCommand,部分对应,ae_list_packs、ae_load_pack、ae_project_copy、ae_workflow_build。已加载游戏包与受支持工程，不能更换全局游戏目录
+AE,AssetEditor,OpenRecolouringModelsTutorialCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,OpenRepoCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,OpenRepositoryCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,OpenSettingsDialogCommand,部分对应,ae_plugin_configure。限已支持插件的配置字段
+AE,AssetEditor,OpenSettingsWindowCommand,部分对应,ae_plugin_configure。限已支持插件的配置字段
+AE,AssetEditor,OpenSkragTutorialCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,OpenThirdPartyNoticesCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,OpenTzarGuardTutorialCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,OpenUpdaterWindowCommand,保留,宿主升级器或下载器，超出插件市场的包操作范围
+AE,AssetEditor,OpenWebpageCommand,保留,外链、教程、许可或帮助窗口，依赖宿主导航和桌面
+AE,AssetEditor,PrintScopeCommand,保留,宿主内部调试及日志界面，未提供稳定的结构化结果
+AE,AssetEditor,PrintScopesCommand,保留,宿主内部调试及日志界面，未提供稳定的结构化结果
+AE,AssetEditor,PrintTrackedGraphicsResourcesCommand,保留,宿主内部调试及日志界面，未提供稳定的结构化结果
+AE,AssetEditor,RefreshCommand,部分对应,ae_plugin_market。限插件市场对象，非宿主更新
+AE,AssetEditor,RemoveCommand,部分对应,ae_plugin_market。限插件市场对象，非宿主更新
+AE,AssetEditor,RemoveSelectedCommand,保留,宿主通用页面动作或全局设置，未提供对象级入口
+AE,AssetEditor,SaveActivePackCommand,专用入口,ae_save_pack
+AE,AssetEditor,SaveCommand,保留,宿主通用页面动作或全局设置，未提供对象级入口
+AE,AssetEditor,SkipVersionCommand,保留,宿主升级器或下载器，超出插件市场的包操作范围
+AE,AssetEditor,Source,保留,通用绑定或框架标识，缺少独立业务语义
+AE,AssetEditor,TogglePackFileExplorerCommand,保留,主窗体生命周期或停靠布局，不能替代为文档操作
+AE,AssetEditor,TouchedFileRecorderExtractCommand,部分对应,ae_pack_report、ae_workflow_inspect。可查当前包，未复制宿主访问历史记录器
+AE,AssetEditor,TouchedFileRecorderPrintCommand,部分对应,ae_pack_report、ae_workflow_inspect。可查当前包，未复制宿主访问历史记录器
+AE,AssetEditor,TouchedFileRecorderStartCommand,部分对应,ae_pack_report、ae_workflow_inspect。可查当前包，未复制宿主访问历史记录器
+AE,AssetEditor,TouchedFileRecorderStopCommand,部分对应,ae_pack_report、ae_workflow_inspect。可查当前包，未复制宿主访问历史记录器
+AE,AssetEditor,UpdateCommand,部分对应,ae_plugin_market。限插件市场对象，非宿主更新
+事件,AssetEditor,AutoMinimize_Event,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AssetEditor,Button_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AssetEditor,CloseWindow_Event,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AssetEditor,ExitMenuItem_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AssetEditor,Help_Event,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AssetEditor,Minimize_Event,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AssetEditor,OnCloseButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AssetEditor,OnMaximizeRestoreButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AssetEditor,OnMinimizeButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AssetEditor,Reset_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,Audio,ExportCAVp8AsIvfCommand,保留,专用视频封装或对话报告，缺少对应 MCP 输出
+AE,Audio,ExportCAVp8AsWebMCommand,保留,专用视频封装或对话报告，缺少对应 MCP 输出
+AE,Audio,GenerateDialogueEventAndEventNamePrinterReportCommand,保留,专用视频封装或对话报告，缺少对应 MCP 输出
+AE,Audio,GenerateDialogueEventInfoPrinterReportCommand,保留,专用视频封装或对话报告，缺少对应 MCP 输出
+AE,Audio,PauseCommand,部分对应,ae_audio_play。仅支持该工具声明的播放动作
+AE,Audio,PlayCommand,部分对应,ae_audio_play。仅支持该工具声明的播放动作
+AE,Audio,PlayPauseCommand,部分对应,ae_audio_play。仅支持该工具声明的播放动作
+AE,AudioEditor,AddActionEventCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,AddDialogueEventByPasteCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,AddDialogueEventCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,AddRowsToViewerCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,AddStateCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,AddToAudioFilesCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,ClearTextCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,AudioEditor,CloseWindowActionCommand,保留,依赖外部目录、文件对话框或窗口生命周期
+AE,AudioEditor,CollapseOrExpandTreeCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,AudioEditor,CompileAudioProjectCommand,保留,需要专用工程转换、编译或合并流程，结构化字段编辑无法保证等价输出
+AE,AudioEditor,CopyRowsCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,Create,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,CreateAudioProjectCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,EditRowCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,EditViewerRowsCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,GenerateMergedDialogueEventSoundBankCommand,保留,需要专用工程转换、编译或合并流程，结构化字段编辑无法保证等价输出
+AE,AudioEditor,ImportWavFilesCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,LoadAudioProjectCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,MergeAudioProjectsCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,NewAudioProjectCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,OpenAudioProjectConverterCommand,保留,需要专用工程转换、编译或合并流程，结构化字段编辑无法保证等价输出
+AE,AudioEditor,OpenAudioProjectConverterWindowCommand,保留,需要专用工程转换、编译或合并流程，结构化字段编辑无法保证等价输出
+AE,AudioEditor,OpenAudioProjectMergerCommand,保留,需要专用工程转换、编译或合并流程，结构化字段编辑无法保证等价输出
+AE,AudioEditor,OpenAudioProjectMergerWindowCommand,保留,需要专用工程转换、编译或合并流程，结构化字段编辑无法保证等价输出
+AE,AudioEditor,OpenDialogueEventMergerCommand,保留,需要专用工程转换、编译或合并流程，结构化字段编辑无法保证等价输出
+AE,AudioEditor,OpenDialogueEventMergerWindowCommand,保留,需要专用工程转换、编译或合并流程，结构化字段编辑无法保证等价输出
+AE,AudioEditor,OpenMovieFileSelectionWindowCommand,保留,依赖外部目录、文件对话框或窗口生命周期
+AE,AudioEditor,OpenNewAudioProjectWindowCommand,保留,依赖外部目录、文件对话框或窗口生命周期
+AE,AudioEditor,PasteRowsCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,PasteViewerRowsCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,PlayWavCommand,专用入口,ae_audio_play
+AE,AudioEditor,ProcessAudioProjectConversionCommand,保留,需要专用工程转换、编译或合并流程，结构化字段编辑无法保证等价输出
+AE,AudioEditor,RedoCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,AudioEditor,RefreshSourceIdsCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,RemoveActionEventCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,RemoveDialogueEventCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,RemoveRowCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,RemoveSelectedAudioFilesCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,RemoveStateCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,RemoveViewerRowsCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,ResetFiltersCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,AudioEditor,ResetSearchQueryCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,AudioEditor,ResetSettingsCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,SaveAudioProjectCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,SetAudioFilesCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,SetBaseAudioProjectPathCommand,保留,依赖外部目录、文件对话框或窗口生命周期
+AE,AudioEditor,SetBnksDirectoryPathCommand,保留,依赖外部目录、文件对话框或窗口生命周期
+AE,AudioEditor,SetMergingAudioProjectPathCommand,保留,依赖外部目录、文件对话框或窗口生命周期
+AE,AudioEditor,SetNewFileLocationCommand,部分对应,ae_data_edit、ae_editor_controls、ae_editor_snapshot。仅 .aproj 可序列化数据和公开控件，不驱动表格剪贴板及向导
+AE,AudioEditor,SetOutputDirectoryPathCommand,保留,依赖外部目录、文件对话框或窗口生命周期
+AE,AudioEditor,SetRecommendedVOSettingsCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,AudioEditor,SetSoundbanksInfoXmlPathCommand,保留,依赖外部目录、文件对话框或窗口生命周期
+AE,AudioEditor,SetWemsDirectoryPathCommand,保留,依赖外部目录、文件对话框或窗口生命周期
+AE,AudioEditor,UndoCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+事件,AudioEditor,ClearButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AudioEditor,OnAudioFilesListViewMouseDoubleClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AudioEditor,OnAudioFilesListViewSelectionChanged,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AudioEditor,OnClearButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AudioEditor,OnDataGridSelectionChanged,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AudioEditor,OnListViewDrop,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AudioEditor,OnMouseDoubleClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AudioEditor,OnWatermarkComboBoxSelectionChanged,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,AudioExplorer,ExportSelectedAsWavCommand,专用入口,ae_soundbank_extract、ae_soundbank_extract_raw
+AE,AudioExplorer,ExportSelectedAsWemCommand,专用入口,ae_soundbank_extract、ae_soundbank_extract_raw
+AE,AudioExplorer,LoadAudioRepositoryForSelectedLanguagesCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,BmdEditor,AddCscCommand,专用入口,ae_scene_element
+AE,BmdEditor,AddDecalCommand,专用入口,ae_scene_element
+AE,BmdEditor,AddLightProbeCommand,专用入口,ae_scene_element
+AE,BmdEditor,AddPointLightCommand,专用入口,ae_scene_element
+AE,BmdEditor,AddPolyMeshCommand,专用入口,ae_scene_element
+AE,BmdEditor,AddPropCommand,专用入口,ae_scene_element
+AE,BmdEditor,AddSoundCommand,专用入口,ae_scene_element
+AE,BmdEditor,AddSpotLightCommand,专用入口,ae_scene_element
+AE,BmdEditor,AddTerrainHoleCommand,专用入口,ae_scene_element
+AE,BmdEditor,AddVfxCommand,专用入口,ae_scene_element
+AE,BmdEditor,DeleteSelectedCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,BmdEditor,ExportBmdAsTerryProjectCommand,部分对应,ae_editor_snapshot、ae_export_asset。原生文件副本，未接 Terry 工程生成向导
+AE,BmdEditor,ExportCommand,部分对应,ae_editor_snapshot、ae_export_asset。原生文件副本，未接 Terry 工程生成向导
+AE,BmdEditor,GizmoOffCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,BmdEditor,GizmoRotateCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,BmdEditor,GizmoScaleCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,BmdEditor,GizmoTranslateCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,BmdEditor,NavigateToReferencedFileCommand,部分对应,ae_open_asset、ae_resolve_asset。显式选择资产和编辑器，不显示文件选择器
+AE,BmdEditor,NewCommand,部分对应,ae_open_editor。仅支持可空白打开的编辑器
+AE,BmdEditor,OpenCommand,部分对应,ae_open_asset、ae_resolve_asset。显式选择资产和编辑器，不显示文件选择器
+AE,BmdEditor,RedoCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,BmdEditor,RefreshCommand,部分对应,ae_editor_controls。可读取实时状态，未触发外部文件重载
+AE,BmdEditor,SaveCommand,部分对应,ae_editor_snapshot。支持的文档另存副本，保留原标签状态
+AE,BmdEditor,UndoCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+事件,BmdEditor,AuxField_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,BmdEditor,AuxField_SelectionChanged,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,CampaignAnimationSetEditor,AddActionCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,AddDockCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,AddIdleCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,AddLocomotionCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,AddPersistentMetaDataCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,AddPortholeCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,AddPoseCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,AddSelectionCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,AddStatusCommand,部分对应,ae_data_edit。支持的 .bin 结构可增删数组项
+AE,CampaignAnimationSetEditor,AddTransitionCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,AddUnknownCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,FreezeAnimRootInAnimationCommand,部分对应,ae_animation_frames。以原动作根骨的选定范围复制，不复刻整套冻结向导
+AE,CampaignAnimationSetEditor,FreezeRootBoneCommand,部分对应,ae_animation_frames。以原动作根骨的选定范围复制，不复刻整套冻结向导
+AE,CampaignAnimationSetEditor,GenerateFromBattleSetCommand,保留,需要宿主专用上下文或独立转换流程，未提供同等入口
+AE,CampaignAnimationSetEditor,OpenCommand,部分对应,ae_open_asset、ae_resolve_asset。显式选择资产和编辑器，不显示文件选择器
+AE,CampaignAnimationSetEditor,RedoCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,RemoveActionCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,RemoveDockCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,RemoveIdleCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,RemoveLocomotionCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,RemovePersistentMetaDataCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,RemovePortholeCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,RemovePoseCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,RemoveSelectionCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,RemoveStatusCommand,部分对应,ae_data_edit。支持的 .bin 结构可增删数组项
+AE,CampaignAnimationSetEditor,RemoveTransitionCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,RemoveUnknownCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CampaignAnimationSetEditor,SaveAsClickedCommand,部分对应,ae_editor_snapshot。支持的文档另存副本，保留原标签状态
+AE,CampaignAnimationSetEditor,SaveClickedCommand,部分对应,ae_editor_snapshot。支持的文档另存副本，保留原标签状态
+AE,CampaignAnimationSetEditor,UndoCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+事件,CampaignAnimationSetEditor,FileListBox_MouseDoubleClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,CampaignAnimationSetEditor,FragmentListBox_MouseDoubleClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,CampaignAnimationSetEditor,Ok_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,CscEditor,AddAnimationCommand,专用入口,ae_scene_element
+AE,CscEditor,AddCameraCommand,专用入口,ae_scene_element
+AE,CscEditor,AddCompositeSceneCommand,专用入口,ae_scene_element
+AE,CscEditor,AddLocatorCommand,专用入口,ae_scene_element
+AE,CscEditor,AddModelCommand,专用入口,ae_scene_element
+AE,CscEditor,AddPointLightCommand,专用入口,ae_scene_element
+AE,CscEditor,AddPrefabCommand,专用入口,ae_scene_element
+AE,CscEditor,AddSfxCommand,专用入口,ae_scene_element
+AE,CscEditor,AddSpotLightCommand,专用入口,ae_scene_element
+AE,CscEditor,AddVariantModelCommand,专用入口,ae_scene_element
+AE,CscEditor,AddVfxCommand,专用入口,ae_scene_element
+AE,CscEditor,DeleteSelectedCommand,专用入口,ae_editor_control
+AE,CscEditor,DetachSelectedCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CscEditor,ElementTimelineClickCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CscEditor,FocusSelectedCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CscEditor,GizmoOffCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CscEditor,GizmoRotateCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CscEditor,GizmoScaleCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CscEditor,GizmoTranslateCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CscEditor,LookThroughCameraCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CscEditor,NewCommand,部分对应,ae_open_editor。仅支持可空白打开的编辑器
+AE,CscEditor,OpenCommand,部分对应,ae_open_asset、ae_resolve_asset。显式选择资产和编辑器，不显示文件选择器
+AE,CscEditor,PlayPauseCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CscEditor,RedoCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CscEditor,ResetViewCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CscEditor,SaveCommand,部分对应,ae_editor_snapshot。支持的文档另存副本，保留原标签状态
+AE,CscEditor,StopCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,CscEditor,UndoCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+事件,CscEditor,ComponentTree_Drop,界面事件,ae_editor_control /@Reparent
+事件,CscEditor,CurveVisibility_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,CscEditor,Redo_Click,界面事件,ae_editor_control /RedoCommand
+事件,CscEditor,Undo_Click,界面事件,ae_editor_control /UndoCommand
+AE,GameWorld,BoneSelectionCommand,部分对应,ae_animation_keyframes、ae_skeleton_edit。按骨骼索引编辑，不发出屏幕拾取事件
+AE,GameWorld,FaceSelectionCommand,专用入口,ae_kitbash_selection、ae_kitbash_select、ae_kitbash_edit_vertices
+AE,GameWorld,ObjectSelectionCommand,专用入口,ae_kitbash_selection、ae_kitbash_select、ae_kitbash_edit_vertices
+AE,GameWorld,ObjectSelectionModeCommand,专用入口,ae_kitbash_selection、ae_kitbash_select、ae_kitbash_edit_vertices
+AE,GameWorld,TransformBoneCommand,部分对应,ae_animation_keyframes、ae_skeleton_edit。按骨骼索引编辑，不发出屏幕拾取事件
+AE,GameWorld,TransformVertexCommand,专用入口,ae_kitbash_selection、ae_kitbash_select、ae_kitbash_edit_vertices
+AE,GameWorld,VertexSelectionCommand,专用入口,ae_kitbash_selection、ae_kitbash_select、ae_kitbash_edit_vertices
+AE,ImportExport,SelectAllAnimationsCommand,部分对应,ae_animation_batch_export。请求中明确列出所需动作
+AE,ImportExport,SelectNoneAnimationsCommand,部分对应,ae_animation_batch_export。请求中明确列出所需动作
+AE,KeyframeEditor,ApplyDuration,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,KeyframeEditor,ApplyInterpolationOnCurrentFrame,部分对应,ae_animation_keyframes、ae_animation_frames。按通道、帧段操作，不共享 UI 历史或剪贴板
+AE,KeyframeEditor,CopyCurrentPose,部分对应,ae_animation_frames。用原动作区间和骨骼索引传递数据，不访问系统剪贴板
+AE,KeyframeEditor,CopyPoseInRangeToClipboard,部分对应,ae_animation_frames。用原动作区间和骨骼索引传递数据，不访问系统剪贴板
+AE,KeyframeEditor,DeleteFrameBoneCommand,部分对应,ae_animation_frames。用原动作区间和骨骼索引传递数据，不访问系统剪贴板
+AE,KeyframeEditor,DuplicateFrame,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,KeyframeEditor,DuplicateFrameBoneCommand,部分对应,ae_animation_frames。用原动作区间和骨骼索引传递数据，不访问系统剪贴板
+AE,KeyframeEditor,EnterMoveMode,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,KeyframeEditor,EnterRotateMode,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,KeyframeEditor,EnterSelectMode,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,KeyframeEditor,InterpolateFramesBoneCommand,部分对应,ae_animation_keyframes、ae_animation_frames。按通道、帧段操作，不共享 UI 历史或剪贴板
+AE,KeyframeEditor,InterpolateFramesSelectedBonesBoneCommand,部分对应,ae_animation_keyframes、ae_animation_frames。按通道、帧段操作，不共享 UI 历史或剪贴板
+AE,KeyframeEditor,PasteIntoCurrentFrame,部分对应,ae_animation_frames。用原动作区间和骨骼索引传递数据，不访问系统剪贴板
+AE,KeyframeEditor,PasteIntoInRangeSelectedCurrentNodeFromClipboard,部分对应,ae_animation_frames。用原动作区间和骨骼索引传递数据，不访问系统剪贴板
+AE,KeyframeEditor,PasteIntoSelectedBonesInRangeTransformFromClipboardBoneCommand,部分对应,ae_animation_frames。用原动作区间和骨骼索引传递数据，不访问系统剪贴板
+AE,KeyframeEditor,PasteIntoSelectedBonesTransformBoneCommand,部分对应,ae_animation_frames。用原动作区间和骨骼索引传递数据，不访问系统剪贴板
+AE,KeyframeEditor,PasteIntoSelectedBonesTransformFromClipboardBoneCommand,部分对应,ae_animation_frames。用原动作区间和骨骼索引传递数据，不访问系统剪贴板
+AE,KeyframeEditor,PasteIntoSelectedCurrentNode,部分对应,ae_animation_frames。用原动作区间和骨骼索引传递数据，不访问系统剪贴板
+AE,KeyframeEditor,PastePoseInRangeFromClipboard,部分对应,ae_animation_frames。用原动作区间和骨骼索引传递数据，不访问系统剪贴板
+AE,KeyframeEditor,PastePreviousEditedNodesIntoCurrentPose,部分对应,ae_animation_frames。用原动作区间和骨骼索引传递数据，不访问系统剪贴板
+AE,KeyframeEditor,PasteWholeInRangeTransformFromClipboardBoneCommand,部分对应,ae_animation_frames。用原动作区间和骨骼索引传递数据，不访问系统剪贴板
+AE,KeyframeEditor,PasteWholeTransformBoneCommand,部分对应,ae_animation_frames。用原动作区间和骨骼索引传递数据，不访问系统剪贴板
+AE,KeyframeEditor,PasteWholeTransformFromClipboardBoneCommand,部分对应,ae_animation_frames。用原动作区间和骨骼索引传递数据，不访问系统剪贴板
+AE,KeyframeEditor,RemoveFrame,部分对应,ae_animation_frames。用原动作区间和骨骼索引传递数据，不访问系统剪贴板
+AE,KeyframeEditor,ResetDuration,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,KeyframeEditor,ResetInterpolationSlider,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,KeyframeEditor,ResetPose,部分对应,ae_animation_keyframes、ae_animation_frames。按通道、帧段操作，不共享 UI 历史或剪贴板
+AE,KeyframeEditor,ResetTransformBoneCommand,部分对应,ae_animation_keyframes、ae_animation_frames。按通道、帧段操作，不共享 UI 历史或剪贴板
+AE,KeyframeEditor,Save,专用入口,ae_editor_snapshot
+AE,KeyframeEditor,SaveAs,专用入口,ae_editor_snapshot
+AE,KeyframeEditor,SelectFrameAInterpolation,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,KeyframeEditor,SelectFrameBInterpolation,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,KeyframeEditor,SelectPreviousBones,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,KeyframeEditor,SetFrameLengthFromClipboard,部分对应,ae_animation_frames。用原动作区间和骨骼索引传递数据，不访问系统剪贴板
+AE,KeyframeEditor,SetFrameLengthMax,部分对应,ae_animation_keyframes、ae_animation_frames。按通道、帧段操作，不共享 UI 历史或剪贴板
+AE,KeyframeEditor,UndoPose,部分对应,ae_animation_keyframes、ae_animation_frames。按通道、帧段操作，不共享 UI 历史或剪贴板
+事件,KeyframeEditor,FrameNrCantBeEmpty,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,Kitbashing,AddFromSelectionCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,Kitbashing,AddObjectsToGroupCommand,部分对应,ae_kitbash_objects。通过解组、重组处理网格
+AE,Kitbashing,AddSelectionToAffectMeshCollectionCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,Kitbashing,ApplyCommand,保留,子窗口或上下文动作，需特定参数和宿主状态
+AE,Kitbashing,AssignMaterialFromOtherMeshCommand,专用入口,ae_kitbash_sync_material
+AE,Kitbashing,AssignMaterialFromOtherMeshUiCommand,专用入口,ae_kitbash_sync_material
+AE,Kitbashing,BaseImportReferenceCommand,部分对应,ae_kitbash_copy、ae_import_into_tab。指定来源，内置示例快捷按钮与浏览器不单独调用
+AE,Kitbashing,BrowseForReferenceCommand,部分对应,ae_kitbash_copy、ae_import_into_tab。指定来源，内置示例快捷按钮与浏览器不单独调用
+AE,Kitbashing,ClearAffectedMeshCollectionCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,Kitbashing,ClearSourceMeshesCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,Kitbashing,CombineMeshCommand,专用入口,ae_kitbash_merge
+AE,Kitbashing,Command,保留,通用命令名，无独立参数契约
+AE,Kitbashing,ConstructBoxUiCommand,专用入口,ae_kitbash_objects
+AE,Kitbashing,ConstructPlaneUiCommand,专用入口,ae_kitbash_objects
+AE,Kitbashing,ConstructPrimitiveCommand,专用入口,ae_kitbash_objects
+AE,Kitbashing,ConstructSphereUiCommand,专用入口,ae_kitbash_objects
+AE,Kitbashing,ConvertFaceToVertexCommand,专用入口,ae_kitbash_selection
+AE,Kitbashing,ConvertFacesToVertexSelectionCommand,专用入口,ae_kitbash_selection
+AE,Kitbashing,CopyPivotToAllMeshesCommand,专用入口,ae_kitbash_arrange
+AE,Kitbashing,CopyTexturesToOutputPack,部分对应,ae_kitbash_save_model、ae_project_copy、ae_gltf_export。另存或显式复制依赖，不触发交互保存
+AE,Kitbashing,CopyTexturesToPackCommand,部分对应,ae_kitbash_save_model、ae_project_copy、ae_gltf_export。另存或显式复制依赖，不触发交互保存
+AE,Kitbashing,CreateAnimatedMeshPoseCommand,专用入口,ae_kitbash_surface
+AE,Kitbashing,CreateStaticMeshCommand,专用入口,ae_kitbash_arrange
+AE,Kitbashing,DeleteFaceCommand,专用入口,ae_kitbash_edit_faces
+AE,Kitbashing,DeleteLodsCommand,专用入口,ae_kitbash_arrange
+AE,Kitbashing,DeleteObjectCommand,专用入口,ae_kitbash_objects
+AE,Kitbashing,DeleteObjectsCommand,专用入口,ae_kitbash_objects
+AE,Kitbashing,DivideObjectIntoSubmeshesCommand,专用入口,ae_kitbash_arrange
+AE,Kitbashing,DivideSubMeshCommand,专用入口,ae_kitbash_arrange
+AE,Kitbashing,DuplicateFacesCommand,专用入口,ae_kitbash_edit_faces
+AE,Kitbashing,DuplicateObjectCommand,专用入口,ae_kitbash_copy
+AE,Kitbashing,ExpandFaceSelectionCommand,专用入口,ae_kitbash_selection
+AE,Kitbashing,FaceSelectionModeCommand,专用入口,ae_kitbash_selection
+AE,Kitbashing,FirstFrameCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,Kitbashing,FocusCameraCommand,专用入口,ae_viewport_camera
+AE,Kitbashing,GroupItemsCommand,专用入口,ae_kitbash_objects
+AE,Kitbashing,GroupObjectsCommand,专用入口,ae_kitbash_objects
+AE,Kitbashing,HandleBrowseLocationCommand,保留,依赖系统目录选择框，受支持的数据交换使用会话目录
+AE,Kitbashing,HandleBrowseTextureCommand,专用入口,ae_kitbash_set_material
+AE,Kitbashing,HandleClearTextureCommand,专用入口,ae_kitbash_set_material
+AE,Kitbashing,HandlePreviewTextureCommand,专用入口,ae_texture_preview
+AE,Kitbashing,ImportGeneralReferenceCommand,部分对应,ae_kitbash_copy、ae_import_into_tab。指定来源，内置示例快捷按钮与浏览器不单独调用
+AE,Kitbashing,ImportKarlHammerReferenceCommand,部分对应,ae_kitbash_copy、ae_import_into_tab。指定来源，内置示例快捷按钮与浏览器不单独调用
+AE,Kitbashing,ImportReferenceMeshCommand,部分对应,ae_kitbash_copy、ae_import_into_tab。指定来源，内置示例快捷按钮与浏览器不单独调用
+AE,Kitbashing,ImportSettingsCommand,保留,子窗口或上下文动作，需特定参数和宿主状态
+AE,Kitbashing,LastFrameCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,Kitbashing,MergeObjectsCommand,专用入口,ae_kitbash_merge
+AE,Kitbashing,MoveGizmoModeCommand,专用入口,ae_editor_control
+AE,Kitbashing,NextFrameCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,Kitbashing,ObjectSelectionModeCommand,专用入口,ae_kitbash_select
+AE,Kitbashing,OpenMeshFitterToolCommand,专用入口,ae_kitbash_surface
+AE,Kitbashing,OpenModelCommand,专用入口,ae_open_asset
+AE,Kitbashing,OpenPhotoStudioCommand,部分对应,ae_viewport_capture、ae_viewport_camera、ae_viewport_render。可设镜头和渲染后截图，不创建独立工作室窗口
+AE,Kitbashing,OpenPinToolCommand,专用入口,ae_kitbash_pin
+AE,Kitbashing,OpenRenderSettingsWindowCommand,专用入口,ae_viewport_render
+AE,Kitbashing,OpenReriggingToolCommand,专用入口,ae_model_rerig
+AE,Kitbashing,OpenVertexDebuggerCommand,专用入口,ae_kitbash_geometry、ae_kitbash_surface
+AE,Kitbashing,PausePlayCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,Kitbashing,PinMeshToVertexCommand,专用入口,ae_kitbash_pin
+AE,Kitbashing,PrivFrameCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,Kitbashing,QuickExportPosedMeshCommand,部分对应,ae_kitbash_save_model、ae_project_copy、ae_gltf_export。另存或显式复制依赖，不触发交互保存
+AE,Kitbashing,ReduceMeshCommand,专用入口,ae_kitbash_arrange
+AE,Kitbashing,RefreshCameraValuesCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,Kitbashing,RemapBoneIndexesCommand,专用入口,ae_model_rerig
+AE,Kitbashing,ResetAttachmentPointListCommand,部分对应,ae_kitbash_geometry、ae_kitbash_shader。只处理公开字段，不重置未公开的组级挂点表
+AE,Kitbashing,ResetCameraCommand,专用入口,ae_viewport_camera
+AE,Kitbashing,RevertLodSettingsToDefaultsCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,Kitbashing,RotateGizmoModeCommand,专用入口,ae_editor_control
+AE,Kitbashing,SaveAsCommand,部分对应,ae_kitbash_save_model、ae_project_copy、ae_gltf_export。另存或显式复制依赖，不触发交互保存
+AE,Kitbashing,SaveCommand,部分对应,ae_kitbash_save_model、ae_project_copy、ae_gltf_export。另存或显式复制依赖，不触发交互保存
+AE,Kitbashing,SaveSettingsCommand,部分对应,ae_kitbash_save_model、ae_project_copy、ae_gltf_export。另存或显式复制依赖，不触发交互保存
+AE,Kitbashing,ScaleGizmoDownCommand,专用入口,ae_editor_control
+AE,Kitbashing,ScaleGizmoModeCommand,专用入口,ae_editor_control
+AE,Kitbashing,ScaleGizmoUpCommand,专用入口,ae_editor_control
+AE,Kitbashing,SelectGizmoModeCommand,专用入口,ae_editor_control
+AE,Kitbashing,SelectionCommand,专用入口,ae_kitbash_selection
+AE,Kitbashing,SetDefaultMatrixIndexCommand,部分对应,ae_kitbash_geometry、ae_kitbash_shader。只处理公开字段，不重置未公开的组级挂点表
+AE,Kitbashing,SetDefaultParentMatrixIndexCommand,部分对应,ae_kitbash_geometry、ae_kitbash_shader。只处理公开字段，不重置未公开的组级挂点表
+AE,Kitbashing,SetPivotPointCommand,专用入口,ae_kitbash_objects
+AE,Kitbashing,SetSelectionCommand,专用入口,ae_kitbash_selection
+AE,Kitbashing,SetSelectionModeCommand,专用入口,ae_kitbash_selection
+AE,Kitbashing,SkinWrapRiggingCommand,专用入口,ae_kitbash_skin_wrap
+AE,Kitbashing,SortMeshesCommand,专用入口,ae_kitbash_arrange
+AE,Kitbashing,TakeScreenshotCommand,专用入口,ae_viewport_capture
+AE,Kitbashing,ToggleViewSelectedCommand,专用入口,ae_kitbash_arrange
+AE,Kitbashing,TransformCommand,专用入口,ae_kitbash_transform
+AE,Kitbashing,UnGroupObjectsCommand,专用入口,ae_kitbash_objects
+AE,Kitbashing,UndoCommand,专用入口,ae_kitbash_undo
+AE,Kitbashing,VertexSelectionModeCommand,专用入口,ae_kitbash_selection
+事件,Kitbashing,Button_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,Kitbashing,CancelButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,Kitbashing,CancelButton_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,Kitbashing,OkButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,Kitbashing,OnApplyClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,Kitbashing,SaveButton_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,MetaDataEditor,BrowseAuraVfxCommand,部分对应,ae_superview_tracks、ae_data_edit。轨道与文档参数，不直接操作特效文件选择框
+AE,MetaDataEditor,BrowseWeaponVfxCommand,部分对应,ae_superview_tracks、ae_data_edit。轨道与文档参数，不直接操作特效文件选择框
+AE,MetaDataEditor,ClearAuraVfxCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,MetaDataEditor,ClearWeaponVfxCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,MetaDataEditor,CopyActionCommand,部分对应,ae_meta_edit。用显式标签和索引替代剪贴板或新建向导
+AE,MetaDataEditor,CopyPastCommand,部分对应,ae_meta_edit。用显式标签和索引替代剪贴板或新建向导
+AE,MetaDataEditor,CreateAnimationMetaFile,部分对应,ae_meta_edit。用显式标签和索引替代剪贴板或新建向导
+AE,MetaDataEditor,CreatePersistentMetaFile,部分对应,ae_meta_edit。用显式标签和索引替代剪贴板或新建向导
+AE,MetaDataEditor,DeleteActionCommand,部分对应,ae_meta_edit。用显式标签和索引替代剪贴板或新建向导
+AE,MetaDataEditor,DeleteEntryCommand,部分对应,ae_meta_edit。用显式标签和索引替代剪贴板或新建向导
+AE,MetaDataEditor,FocusSelectedTagCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,MetaDataEditor,MoveDownActionCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,MetaDataEditor,MoveEntryCommand,部分对应,ae_meta_edit。用显式标签和索引替代剪贴板或新建向导
+AE,MetaDataEditor,MoveUpActionCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,MetaDataEditor,NewActionCommand,部分对应,ae_meta_edit。用显式标签和索引替代剪贴板或新建向导
+AE,MetaDataEditor,NewEntryCommand,部分对应,ae_meta_edit。用显式标签和索引替代剪贴板或新建向导
+AE,MetaDataEditor,OpenActionCommand,部分对应,ae_open_asset、ae_resolve_asset。显式选择资产和编辑器，不显示文件选择器
+AE,MetaDataEditor,OpenMetaFileCommand,部分对应,ae_open_asset、ae_resolve_asset。显式选择资产和编辑器，不显示文件选择器
+AE,MetaDataEditor,PasteActionCommand,部分对应,ae_meta_edit。用显式标签和索引替代剪贴板或新建向导
+AE,MetaDataEditor,RedoCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,MetaDataEditor,RedoEditIn3DCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,MetaDataEditor,RefreshAction,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,MetaDataEditor,SaveActionCommand,部分对应,ae_editor_snapshot。支持的文档另存副本，保留原标签状态
+AE,MetaDataEditor,SaveCommand,部分对应,ae_editor_snapshot。支持的文档另存副本，保留原标签状态
+AE,MetaDataEditor,UndoCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,MetaDataEditor,UndoEditIn3DCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+事件,MetaDataEditor,ListView_MouseDoubleClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,MusicDatEditor,FindInAudioExplorerCommand,部分对应,ae_data_inspect、ae_open_editor。读取标识及打开查看器，未联动双窗口定位
+AE,MusicDatEditor,OpenCommand,部分对应,ae_open_asset、ae_resolve_asset。显式选择资产和编辑器，不显示文件选择器
+AE,MusicProjectEditor,AddAudioCommand,部分对应,ae_data_edit、ae_editor_snapshot。可另存 .mproj 工程数据，不执行原生向导
+AE,MusicProjectEditor,AddBranchCommand,部分对应,ae_data_edit、ae_editor_snapshot。可另存 .mproj 工程数据，不执行原生向导
+AE,MusicProjectEditor,AddCultureCommand,部分对应,ae_data_edit、ae_editor_snapshot。可另存 .mproj 工程数据，不执行原生向导
+AE,MusicProjectEditor,BuildCommand,保留,音乐工程编译依赖专用构建环境，未执行编译或音频生成
+AE,MusicProjectEditor,EditCultureCommand,部分对应,ae_data_edit、ae_editor_snapshot。可另存 .mproj 工程数据，不执行原生向导
+AE,MusicProjectEditor,NewCommand,部分对应,ae_data_edit、ae_editor_snapshot。可另存 .mproj 工程数据，不执行原生向导
+AE,MusicProjectEditor,OpenCommand,部分对应,ae_data_edit、ae_editor_snapshot。可另存 .mproj 工程数据，不执行原生向导
+AE,MusicProjectEditor,RedoCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,MusicProjectEditor,RemoveAudioCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,MusicProjectEditor,RemoveBranchCommand,部分对应,ae_data_edit、ae_editor_snapshot。可另存 .mproj 工程数据，不执行原生向导
+AE,MusicProjectEditor,RemoveCultureCommand,部分对应,ae_data_edit、ae_editor_snapshot。可另存 .mproj 工程数据，不执行原生向导
+AE,MusicProjectEditor,SaveProjectCommand,部分对应,ae_data_edit、ae_editor_snapshot。可另存 .mproj 工程数据，不执行原生向导
+AE,MusicProjectEditor,UndoCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+事件,MusicProjectEditor,OnAddClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,MusicProjectEditor,OnCancelClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,Reports,BmdReportCommand,部分对应,ae_pack_report、ae_search_assets、ae_inspect_asset。可查索引、内容和格式信息，未复制每个特定报告的列及文件格式
+AE,Reports,DeepSearchCommand,部分对应,ae_pack_report、ae_search_assets、ae_inspect_asset。可查索引、内容和格式信息，未复制每个特定报告的列及文件格式
+AE,Reports,FileListReportCommand,部分对应,ae_pack_report、ae_search_assets、ae_inspect_asset。可查索引、内容和格式信息，未复制每个特定报告的列及文件格式
+AE,Reports,GenerateDatDumperReportCommand,部分对应,ae_pack_report、ae_search_assets、ae_inspect_asset。可查索引、内容和格式信息，未复制每个特定报告的列及文件格式
+AE,Reports,GenerateGamePacksReportCommand,部分对应,ae_pack_report、ae_search_assets、ae_inspect_asset。可查索引、内容和格式信息，未复制每个特定报告的列及文件格式
+AE,Reports,GenerateMetaDataReportCommand,部分对应,ae_pack_report、ae_search_assets、ae_inspect_asset。可查索引、内容和格式信息，未复制每个特定报告的列及文件格式
+AE,Reports,MaterialReportCommand,部分对应,ae_pack_report、ae_search_assets、ae_inspect_asset。可查索引、内容和格式信息，未复制每个特定报告的列及文件格式
+AE,Reports,Rmv2ReportCommand,部分对应,ae_pack_report、ae_search_assets、ae_inspect_asset。可查索引、内容和格式信息，未复制每个特定报告的列及文件格式
+AE,Reports,RmvToTextCommand,部分对应,ae_pack_report、ae_search_assets、ae_inspect_asset。可查索引、内容和格式信息，未复制每个特定报告的列及文件格式
+AE,RiderAnimationEditor,BatchProcessUsingFragmentsAction,部分对应,ae_editor_bind、ae_animation_rider。按单组骑乘动作处理，不模拟面板选点或批处理弹窗
+AE,RiderAnimationEditor,BrowseAttachSkeleton,部分对应,ae_editor_bind、ae_animation_rider。按单组骑乘动作处理，不模拟面板选点或批处理弹窗
+AE,RiderAnimationEditor,ConvertRiderToAttached,部分对应,ae_editor_bind、ae_animation_rider。按单组骑乘动作处理，不模拟面板选点或批处理弹窗
+AE,RiderAnimationEditor,ConvertRiderToSynchronized,部分对应,ae_editor_bind、ae_animation_rider。按单组骑乘动作处理，不模拟面板选点或批处理弹窗
+AE,RiderAnimationEditor,ConvertSetToAttached,部分对应,ae_editor_bind、ae_animation_rider。按单组骑乘动作处理，不模拟面板选点或批处理弹窗
+AE,RiderAnimationEditor,ConvertSetToSynchronized,部分对应,ae_editor_bind、ae_animation_rider。按单组骑乘动作处理，不模拟面板选点或批处理弹窗
+AE,RiderAnimationEditor,CopyAnimation,部分对应,ae_editor_bind、ae_animation_rider。按单组骑乘动作处理，不模拟面板选点或批处理弹窗
+AE,RiderAnimationEditor,CreateMountAnimationAction,部分对应,ae_editor_bind、ae_animation_rider。按单组骑乘动作处理，不模拟面板选点或批处理弹窗
+AE,RiderAnimationEditor,RefitSet,部分对应,ae_editor_bind、ae_animation_rider。按单组骑乘动作处理，不模拟面板选点或批处理弹窗
+AE,RiderAnimationEditor,ResetTool,部分对应,ae_close_tab、ae_open_editor。另开空标签，按关闭保护处理旧标签
+AE,RiderAnimationEditor,SaveConvertedAnimation,部分对应,ae_editor_bind、ae_animation_rider。按单组骑乘动作处理，不模拟面板选点或批处理弹窗
+AE,RiderAnimationEditor,SaveCurrentAnimationAction,部分对应,ae_editor_bind、ae_animation_rider。按单组骑乘动作处理，不模拟面板选点或批处理弹窗
+AE,RiderAnimationEditor,SaveSlot,部分对应,ae_editor_bind、ae_animation_rider。按单组骑乘动作处理，不模拟面板选点或批处理弹窗
+AE,RiderAnimationEditor,SetMountVertex,部分对应,ae_editor_bind、ae_animation_rider。按单组骑乘动作处理，不模拟面板选点或批处理弹窗
+AE,Shared,AdvancedExportCommand,部分对应,ae_gltf_export_rigged、ae_gltf_import_rigged。支持 GLB，独立向导与取消窗口不接管
+AE,Shared,AdvancedImportCommand,部分对应,ae_gltf_export_rigged、ae_gltf_import_rigged。支持 GLB，独立向导与取消窗口不接管
+AE,Shared,AutoMapSelfAndChildrenByHierarchy,部分对应,ae_animation_retarget、ae_model_rerig。使用明确映射和转换，不复制映射弹窗的全部临时状态
+AE,Shared,AutoMapSelfAndChildrenByName,部分对应,ae_animation_retarget、ae_model_rerig。使用明确映射和转换，不复制映射弹窗的全部临时状态
+AE,Shared,BrowseAnimation,部分对应,ae_editor_bind、ae_superview_tracks。显式资产路径和槽位，受编辑器及文件类型约束
+AE,Shared,BrowseMesh,部分对应,ae_editor_bind、ae_superview_tracks。显式资产路径和槽位，受编辑器及文件类型约束
+AE,Shared,BrowseMetaFile,部分对应,ae_editor_bind、ae_superview_tracks。显式资产路径和槽位，受编辑器及文件类型约束
+AE,Shared,BrowsePathCommandCommand,部分对应,ae_editor_bind、ae_superview_tracks。显式资产路径和槽位，受编辑器及文件类型约束
+AE,Shared,BrowsePersistMetaFile,部分对应,ae_editor_bind、ae_superview_tracks。显式资产路径和槽位，受编辑器及文件类型约束
+AE,Shared,CancelImportCommand,部分对应,ae_gltf_export_rigged、ae_gltf_import_rigged。支持 GLB，独立向导与取消窗口不接管
+AE,Shared,ClearBindingSelf,部分对应,ae_animation_retarget、ae_model_rerig。使用明确映射和转换，不复制映射弹窗的全部临时状态
+AE,Shared,ClearBindingSelfAndChildren,部分对应,ae_animation_retarget、ae_model_rerig。使用明确映射和转换，不复制映射弹窗的全部临时状态
+AE,Shared,ClearMeshBonesFilterCommand,部分对应,ae_animation_retarget、ae_model_rerig。使用明确映射和转换，不复制映射弹窗的全部临时状态
+AE,Shared,ClearMetaFile,部分对应,ae_editor_bind、ae_superview_tracks。显式资产路径和槽位，受编辑器及文件类型约束
+AE,Shared,ClearParentModelBonesFilterCommand,部分对应,ae_animation_retarget、ae_model_rerig。使用明确映射和转换，不复制映射弹窗的全部临时状态
+AE,Shared,ClearPersistMetaFile,部分对应,ae_editor_bind、ae_superview_tracks。显式资产路径和槽位，受编辑器及文件类型约束
+AE,Shared,CopyMappingToAllChildren,部分对应,ae_animation_retarget、ae_model_rerig。使用明确映射和转换，不复制映射弹窗的全部临时状态
+AE,Shared,CopyScaleToChildren,部分对应,ae_animation_retarget、ae_model_rerig。使用明确映射和转换，不复制映射弹窗的全部临时状态
+AE,Shared,DisplayExportFileToolCommand,部分对应,ae_gltf_export_rigged、ae_gltf_import_rigged。支持 GLB，独立向导与取消窗口不接管
+AE,Shared,DisplayImportFileToolCommand,部分对应,ae_gltf_export_rigged、ae_gltf_import_rigged。支持 GLB，独立向导与取消窗口不接管
+AE,Shared,FocusCameraCommand,专用入口,ae_viewport_camera
+AE,Shared,OpenCommand,部分对应,ae_open_asset、ae_resolve_asset。显式选择资产和编辑器，不显示文件选择器
+AE,Shared,RedoCommand,部分对应,ae_editor_control、ae_kitbash_undo、ae_kitbash_redo。按具体面板和会话历史执行，无全局撤销
+AE,Shared,ResetCameraCommand,专用入口,ae_viewport_camera
+AE,Shared,ResetOffsetTransforms,部分对应,ae_animation_retarget、ae_model_rerig。使用明确映射和转换，不复制映射弹窗的全部临时状态
+AE,Shared,SaveCommand,部分对应,ae_editor_snapshot。支持的文档另存副本，保留原标签状态
+AE,Shared,SetAnimationFirstFrame,专用入口,ae_editor_control
+AE,Shared,SetAnimationLastFrame,专用入口,ae_editor_control
+AE,Shared,SetAnimationNextFrame,专用入口,ae_editor_control
+AE,Shared,SetAnimationPrivFrame,专用入口,ae_editor_control
+AE,Shared,TimelineItemClickCommand,部分对应,ae_scene_playback、ae_superview_tracks。按时间定位，不注入点击事件
+AE,Shared,ToggleAnimationPausePlay,专用入口,ae_editor_control
+AE,Shared,UndoCommand,部分对应,ae_editor_control、ae_kitbash_undo、ae_kitbash_redo。按具体面板和会话历史执行，无全局撤销
+AE,Shared,ViewFragment,部分对应,ae_animpack_entries。读取条目，无法直接切换弹窗选中项
+事件,Shared,ExportButton_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,Shared,HighlightingComboBox_SelectionChanged,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,Shared,ImportButton_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,SharedCore,OpenEditorCommand,专用入口,ae_open_editor、ae_open_asset
+AE,SharedUI,ChangeOutputLocationCommand,部分对应,ae_import_asset、ae_export_asset、ae_exchange_prepare。通过交换目录逐文件传输，不选择任意系统目录
+AE,SharedUI,ClearTextCommand,保留,通用控件或框架事件，缺少独立业务命令
+AE,SharedUI,ClosePackContainerFileCommand,专用入口,ae_pack_action
+AE,SharedUI,CollapseNodeCommand,部分对应,ae_search_assets、ae_asset_info。返回明确路径，使用列表和 ID 代替剪贴板和树视图选择
+AE,SharedUI,Command,保留,通用控件或框架事件，缺少独立业务命令
+AE,SharedUI,CopyNodePathCommand,部分对应,ae_search_assets、ae_asset_info。返回明确路径，使用列表和 ID 代替剪贴板和树视图选择
+AE,SharedUI,CopyToEditablePackCommand,专用入口,ae_copy_asset、ae_project_copy
+AE,SharedUI,CreateFolderCommand,部分对应,ae_write_text、ae_copy_asset。完整目标路径自动创建中间目录，无空目录条目或模板向导
+AE,SharedUI,DeleteNodeCommand,部分对应,ae_pack_action。按单条目操作。移除需要备份，仅限普通包，无递归删除
+AE,SharedUI,DeselectAll,部分对应,ae_search_assets、ae_asset_info。返回明确路径，使用列表和 ID 代替剪贴板和树视图选择
+AE,SharedUI,DoubleClickCommand,部分对应,ae_open_asset。按文件路径打开，不模拟树控件事件
+AE,SharedUI,DuplicateFileCommand,专用入口,ae_pack_action
+AE,SharedUI,ExpandNodeCommand,部分对应,ae_search_assets、ae_asset_info。返回明确路径，使用列表和 ID 代替剪贴板和树视图选择
+AE,SharedUI,ExportToDirectoryCommand,部分对应,ae_import_asset、ae_export_asset、ae_exchange_prepare。通过交换目录逐文件传输，不选择任意系统目录
+AE,SharedUI,HandleColourChangedCommand,部分对应,ae_viewport_render、ae_editor_control。支持场景颜色及已列出的面板字段，不调用系统选色窗口
+AE,SharedUI,ImportDirectoryCommand,部分对应,ae_import_asset、ae_export_asset、ae_exchange_prepare。通过交换目录逐文件传输，不选择任意系统目录
+AE,SharedUI,ImportFileCommand,部分对应,ae_import_asset、ae_export_asset、ae_exchange_prepare。通过交换目录逐文件传输，不选择任意系统目录
+AE,SharedUI,ItemClickCommand,部分对应,ae_open_asset。按文件路径打开，不模拟树控件事件
+AE,SharedUI,NewFileFromTemplateCommand,部分对应,ae_write_text、ae_copy_asset。完整目标路径自动创建中间目录，无空目录条目或模板向导
+AE,SharedUI,OnHandleColourChangedCommand,部分对应,ae_viewport_render、ae_editor_control。支持场景颜色及已列出的面板字段，不调用系统选色窗口
+AE,SharedUI,OpenNodeInCommand,部分对应,ae_open_asset。按文件路径打开，不模拟树控件事件
+AE,SharedUI,OpenNodeInHxDCommand,保留,启动其他桌面应用，不在资产编辑器调用范围内
+AE,SharedUI,OpenNodeInNotepadCommand,保留,启动其他桌面应用，不在资产编辑器调用范围内
+AE,SharedUI,OpenPackInFileExplorerCommand,保留,启动其他桌面应用，不在资产编辑器调用范围内
+AE,SharedUI,ReloadPackFromDiskCommand,专用入口,ae_pack_action
+AE,SharedUI,RenameNodeCommand,部分对应,ae_pack_action。按单条目操作。移除需要备份，仅限普通包，无递归删除
+AE,SharedUI,SaveAsPackFileContainerCommand,专用入口,ae_save_pack
+AE,SharedUI,SavePackFileContainerCommand,专用入口,ae_save_pack
+AE,SharedUI,SelectAll,部分对应,ae_search_assets、ae_asset_info。返回明确路径，使用列表和 ID 代替剪贴板和树视图选择
+AE,SharedUI,SetAsEditablePackCommand,专用入口,ae_pack_action
+AE,SharedUI,ToggleIgnoredForSerializationCommand,专用入口,ae_pack_action
+事件,SharedUI,BrowseOutputFolder_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,BrowseProjectFolder_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,Button_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,CancelButton_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,Cancel_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,ClearButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,CloseButtonPressed,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,CopyButtonPressed,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,ForceCloseButtonPressed,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,ItemsListView_MouseDoubleClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,Key_Down,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,OkButton_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,Ok_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,SaveReport_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,SkeletonEditor,BakeSkeletonAction,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,SkeletonEditor,CopyBoneAction,部分对应,ae_skeleton_rebuild、ae_skeleton_edit。以骨骼定义和源索引生成骨架及逆矩阵，系统剪贴板不参与
+AE,SkeletonEditor,CreateBoneAction,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,SkeletonEditor,DeleteBoneAction,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,SkeletonEditor,DuplicateBoneAction,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,SkeletonEditor,FocusSelectedBoneAction,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,SkeletonEditor,LoadRefMeshAction,专用入口,ae_editor_bind
+AE,SkeletonEditor,LoadSkeletonAction,专用入口,ae_open_asset
+AE,SkeletonEditor,PasteBoneAction,部分对应,ae_skeleton_rebuild、ae_skeleton_edit。以骨骼定义和源索引生成骨架及逆矩阵，系统剪贴板不参与
+AE,SkeletonEditor,RedoAction,专用入口,ae_editor_control
+AE,SkeletonEditor,RedoCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,SkeletonEditor,SaveSkeletonAction,专用入口,ae_editor_snapshot
+AE,SkeletonEditor,UndoAction,专用入口,ae_editor_control
+AE,SkeletonEditor,UndoCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,TextureEditor,OpenCommand,部分对应,ae_open_asset、ae_resolve_asset。显式选择资产和编辑器，不显示文件选择器
+AE,TextureEditor,ShowTextureDetailsInfo,专用入口,ae_editor_controls、ae_inspect_asset
+AE,TwuiEditor,ApplyHierarchyFilterCommand,部分对应,ae_data_inspect、ae_data_edit。正式宿主未注册调试控件，可处理 .twui.xml 文档
+AE,TwuiEditor,ToggleSelectedCommand,部分对应,ae_data_inspect、ae_data_edit。正式宿主未注册调试控件，可处理 .twui.xml 文档
+AE,VfxEditor,AddChannelCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,AddKeyCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,AddModifierCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,AddOverrideCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,AddPropertyCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,AddReferenceCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,AllOverridesOffCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,AllOverridesOnCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,BrowseFileCommand,部分对应,ae_open_asset、ae_resolve_asset。显式选择资产和编辑器，不显示文件选择器
+AE,VfxEditor,ClearModelCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,CopyUltraBlockCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,DeleteKeyCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,DuplicateEmitterCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,LoadModelCommand,专用入口,ae_editor_bind
+AE,VfxEditor,NewEmitterCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,NewFileCommand,部分对应,ae_open_editor。仅支持可空白打开的编辑器
+AE,VfxEditor,OpenFileCommand,部分对应,ae_open_asset、ae_resolve_asset。显式选择资产和编辑器，不显示文件选择器
+AE,VfxEditor,OpenPathCommand,部分对应,ae_open_asset、ae_resolve_asset。显式选择资产和编辑器，不显示文件选择器
+AE,VfxEditor,OpenRenderSettingsCommand,专用入口,ae_viewport_render
+AE,VfxEditor,RedoCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,RemoveChannelCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,RemoveEmitterCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,RemoveModifierCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,RemoveOverrideCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,RemovePropertyCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,RemoveReferenceCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,RenameEmitterCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+AE,VfxEditor,SaveFileAsCommand,部分对应,ae_editor_snapshot。支持的文档另存副本，保留原标签状态
+AE,VfxEditor,SaveFileCommand,部分对应,ae_editor_snapshot。支持的文档另存副本，保留原标签状态
+AE,VfxEditor,TakeScreenshotCommand,专用入口,ae_viewport_capture
+AE,VfxEditor,UndoCommand,面板入口,ae_editor_controls → ae_editor_control。以具体标签、对象和可执行状态为准
+插件,BlenderControls,OpenBlenderControlsSettingsCommand,部分对应,ae_plugin_configure。可改导航偏好，快捷键列表及实体键鼠操作留在宿主
+插件,BlenderControls,OpenBlenderShortcutsCommand,部分对应,ae_plugin_configure。可改导航偏好，快捷键列表及实体键鼠操作留在宿主
+插件,GitManager,CommitCommand,专用入口,ae_git_action、ae_git_status
+插件,GitManager,ConflictDiffCommand,部分对应,ae_git_action。显式文件列表或普通差异，无交互式冲突裁决
+插件,GitManager,DiffCommand,专用入口,ae_git_action、ae_git_status
+插件,GitManager,HistoryCommand,专用入口,ae_git_action、ae_git_status
+插件,GitManager,InitializeCommand,专用入口,ae_git_action、ae_git_status
+插件,GitManager,InstallCommand,保留,Git 安装、向导或面板翻页，不接管系统环境
+插件,GitManager,ManageCommand,保留,Git 安装、向导或面板翻页，不接管系统环境
+插件,GitManager,NextCommand,保留,Git 安装、向导或面板翻页，不接管系统环境
+插件,GitManager,PreviousCommand,保留,Git 安装、向导或面板翻页，不接管系统环境
+插件,GitManager,RefreshCommand,专用入口,ae_git_action、ae_git_status
+插件,GitManager,SetupCommand,保留,Git 安装、向导或面板翻页，不接管系统环境
+插件,GitManager,StageVisibleCommand,部分对应,ae_git_action。显式文件列表或普通差异，无交互式冲突裁决
+插件,GitManager,UnstageCommand,专用入口,ae_git_action、ae_git_status

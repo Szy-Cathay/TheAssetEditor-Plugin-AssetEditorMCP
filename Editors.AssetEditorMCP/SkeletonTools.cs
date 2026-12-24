@@ -49,7 +49,7 @@ internal sealed partial class EditorTools
     {
         if (r.Offset < 0 || r.Limit is < 1 or > 128)
             throw new ArgumentException("Use offset >= 0 and limit 1-128.");
-        var bytes = SourceOfType(r, ".anim", 16 * 1024 * 1024);
+        var bytes = SourceOfType(r, ".anim");
         var file = AnimationLayout.Parse(bytes).File;
         var skeleton = BindSkeleton(file);
         var computed = skeleton.CreateInvMatrixFile();
@@ -84,7 +84,7 @@ internal sealed partial class EditorTools
 
     private object EditRig(Request r)
     {
-        var data = SourceOfType(r, ".anim", 16 * 1024 * 1024);
+        var data = SourceOfType(r, ".anim");
         var sourceSha256 = AssetData.Hash(data);
         if (!string.Equals(sourceSha256, r.SourceSha256, StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("Refresh ae_skeleton_inspect and review the bone ID.");
@@ -153,5 +153,64 @@ internal sealed partial class EditorTools
             }
         }
         return new { plan, planSha256, receipt, applied = r.Confirm };
+    }
+
+    private object RigStructure(Request r)
+    {
+        var data = SourceOfType(r, ".anim");
+        var digest = AssetData.Hash(data);
+        RequireSource(r, digest);
+        var file = AnimationLayout.Parse(data).File;
+        var old = BindSkeleton(file);
+        var rows = r.Options!.Value.Deserialize<BoneDefinition[]>(Protocol.Json)!;
+        var path = Paths.Asset(r.TargetPath);
+        var name = Path.GetFileNameWithoutExtension(path);
+        if (file.Header.Version is not (7 or 8) || Path.GetExtension(path) != ".anim" || name.Length is 0 or > 100 ||
+            name.Any(c => !char.IsAsciiLetterOrDigit(c) && c != '_' && c != '-') || rows.Length is < 1 or > 256 ||
+            rows.Select(x => x.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count() != rows.Length)
+            throw new ArgumentException("Expected v7/v8, a new ASCII skeleton filename and 1-256 unique bones.");
+        var frame = new AnimationFile.Frame();
+        var part = file.AnimationParts[0];
+        file.Header.SkeletonName = name;
+        file.Bones = new AnimationFile.BoneInfo[rows.Length];
+        part.TranslationMappings.Clear();
+        part.RotationMappings.Clear();
+        part.V8Packing = null;
+        for (int i = 0; i < rows.Length; i++)
+        {
+            var row = rows[i];
+            if (row.ParentId < -1 || row.ParentId >= i || string.IsNullOrWhiteSpace(row.Name) ||
+                row.Name.Any(c => c < 32 || c > 126) || row.SourceId is int s && (uint)s >= old.BoneCount)
+                throw new ArgumentException($"Invalid bone, source or parent at {i}.");
+            file.Bones[i] = new() { Name = row.Name, Id = i, ParentId = row.ParentId };
+            var p = Vector(row.Translation, row.SourceId is int t ? old.Translation[t] : Vector3.Zero, "translation");
+            var q = row.SourceId is int b ? old.Rotation[b] : Quaternion.Identity;
+            if (row.Rotation is float[] a)
+            {
+                if (a.Length != 4 || !a.All(float.IsFinite) || a.Sum(x => (double)x*x) is < 1e-12 or > 1e12)
+                    throw new ArgumentException($"Invalid quaternion at {i}.");
+                q = Quaternion.Normalize(new Quaternion(a[0], a[1], a[2], a[3]));
+            }
+            part.TranslationMappings.Add(new(i));
+            part.RotationMappings.Add(new(i));
+            frame.Transforms.Add(new(p.X,p.Y,p.Z));
+            frame.Quaternion.Add(new(q.X,q.Y,q.Z,q.W));
+        }
+        for (int i = 0; i < part.DynamicFrames.Count; i++) part.DynamicFrames[i] = frame;
+        var bytes = AnimationFile.ConvertToBytes(file);
+        var decoded = AnimationLayout.Parse(bytes).File;
+        var stored = BindSkeleton(decoded);
+        if (!stored.BoneNames.SequenceEqual(rows.Select(x => x.Name)) ||
+            !decoded.Bones.Select(b => b.ParentId).SequenceEqual(rows.Select(b => b.ParentId)))
+            throw new InvalidDataException("Skeleton order or parent readback failed.");
+        var inv = stored.CreateInvMatrixFile().GetBytes();
+        var selected = new Dictionary<string, CopySource>(StringComparer.OrdinalIgnoreCase)
+        {
+            [path] = new(r.PackId!, r.Path!, AssetData.Hash(bytes), bytes),
+            [Path.ChangeExtension(path, InverseExtension)] = new(r.PackId!, r.Path!, AssetData.Hash(inv), inv)
+        };
+        var details = new { r.Tool, sourceSha256 = digest, name, bones = rows.Length };
+        return ApplySelection(r with { SourceSha256 = null }, Editable(r.TargetPackId), selected,
+            selected.Keys.ToDictionary(k => k, _ => 1), details, 1, bytes.Length+inv.Length, steps: [details]);
     }
 }

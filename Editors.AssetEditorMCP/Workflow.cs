@@ -16,6 +16,10 @@ internal sealed partial class EditorTools
         string Field = "value", bool Linked = false);
     private sealed record ClipArgs(int StartFrame = 0, int? EndFrame = null, float GainDb = 0);
     private sealed record MediaArgs(uint Id);
+    private sealed record EventArgs(uint Id, uint[] ActionIds);
+    private sealed record BcArgs(string TextureType, bool ConvertSpecialTexture);
+    private sealed record DataArgs(DataChange[] Changes);
+    private sealed record MetaArgs(MetaChange[] Changes);
     private static readonly JsonSerializerOptions StepJson = new(Protocol.Json)
     {
         RespectRequiredConstructorParameters = true, RespectNullableAnnotations = true, AllowDuplicateProperties = false,
@@ -25,8 +29,8 @@ internal sealed partial class EditorTools
     private object RunWorkflow(Request r)
     {
         var target = Editable(r.TargetPackId);
-        if (r.Steps is not { Length: >= 1 and <= 12 } steps || steps.Any(s => s == null))
-            throw new ArgumentException("Supply 1-12 workflow steps.");
+        if (r.Steps is not { Length: > 0 } steps || steps.Any(s => s == null))
+            throw new ArgumentException("Supply one or more workflow steps.");
         var destinations = new Dictionary<string, WorkflowStep>(StringComparer.OrdinalIgnoreCase);
         foreach (var step in steps)
             if (!destinations.TryAdd(Paths.Asset(step.TargetPath), step))
@@ -35,7 +39,7 @@ internal sealed partial class EditorTools
         var selected = new Dictionary<string, CopySource>(StringComparer.OrdinalIgnoreCase);
         var references = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         var reports = new List<object>();
-        long sourceBytes = 0, total = 0;
+        long total = 0;
         foreach (var (destination, step) in destinations)
         {
             try
@@ -43,11 +47,10 @@ internal sealed partial class EditorTools
                 var input = new Request("stage", step.PackId, Paths.Asset(step.Path), TargetPackId: r.TargetPackId,
                     TargetPath: destination, SourceSha256: step.SourceSha256) { StageOnly = true };
                 var source = FileInPack(input);
-                Charge(ref sourceBytes, source);
                 var asset = StageStep(input, step, destinations);
                 RequireSource(input, asset.SourceSha256);
-                if (asset.Data.Length > AssetData.MaxSize || (total += asset.Data.Length) > BatchBudget)
-                    throw new InvalidDataException("Outputs exceed the per-file or batch budget.");
+                if (asset.Data.Length > AssetData.MaxSize || (total += asset.Data.Length) > GC.GetGCMemoryInfo().TotalAvailableMemoryBytes / 3)
+                    throw new InvalidDataException("Staged data exceeds available memory. Split this operation.");
                 var hash = AssetData.Hash(asset.Data);
                 selected.Add(destination, new(step.PackId, input.Path!, hash, asset.Data));
                 references.Add(destination, 1);
@@ -68,8 +71,6 @@ internal sealed partial class EditorTools
         T Options<T>() where T : class
         {
             var json = step.Options?.GetRawText() ?? "{}";
-            if (json.Length > 4096)
-                throw new ArgumentException("Step options exceed 4096 characters.");
             return JsonSerializer.Deserialize<T>(json, StepJson) ?? throw new ArgumentException("Expected a step options object.");
         }
 
@@ -80,6 +81,21 @@ internal sealed partial class EditorTools
                 Options<NoArguments>();
                 var data = AssetData.Read(FileInPack(input));
                 return new(AssetData.Hash(data), data, new { byteExact = true });
+            case "ae_texture_compress":
+                var bc = Options<BcArgs>();
+                return (StagedAsset)TextureBc(input with { Tool = "textureBc", Query = bc.TextureType, Rebuild = bc.ConvertSpecialTexture });
+            case "ae_animation_keyframes":
+                return (StagedAsset)AnimationKeys(input with { Tool = "animationKeys", Options = JsonSerializer.SerializeToElement(Options<MotionEdits>(), Protocol.Json) });
+            case "ae_meta_edit":
+                return (StagedAsset)ReadMeta(input with { Tool = "metaEdit", Options = JsonSerializer.SerializeToElement(Options<MetaArgs>().Changes, Protocol.Json) });
+            case "ae_data_edit":
+                return (StagedAsset)StructuredData(input with { Tool = "dataEdit", Options = JsonSerializer.SerializeToElement(Options<DataArgs>().Changes, Protocol.Json) });
+            case "ae_soundbank_event":
+                var ev = Options<EventArgs>();
+                return (StagedAsset)BankEvent(input with { Tool = "bankEvent", Audio = new(Id: ev.Id),
+                    Options = JsonSerializer.SerializeToElement(ev.ActionIds, Protocol.Json) });
+            case "ae_soundbank_extract_raw":
+                return (StagedAsset)SoundBank(input with { Tool = "bankRaw", Audio = new(Id: Options<MediaArgs>().Id) });
             case "ae_texture_convert":
                 Options<NoArguments>();
                 return (StagedAsset)ConvertTexture(input with { Tool = "textureConvert" });
@@ -114,7 +130,7 @@ internal sealed partial class EditorTools
 
     private StagedAsset LinkComposite(Request input, int index, string relative)
     {
-        var bytes = SourceOfType(input, ".bmd", 4 * 1024 * 1024);
+        var bytes = SourceOfType(input, ".bmd");
         var hash = AssetData.Hash(bytes);
         RequireSource(input, hash);
         if (Path.GetExtension(input.TargetPath) != ".bmd" || bytes.Length < 10 ||

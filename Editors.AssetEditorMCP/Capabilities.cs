@@ -13,6 +13,50 @@ internal sealed partial class EditorTools
     // One policy for dispatch and discovery. Unknown operations fail before dispatch.
     private static readonly Dictionary<string, Tool> Tools = new(StringComparer.Ordinal)
     {
+        ["bind"] = new("ae_editor_bind", Grant.Both),
+        ["frames"] = new("ae_animation_frames", Grant.Write),
+        ["packAction"] = new("ae_pack_action", Grant.Both),
+        ["selection"] = new("ae_kitbash_selection", Grant.Ui),
+        ["arrange"] = new("ae_kitbash_arrange", Grant.Both),
+        ["render"] = new("ae_viewport_render", Grant.Ui),
+        ["camera"] = new("ae_viewport_camera", Grant.Ui),
+        ["controls"] = new("ae_editor_controls", Grant.Ui),
+        ["control"] = new("ae_editor_control", Grant.Both),
+        ["snapshotTab"] = new("ae_editor_snapshot", Grant.Both),
+        ["element"] = new("ae_scene_element", Grant.Both),
+        ["superTracks"] = new("ae_superview_tracks", Grant.Both),
+        ["viewport"] = new("ae_viewport_capture", Grant.Ui),
+        ["meshShader"] = new("ae_kitbash_shader", Grant.Both),
+        ["bankObject"] = new("ae_soundbank_object", Grant.Write),
+        ["pluginMarket"] = new("ae_plugin_market", Grant.Both | Grant.Exchange),
+        ["gitAction"] = new("ae_git_action", Grant.Both | Grant.Exchange),
+        ["metaInspect"] = new("ae_meta_inspect"),
+        ["metaEdit"] = new("ae_meta_edit", Grant.Write),
+        ["meshWeightRows"] = new("ae_kitbash_weight_rows", Grant.Both),
+        ["meshWrap"] = new("ae_kitbash_skin_wrap", Grant.Both),
+        ["rerig"] = new("ae_model_rerig", Grant.Write),
+        ["exchangePrepare"] = new("ae_exchange_prepare", Grant.Write | Grant.Exchange),
+        ["animationKeys"] = new("ae_animation_keyframes", Grant.Write),
+        ["playMotion"] = new("ae_kitbash_animation", Grant.Ui),
+        ["animationExport"] = new("ae_animation_batch_export", Grant.Write | Grant.Exchange),
+        ["meshSurface"] = new("ae_kitbash_surface", Grant.Both),
+        ["glbRigExport"] = new("ae_gltf_export_rigged", Grant.Write | Grant.Exchange),
+        ["glbRigImport"] = new("ae_gltf_import_rigged", Grant.Write | Grant.Exchange),
+        ["rigStructure"] = new("ae_skeleton_rebuild", Grant.Write),
+        ["meshObjects"] = new("ae_kitbash_objects", Grant.Both),
+        ["textureBc"] = new("ae_texture_compress", Grant.Write),
+        ["dataRead"] = new("ae_data_inspect"),
+        ["dataEdit"] = new("ae_data_edit", Grant.Write),
+        ["scenePlayback"] = new("ae_scene_playback", Grant.Ui),
+        ["scenePreview"] = new("ae_scene_preview"),
+        ["bankTrace"] = new("ae_soundbank_trace"),
+        ["bankEvent"] = new("ae_soundbank_event", Grant.Write),
+        ["bankRaw"] = new("ae_soundbank_extract_raw", Grant.Write),
+        ["audioPlay"] = new("ae_audio_play", Grant.Ui),
+        ["pluginPlan"] = new("ae_plugin_configure", Grant.Both),
+        ["gitPanel"] = new("ae_git_status", Grant.Ui),
+        ["fileReport"] = new("ae_pack_report"),
+        ["meshPin"] = new("ae_kitbash_pin", Grant.Both),
         ["status"] = new("ae_status"),
         ["capabilities"] = new("ae_get_capabilities"),
         ["packs"] = new("ae_list_packs"),
@@ -169,9 +213,17 @@ internal sealed partial class EditorTools
 
     private object EditorCapabilities(EditorInfo info)
     {
-        var tabTools = new List<string> { "ae_editor_state", "ae_select_tab" };
-        if (TracksChanges(info))
-            tabTools.Add("ae_close_tab");
+        var tabTools = new List<string> { "ae_editor_state", "ae_select_tab", "ae_editor_controls", "ae_editor_control" };
+        if (SnapshotFormat(info.Id.Value) != null) tabTools.Add("ae_editor_snapshot");
+        if (info.Id.Value is "BMD_Editor" or "Csc_Editor") tabTools.Add("ae_scene_element");
+        if (HasSlots(info.Id.Value)) tabTools.Add("ae_editor_bind");
+        if (HasCamera(info.Id.Value)) tabTools.AddRange(["ae_viewport_camera","ae_viewport_render"]);
+        tabTools.Add("ae_close_tab");
+        if (info.Id.Value is "Csc_Editor" or "Vfx_Editor" or "SuperView_Editor")
+            tabTools.Add("ae_scene_playback");
+        if (info.Id.Value is "Csc_Editor" or "Vfx_Editor" or "SuperView_Editor" or "BMD_Editor" or "Kitbash_Editor")
+            tabTools.AddRange(["ae_scene_preview", "ae_viewport_capture"]);
+        if (info.Id.Value == "SuperView_Editor") tabTools.Add("ae_superview_tracks");
         if (AcceptsImports(info))
             tabTools.Add("ae_import_into_tab");
         if (info.Id.Value == "Kitbash_Editor")

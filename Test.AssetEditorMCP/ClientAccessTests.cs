@@ -160,8 +160,9 @@ public sealed partial class HostTests
             Assert.That(reader.Call("ae_read_text", new { packId, path }).GetProperty("text").GetString(), Is.EqualTo("profile-specific"));
             var restrictions = writer.Call("ae_get_capabilities").GetProperty("tools").EnumerateArray()
                 .Where(t => !t.GetProperty("permitted").GetBoolean()).Select(t => t.GetProperty("name").GetString()).ToArray();
-            Assert.That(restrictions, Is.EquivalentTo(new[] { "ae_load_pack", "ae_export_asset", "ae_import_asset",
-                "ae_gltf_inspect", "ae_gltf_export", "ae_gltf_import", BuildMod }));
+            Assert.That(restrictions, Is.EquivalentTo(new[] { "ae_git_action", "ae_plugin_market", "ae_load_pack", "ae_export_asset", "ae_import_asset",
+                "ae_gltf_inspect", "ae_gltf_export", "ae_gltf_import", "ae_exchange_prepare", "ae_animation_batch_export", "ae_gltf_export_rigged", "ae_gltf_import_rigged", BuildMod }));
+            Assert.That(writer.Reject("ae_exchange_prepare", new { confirm = true }), Does.Contain("exchange folder access"));
             Assert.That(writer.Reject(BuildMod, new { packId, receipt, fileName = "test.pack" }), Does.Contain("exchange folder access"));
             Assert.That(writer.Reject("ae_gltf_inspect", new { fileName = "x.glb" }), Does.Contain("exchange folder access"));
             Assert.That(writer.Reject("ae_gltf_export", new { packId, path, fileName = "x.glb" }), Does.Contain("exchange folder access"));

@@ -25,9 +25,9 @@ internal sealed partial class EditorTools
         // Preserve both model= references and VARIANT_MESH_REFERENCE nodes. An occurrence
         // needs its own file even if another branch uses the very same source document.
         var roots = entries.Where(e => e.Slot == null).ToArray();
-        const int budget = 32 * 1024 * 1024;
-        if (roots.Length > 128 || roots.Sum(e => resolution.Source(e.Scope).LongLength) > budget)
-            throw new InvalidDataException("Save at most 128 VMD occurrences and 32 MiB of source XML.");
+        var budget = GC.GetGCMemoryInfo().TotalAvailableMemoryBytes / 3;
+        if (roots.Sum(e => resolution.Source(e.Scope).LongLength) > budget)
+            throw new InvalidDataException("VMD composition exceeds available memory.");
         var folder = Path.Combine(Path.GetDirectoryName(targetPath) ?? "", stem + "_parts");
         var destinations = new Dictionary<VariantScope, string> { [roots[0].Scope] = targetPath };
         var links = new Dictionary<VariantScope, Dictionary<int, string>>();
@@ -44,7 +44,7 @@ internal sealed partial class EditorTools
         }
         var outputs = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
         var slots = entries.Where(e => e.Slot != null).ToLookup(e => e.Scope);
-        var bytes = 0;
+        long bytes = 0;
         foreach (var root in roots)
         {
             var source = resolution.Source(root.Scope);
@@ -64,7 +64,7 @@ internal sealed partial class EditorTools
             var data = VariantDocument.Encode(document, source);
             bytes += data.Length;
             if (bytes > budget)
-                throw new InvalidDataException("Combined VMD outputs exceed 32 MiB.");
+                throw new InvalidDataException("Combined VMD outputs exceed available memory.");
             outputs.Add(destinations[root.Scope], data);
         }
 

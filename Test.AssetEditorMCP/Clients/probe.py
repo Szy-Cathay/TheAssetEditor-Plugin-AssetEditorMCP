@@ -24,7 +24,7 @@ async def main():
         info = await client.initialize()
         assert info.server_info.name == "AssetEditorMCP"
         tools = (await client.list_tools()).tools
-        assert len({t.name for t in tools}) == 80
+        assert len({t.name for t in tools}) == 124
         assert all(t.description and t.input_schema["type"] == "object" for t in tools)
         status = await client.call_tool("ae_status", {})
         assert not status.is_error and json.loads(status.content[0].text) == status.structured_content

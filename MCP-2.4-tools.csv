@@ -1,0 +1,125 @@
+tool,regression_success,git_project_success,regression_groups
+ae_animation_batch_export,2,0,data
+ae_animation_frames,6,0,bind
+ae_animation_keyframes,2,0,data
+ae_animation_retarget,2,0,assets
+ae_animation_rider,2,0,assets
+ae_animation_sample,2,0,data
+ae_animation_trim,2,0,assets
+ae_animpack_edit,4,0,extended assets
+ae_animpack_entries,4,0,data extended assets
+ae_asset_info,60,0,more pack copies bind panels assets tracks views roundtrip elements
+ae_audio_convert,2,0,assets
+ae_audio_inspect,1,0,assets
+ae_audio_play,3,0,more
+ae_bmd_inspect,2,0,assets framing
+ae_bmd_move,2,0,assets
+ae_check_model_dependencies,1,0,assets
+ae_close_tab,75,0,ui more extended copies lower bind panels details extras special model assets tracks views elements framing
+ae_copy_asset,1,0,assets
+ae_create_pack,12,0,data more pack extended copies bind panels special model assets roundtrip elements
+ae_csc_edit,2,0,assets
+ae_csc_inspect,1,0,assets
+ae_data_edit,4,0,data special
+ae_data_inspect,5,0,data special
+ae_editor_bind,23,0,extended bind
+ae_editor_capabilities,24,0,catalog tracks views
+ae_editor_control,136,0,extended lower bind panels special elements
+ae_editor_controls,92,0,copies panels details extras special
+ae_editor_snapshot,66,0,extended copies bind panels elements
+ae_editor_state,74,0,ui extended copies lower bind panels details extras special model tracks views elements framing
+ae_exchange_prepare,21,0,data more pack extended copies bind panels special model assets views admin roundtrip elements
+ae_export_asset,2,0,more assets
+ae_get_capabilities,22,2,catalog data ui more pack extended copies lower bind panels details extras special model assets tracks views admin wwise roundtrip elements framing
+ae_git_action,28,116,admin
+ae_git_status,1,50,data
+ae_gltf_export,2,0,assets
+ae_gltf_export_rigged,2,0,data
+ae_gltf_import,2,0,assets
+ae_gltf_import_rigged,2,0,data
+ae_gltf_inspect,1,0,data
+ae_import_asset,6,0,more assets
+ae_import_into_tab,1,0,model
+ae_inspect_asset,3,0,more extended elements
+ae_kitbash_animation,6,0,ui lower
+ae_kitbash_arrange,24,0,lower
+ae_kitbash_copy,2,0,model
+ae_kitbash_edit_faces,2,0,model
+ae_kitbash_edit_vertices,2,0,model
+ae_kitbash_generate_lods,1,0,model
+ae_kitbash_geometry,5,0,ui model
+ae_kitbash_material,2,0,ui model
+ae_kitbash_merge,1,0,model
+ae_kitbash_objects,1,0,ui
+ae_kitbash_pin,2,0,ui
+ae_kitbash_preview,1,0,ui
+ae_kitbash_redo,2,0,lower model
+ae_kitbash_save_model,2,0,model
+ae_kitbash_scene,13,0,ui lower model
+ae_kitbash_select,2,0,lower model
+ae_kitbash_selection,17,0,lower
+ae_kitbash_set_material,1,0,model
+ae_kitbash_set_weights,2,0,model
+ae_kitbash_shader,3,0,ui
+ae_kitbash_skin,5,0,ui
+ae_kitbash_skin_wrap,2,0,ui
+ae_kitbash_surface,2,0,ui
+ae_kitbash_sync_material,2,0,model
+ae_kitbash_transform,1,0,model
+ae_kitbash_undo,30,0,ui lower model
+ae_kitbash_weight_rows,2,0,ui
+ae_list_editors,3,0,catalog tracks views
+ae_list_packs,35,4,catalog data ui more pack extended copies lower bind panels details extras special model assets tracks views admin wwise roundtrip elements framing
+ae_list_plugins,3,0,catalog tracks views
+ae_list_tabs,2,0,tracks views
+ae_load_pack,1,0,assets
+ae_meta_edit,2,0,more
+ae_meta_inspect,2,0,more
+ae_model_rerig,2,0,more
+ae_open_asset,47,0,ui more extended copies lower bind panels details extras special model tracks views elements framing
+ae_open_editor,28,0,ui bind extras special assets tracks
+ae_pack_action,20,0,pack
+ae_pack_report,1,0,data
+ae_plugin_configure,20,0,data roundtrip
+ae_plugin_market,32,0,views admin
+ae_project_copy,2,0,assets
+ae_project_verify,1,0,assets
+ae_read_bytes,1,0,assets
+ae_read_text,2,0,details assets
+ae_replace_text,1,0,assets
+ae_resolve_asset,1,0,assets
+ae_save_pack,12,0,data more pack extended copies bind panels special model assets roundtrip elements
+ae_scene_element,50,0,panels elements
+ae_scene_playback,6,0,ui tracks views framing
+ae_scene_preview,1,0,more
+ae_search_assets,5,0,data extended extras assets elements
+ae_select_tab,1,0,assets
+ae_skeleton_edit,2,0,assets
+ae_skeleton_inspect,4,0,more extended
+ae_skeleton_rebuild,2,0,more
+ae_soundbank_event,2,0,more
+ae_soundbank_extract,2,0,assets
+ae_soundbank_extract_raw,2,0,more
+ae_soundbank_inspect,3,0,more wwise roundtrip
+ae_soundbank_object,18,0,more wwise roundtrip
+ae_soundbank_trace,3,0,more wwise
+ae_status,33,4,catalog data ui more pack extended copies lower bind panels details extras special model assets tracks views admin wwise roundtrip elements framing
+ae_superview_tracks,18,0,tracks
+ae_texture_compress,4,0,more
+ae_texture_convert,2,0,assets
+ae_texture_preview,2,0,more
+ae_vfx_edit,2,0,assets
+ae_vfx_inspect,1,0,assets
+ae_viewport_camera,20,0,lower extras framing
+ae_viewport_capture,10,0,tracks views framing
+ae_viewport_render,27,0,extras
+ae_vmd_composition,1,0,assets
+ae_vmd_edit,2,0,assets
+ae_vmd_issues,1,0,assets
+ae_vmd_preview,1,0,assets
+ae_vmd_save_composition,2,0,assets
+ae_vmd_tree,1,0,assets
+ae_workflow_build,4,0,data
+ae_workflow_inspect,3,0,data
+ae_workflow_run,2,0,assets
+ae_write_text,3,0,pack assets

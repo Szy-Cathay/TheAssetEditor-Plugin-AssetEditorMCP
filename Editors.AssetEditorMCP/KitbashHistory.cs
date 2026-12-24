@@ -1,4 +1,6 @@
+using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using Shared.Core.ToolCreation;
 using Shared.Core.Events;
 
 namespace AssetEditorMCP;
@@ -19,6 +21,27 @@ internal sealed class KitbashHistory
     private Ticket? applying;
     private Ticket? expectingUndo;
     private Ticket? expectingRedo;
+    private Guid? owner;
+    private Guid? editing;
+
+    // AE raises HasUnsavedChanges on every mutating undo, even when back at the opening state.
+    // Never guess about edits made in a panel, by another client, or across an intervening save.
+    internal void WatchOpening(IEditorInterface tab, Guid session)
+    {
+        if (tab is not ISaveableEditor { HasUnsavedChanges: false } || tab is not INotifyPropertyChanged changes ||
+            native.CanUndo() || native.CanRedo)
+            return;
+        owner = session;
+        changes.PropertyChanged += (_, args) =>
+        {
+            if (args.PropertyName == nameof(ISaveableEditor.HasUnsavedChanges) && editing != owner)
+                owner = null;
+        };
+    }
+
+    internal bool IsReverted(Guid session) => owner == session && observed.Count == 0 && !native.CanUndo() &&
+        native.CanRedo && undone.TryPeek(out var last) && last.Session == session;
+
 
     internal KitbashHistory(CommandManager native, IEventHub events)
     {
@@ -26,6 +49,7 @@ internal sealed class KitbashHistory
         events.Register<CommandReplayFailedEvent>(this, _ =>
         {
             // A mismatched entry can have been discarded by the host without an undo event.
+            owner = null;
             observed.Clear();
             applying = null;
             Invalidate();
@@ -69,17 +93,19 @@ internal sealed class KitbashHistory
     internal void Apply(Request r, MeshEdit edit)
     {
         var ticket = new Ticket(Session(r), edit.UndoId, edit.HintText);
-        edit.Execute();
-        edit.Replayed = () => applying = ticket;
-        applying = ticket;
+        editing = ticket.Session;
         try
         {
+            edit.Execute();
+            edit.Replayed = () => applying = ticket;
+            applying = ticket;
             if (native.TryRegisterApplied(edit, true))
                 return;
             edit.Undo();
             throw new InvalidOperationException("AssetEditor history is busy.");
         }
-        finally { applying = null; }
+        catch { owner = null; throw; }
+        finally { applying = null; editing = null; }
     }
 
     internal void Replay(Request r)
@@ -101,13 +127,16 @@ internal sealed class KitbashHistory
                 throw new InvalidOperationException("Undo refused. The latest command is not this session's specified MCP edit.");
             expectingUndo = ticket;
         }
+        editing = session;
         try
         {
             if (!(redo ? native.TryRedo() : native.TryUndo()))
                 throw new InvalidOperationException("AssetEditor declined the history operation. Inspect the scene.");
         }
+        catch { owner = null; throw; }
         finally
         {
+            editing = null;
             // A missing or unexpected notification must never authorize a future redo.
             if (expectingUndo != null || expectingRedo != null)
                 Invalidate();

@@ -17,7 +17,7 @@ try {
     await client.connect(transport);
     assert.equal(client.getServerVersion().name, 'AssetEditorMCP');
     const { tools } = await client.listTools();
-    assert.equal(new Set(tools.map(t => t.name)).size, 80);
+    assert.equal(new Set(tools.map(t => t.name)).size, 124);
     assert(tools.every(t => t.description && t.inputSchema.type === 'object'));
     const call = (name, input) => client.callTool({ name, arguments: input });
     const status = await call('ae_status', {});

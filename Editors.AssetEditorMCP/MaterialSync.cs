@@ -48,8 +48,6 @@ internal sealed partial class EditorTools
         if (targets.Length is 0 or > 127 || targets.Any(m => LevelOf(m) <= 0 || !m.IsSelectable ||
             !Ancestors(m).Contains(main) || !Ancestors(m).All(n => n.IsEditable)))
             throw new ArgumentException("Expected 1-127 editable lower LOD targets.");
-        if (options.Automatic && targets.Sum(m => (long)m.Geometry.VertexCount()) + source.Geometry.VertexCount() > 500_000)
-            throw new ArgumentException("Edit at most 500000 vertices in one operation.");
         if (targets.Any(m => m.Material.Type != source.Material.Type ||
             m.Material.TryGetCapability<MetalRoughCapability>()?.BuildingBlend != null))
             throw new ArgumentException("Source and target shaders must be compatible.");

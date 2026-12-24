@@ -14,7 +14,7 @@ internal sealed partial class EditorTools
             string.IsNullOrWhiteSpace(Path.GetFileNameWithoutExtension(path)))
             throw new ArgumentException($"Choose a new {extension} targetPath.");
         if (output.Length > AssetData.MaxSize)
-            throw new InvalidDataException("Output exceeds 64 MiB.");
+            throw new InvalidDataException("Output exceeds the AE byte array limit.");
         if (r.StageOnly)
             return new StagedAsset(AssetData.Hash(source), output, details);
         CheckNewAsset(target, path);
@@ -45,7 +45,7 @@ internal sealed partial class EditorTools
     {
         if (r.Limit is < 1 or > 128 || r.Offset < 0)
             throw new ArgumentException("Use offset >= 0 and limit 1-128.");
-        var bytes = SourceOfType(r, ".anim", 16 * 1024 * 1024);
+        var bytes = SourceOfType(r, ".anim");
         var layout = AnimationLayout.Parse(bytes);
         var file = layout.File;
         if (r.Part < -1 || r.Part >= layout.Blocks.Length)
@@ -86,7 +86,7 @@ internal sealed partial class EditorTools
 
     private object TrimAnimation(Request r)
     {
-        var bytes = SourceOfType(r, ".anim", 16 * 1024 * 1024);
+        var bytes = SourceOfType(r, ".anim");
         var layout = AnimationLayout.Parse(bytes);
         var first = r.Frame ?? throw new ArgumentException("Missing firstFrame.");
         var last = r.LastFrame ?? throw new ArgumentException("Missing lastFrame.");

@@ -1,6 +1,8 @@
 # AssetEditorMCP
 
-[English](README.en.md) · [下载 2.0.1](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.0.1) · [连接说明](#在-ae-中连接智能体) · [常见问题](#常见问题) · [更多用法](#可直接交给智能体的任务) · [工具清单](TECHNICAL.md)
+> **2.4.0 · AssetEditor 0.81.0**　共 124 个工具。新增的编辑器控制、工程处理和本地 Git 功能见[更新说明](CHANGELOG.md)。如果插件市场还没有显示 2.4.0，可使用下方的 ZIP 安装步骤。
+
+[English](README.en.md) · [下载 2.4.0](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.4.0) · [连接说明](#在-ae-中连接智能体) · [常见问题](#常见问题) · [更多用法](#可直接交给智能体的任务) · [工具清单](TECHNICAL.md)
 
 想知道游戏里某件盔甲的模型放在哪儿？装好这个插件，就能直接问 AI。**AssetEditor（下面简称 AE）负责打开游戏文件，AI 负责听你的要求，插件把它们连起来。**
 
@@ -9,22 +11,23 @@
 ## 开始前
 
 - 用 **64 位 Windows（x64）**。在同一台电脑、同一个 Windows 账户下运行 AE 和 AI 软件。
-- 已经能打开 **AE v0.80**？直接去[装插件](#第一步-装插件)。还没装的话，下载 [AssetEditor_080.rar](https://github.com/donkeyProgramming/TheAssetEditor/releases/download/v0.80/AssetEditor_080.rar)，把里面的文件**全部解压到同一个文件夹**，打开里面的 `AssetEditor.exe`。如果提示缺少 .NET，去[微软下载页](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)找到 **.NET Desktop Runtime 10.0**，点 **Windows → x64**，安装后再打开 AE。
+- 已经能打开 **AE v0.81**？直接去[装插件](#第一步-装插件)。还没装的话，下载 [AssetEditor_081.rar](https://github.com/donkeyProgramming/TheAssetEditor/releases/download/v0.81/AssetEditor_081.rar)，把里面的文件**全部解压到同一个文件夹**，打开里面的 `AssetEditor.exe`。如果提示缺少 .NET，去[微软下载页](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)找到 **.NET Desktop Runtime 10.0**，点 **Windows → x64**，安装后再打开 AE。
 - 准备一个能在本机启动程序的 AI 软件，例如 Codex 或 Claude Desktop。这个功能叫 **本地 MCP（stdio）**。如果添加工具时只能填网址，就不能直接连接。插件自带连接程序，无需另装 Python 或 Node.js。
+- 如需通过 AI 管理本地 Git，请安装 **Git for Windows** 和 **Git Manager 0.3.5**，再看[41 个本地动作及其权限](MCP-2.4.md)。其他工具不依赖 Git Manager。
 
 ## 第一步 装插件
 
 如果 AE 是英文界面，点 **File → Settings → General**，在 **Selected language** 里选中文，点 **Save**，按提示重启。
 
 1. 在 AE 左上角点 **文件 → 设置 → 插件 → 浏览**。
-2. 在搜索框输入 `AssetEditorMCP`，点一下搜到的插件。在右边核对作者 **Szy-Cathay** 和版本 **2.0.1**，点 **安装**。已装 2.0.0 的用户请先看[升级说明](#升级和移除)。
+2. 在搜索框输入 `AssetEditorMCP`，点一下搜到的插件。在右边核对作者 **Szy-Cathay** 和版本 **2.4.0**，点 **安装**。已安装旧版 的用户请先看[升级说明](#升级和移除)。
 3. 看到 **需要重启** 后，点 **保存**。保存手头的工作，完全退出 AE，再打开 `AssetEditor.exe`。
 4. 点 **文件 → 设置 → 插件设置**。能看到 **AssetEditorMCP** 就装好了。点它，留在这一页。
 
 <details>
 <summary>搜不到插件？点这里看怎样用 ZIP 安装</summary>
 
-1. 下载 [asset-editor-mcp-2.0.1.zip](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/download/v2.0.1/asset-editor-mcp-2.0.1.zip)。保留整个 ZIP，**不要解压**。下载页里的 `Source code` 和 `plugin.json` 都不用选。
+1. 下载 [asset-editor-mcp-2.4.0.zip](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/download/v2.4.0/asset-editor-mcp-2.4.0.zip)。保留整个 ZIP，**不要解压**。下载页里的 `Source code` 和 `plugin.json` 都不用选。
 2. 回到 AE 的 **文件 → 设置 → 插件 → 浏览**，点 **从文件安装...**，选刚下载的 ZIP。
 3. 按上面第 3、4 小步重启并检查。两种安装方法选一种就够了。
 
@@ -79,7 +82,7 @@
 ```toml
 [mcp_servers.asseteditor]
 command = "C:\\Users\\Alex\\AssetEditor\\Plugins\\asset-editor-mcp\\server\\AssetEditorMCP.Server.exe"
-tool_timeout_sec = 75
+tool_timeout_sec = 990
 ```
 
 **JSON · mcpServers**
@@ -124,7 +127,7 @@ tool_timeout_sec = 75
 再用 ae_list_packs 告诉我加载了几个游戏资源包。只查看，不打开标签，不改文件。调用失败就告诉我报错原文。
 ```
 
-**怎样知道接通了？** AI 能读出版本 `2.0.1` 和游戏名。按上面的设置，`allowUi` 和 `allowWrite` 都是 `false`。也可以回到 AE 的 **插件设置 → AssetEditorMCP → 最近调用**，点 **刷新**，看看 `ae_status` 旁边是否写着 **成功**。
+**怎样知道接通了？** AI 能读出版本 `2.4.0` 和游戏名。按上面的设置，`allowUi` 和 `allowWrite` 都是 `false`。也可以回到 AE 的 **插件设置 → AssetEditorMCP → 最近调用**，点 **刷新**，看看 `ae_status` 旁边是否写着 **成功**。
 
 **显示 0 个包也可能已经接通。** Pack 是用来装模型、贴图等游戏文件的包。要让 AI 找东西，先让 AE 打开这些包。
 
@@ -162,7 +165,7 @@ tool_timeout_sec = 75
 
 | 遇到什么 | 先这样做 |
 | --- | --- |
-| 没有“插件设置”或找不到 AssetEditorMCP | 确认打开的是 [AE v0.80](https://github.com/donkeyProgramming/TheAssetEditor/releases/tag/v0.80)。在 **插件 → 已安装** 检查插件是否启用。若显示“需要重启”，退出 AE 再打开。 |
+| 没有“插件设置”或找不到 AssetEditorMCP | 确认打开的是 [AE v0.81](https://github.com/donkeyProgramming/TheAssetEditor/releases/tag/v0.81)。在 **插件 → 已安装** 检查插件是否启用。若显示“需要重启”，退出 AE 再打开。 |
 | AI 找不到 `ae_status` | 检查文件名和配置格式，确认没多出 `.txt`。回 AE 重新复制配置，检查路径，再重启 AI 软件。 |
 | 有工具，但连接失败或拒绝访问 | 开着 AE，检查读取权限是否勾选并保存。启用独立密钥后要用对应配置。只看到工具清单还不能证明连上了 AE。 |
 | 提示有多个 AE | 保存工作，先只留目标窗口。需要同时运行多个时，给客户端启动的服务设置 `ASSETEDITOR_MCP_PID` 为目标进程编号。重启后重新核对。 |
@@ -176,13 +179,13 @@ tool_timeout_sec = 75
 
 先保存工作，退出连接 AE 的 AI 软件。在 **文件 → 设置 → 插件** 里操作，完成后保存设置并重启 AE。
 
-- **升级**。在 AE v0.80 的 **浏览** 里找到 AssetEditorMCP，点 **更新**。由 AE 安装的 2.0.0 可这样升级到 2.0.1。重启后核对权限，重新复制配置并试一次 `ae_status`。
+- **升级**。在 AE v0.81 的 **浏览** 里找到 AssetEditorMCP，点 **更新**。重启 AE，再重启或重新连接 AI 客户端，检查 `ae_status` 返回的版本为 `2.4.0`，并核对授权。若客户端仍缺少新版参数，请刷新工具清单。AE v0.80 用户可继续使用 [2.0.1](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.0.1)。
 - **移除**。在 **已安装** 里选中插件，点 **移除**。再从 AI 软件的配置中删掉 `asseteditor` 对应的条目和密钥，保留其他设置。
 - **以前用过开发版**。关闭 AE，先从 `ASSETEDITOR_PLUGIN_PATHS` 中移除旧版对应路径，避免同时加载两份 `asset-editor-mcp`。
 
 ---
 
-**到这里就可以日常使用了。** 想继续学，可以看[更多对话示例](#可直接交给智能体的任务)、[模型预览](#kitbash-编辑和模型预览)、[客户端兼容性](COMPATIBILITY.md)和[全部 80 个工具](TECHNICAL.md)。插件使用 [MIT 许可证](LICENSE)，另见[第三方库声明](AssetEditorMCP.Server/THIRD-PARTY-NOTICES.txt)。
+**到这里就可以日常使用了。** 想继续学，可以看[更多对话示例](#可直接交给智能体的任务)、[模型预览](#kitbash-编辑和模型预览)、[客户端兼容性](COMPATIBILITY.md)和[完整工具清单](TECHNICAL.md)。插件使用 [MIT 许可证](LICENSE)，另见[第三方库声明](AssetEditorMCP.Server/THIRD-PARTY-NOTICES.txt)。
 
 ## 为不同智能体分别授权
 
@@ -232,9 +235,9 @@ pwsh -File .\scripts\Start-AssetEditorMCP.ps1 -CheckOnly
 | `.\run.cmd -AllowWrite` | 另可新建 Pack、写入、复制、编辑 VMD 副本、另存试穿组合、转换贴图、静态 GLB 互通、原始文件导入导出和保存 |
 | `.\run.cmd -AllowUI -AllowWrite` | 以上全部操作，另可导入参考、复制、变换、合并网格、编辑顶点和面、修改和同步材质、生成 LOD、撤销、重做和另存模型 |
 
-- **普通 Pack** 的改动先进入内存。AE 自身必须启用直接编辑 Pack。`ae_save_pack` 要求 `confirm=true`，会保存这个 Pack 中的全部待保存修改。已打开的磁盘 Pack 在首次保存时请求 AE 的 `.pack1` 备份。
+- **普通 Pack** 的改动先进入内存。AE 自身必须启用直接编辑 Pack。`ae_save_pack` 要求 `confirm=true`，会保存这个 Pack 中的全部待保存修改。已打开的磁盘 Pack 省略 `fileName` 时原位保存，首次保存请求 AE 的 `.pack1` 备份。2.1.0 中传入新的 `fileName` 可另存独立副本，原包仍保留待保存修改。
 - **文件夹工程** 的单文件写入直接落盘。`ae_save_pack` 会在交换目录生成一个新的 Pack，遵循工程自身的打包排除规则。无自动 Git 操作。
-- **交换目录** 默认为 `.local\Exchange`。原始导入、导出、只读加载和新 Pack 输出只接受该目录下的单个文件名，输出须使用新名称。可用 `-ExchangeFolder` 指定独立本地目录。
+- **交换目录** 可在插件设置中指定。没有配置时，具有写入和交换权限的客户端可确认 `ae_exchange_prepare`，创建仅当前连接使用的临时目录。开发启动脚本默认使用 `.local\Exchange`。原始导入、导出、只读加载和新 Pack 输出只接受该目录下的单个文件名，输出须使用新名称。可用 `-ExchangeFolder` 指定独立本地目录。
 - **覆盖保护** 只允许修改当前游戏已选中的可编辑目标。替换文件前先读出目标 SHA-256。文件在编辑器里打开、哈希过期或磁盘上检测到冲突时，先在 AE 里检查。写入工具不会自动关闭标签或代为保存标签内的编辑。
 - 资产内容可能包含不可信文本。智能体应把它当作数据处理。断线或超时后先重查状态，已经开始的宿主操作可能完成。
 
@@ -243,7 +246,7 @@ pwsh -File .\scripts\Start-AssetEditorMCP.ps1 -CheckOnly
 1. 先用 `ae_get_capabilities` 查看本次授权。`tools[].permitted` 只表示权限足够，实际调用还需满足文件、工程或标签条件。用 `ae_list_editors` 查找 ID 和当前界面语言下的名称。已禁用或未加载的编辑器不会出现在列表中。
 2. 以文本编辑器为例，调用 `ae_editor_capabilities`，参数为 `{"editorId":"XML_Editor"}`。`canOpenWithoutFile` 为真时，给 `ae_open_editor` 传入相同参数即可新建一个标签。此操作每次都会新建。打开已有文件时，用 `ae_asset_info` 核对候选，再给 `ae_open_asset` 传入 `packId`、`path` 和 `editorId`。已有同一文件的同类标签时，AE 可能复用它。
 3. 将返回的 `tabId` 传给 `ae_editor_state`。可检查打开的文件、是否选中、是否有改动、是否可关闭。需要导入时可一并传入 `packId` 和 `path` 试查 `canImport`，不会真的导入。导入操作还要获得界面和写入授权。
-4. 只在确认要关闭且 `canClose=true` 时，调用 `ae_close_tab` 并传入 `tabId` 和 `confirm=true`。它只关闭当前 stdio 服务进程新建、文件未换且 AE 明确报告无未保存修改的标签。用户原有标签、其他客户端创建的标签和重连前的标签都保留。`closeBlockReason` 说明无法关闭的原因。`tracksChanges=false` 表示 AE 不提供改动状态，此时请在 AE 里处理。
+4. 普通关闭只在确认要关闭且 `canClose=true` 时，调用 `ae_close_tab` 并传入 `tabId` 和 `confirm=true`。它只关闭当前 stdio 服务进程新建、文件未换且 AE 明确报告无未保存修改的标签。用户原有标签、其他客户端创建的标签和重连前的标签都保留。`closeBlockReason` 说明无法关闭的原因。`tracksChanges=false` 表示 AE 不提供改动状态。2.1.0 对未报告改动的标签和已撤销全部操作的 Kitbash 标签增加了[单独的关闭条件](MCP-2.1.md#从旧版切换)。
 
 当前开发宿主的 22 个编辑器均已在隔离宿主验证打开入口。各编辑器的具体操作范围见[覆盖表](COMPATIBILITY.md#ae-编辑器覆盖表)。
 
@@ -291,13 +294,13 @@ pwsh -File .\scripts\Start-AssetEditorMCP.ps1 -CheckOnly
 
 3. 核对 `steps`、`items` 和 `receipt`。确认 `canApply=true` 后，使用相同参数加 `confirm=true` 和 `expectedSha256=planSha256` 执行。文件夹工程会立即落盘，普通 Pack 还需保存。完成后核对 `state="complete"`，再用 `ae_bmd_inspect` 回读引用。
 4. 批量写入可能中断。用 `ae_project_verify` 核查预检时的清单。重新提交原步骤并带上 `resumeSha256=manifestSha256`，相同内容会跳过，冲突不会覆盖。核对新计划后再确认。超时也按此流程检查。
-5. 需要打包时，用 `ae_workflow_inspect` 取得**整个工程**的清单并检查模型依赖。核对本次步骤之外的文件、`ready` 和 `unsavedTabs`。使用完整 `receipt`、`packId` 和新的 `fileName` 调用 `ae_workflow_build`，按该工具返回的计划摘要另行确认。须有写入和交换目录权限。只支持新建且未保存的普通 Pack 或文件夹工程。宿主重新打开输出逐项核验，并返回归档 SHA-256。
+5. 需要打包时，用 `ae_workflow_inspect` 取得**整个工程**的清单并检查模型依赖。核对本次步骤之外的文件、`ready` 和 `unsavedTabs`。使用完整 `receipt`、`packId` 和新的 `fileName` 调用 `ae_workflow_build`，按该工具返回的计划摘要另行确认。须有写入和交换目录权限。支持普通 Pack 和文件夹工程。2.1.0 支持对已保存的普通 Pack 创建独立副本。宿主重新打开输出逐项核验，并返回归档 SHA-256。
 
-每批 1 至 12 步，目标路径须唯一。除 `link_csc` 外，可选 `ae_texture_convert`、`ae_animation_trim`、`ae_bmd_move`、`ae_csc_edit`、`ae_vfx_edit`、`ae_audio_convert`、`ae_soundbank_extract` 和 `ae_copy_asset`。各步 `options` 只填对应工具的操作参数，不含源、目标、摘要或确认参数。复制和贴图转换可省略 `options`。其他步骤不会自动改写资源引用。工具只构建本地文件，不会安装到游戏或上传。
+每批至少一步，目标路径须唯一。除 `link_csc` 外，可选 `ae_texture_convert`、`ae_animation_trim`、`ae_bmd_move`、`ae_csc_edit`、`ae_vfx_edit`、`ae_audio_convert`、`ae_soundbank_extract` 和 `ae_copy_asset`。各步 `options` 只填对应工具的操作参数，不含源、目标、摘要或确认参数。复制和贴图转换可省略 `options`。其他步骤不会自动改写资源引用。工具只构建本地文件，不会安装到游戏或上传。
 
 ## 检查和转换音频
 
-用 `ae_audio_inspect` 检查短音频。返回声道数、采样率、实际解码帧数、秒数、归一化峰值、均方根和 32 段峰值包络，不使用系统扬声器。支持 8 至 48 kHz 单声道或双声道的 PCM16 WAV 和 Wwise Vorbis V132 WEM，单文件最多 12 MiB、60 秒。
+用 `ae_audio_inspect` 检查短音频。返回声道数、采样率、实际解码帧数、秒数、归一化峰值、均方根和 32 段峰值包络，不使用系统扬声器。支持 8 至 48 kHz 单声道或双声道的 PCM16 WAV 和 Wwise Vorbis V132 WEM，单长度受解码格式和可用内存限制。
 
 用 `ae_audio_convert` 生成新 WAV 或 WEM，传入源文件 `sourceSha256` 和目标路径。`startFrame` 从 0 开始，`endFrame` 不含结束帧，每个采样帧含所有声道。`gainDb` 取 -60 至 +12，计算后超出 PCM 范围会拒绝。生成 WEM 需要 44.1 或 48 kHz 输入，属于有损编码，不重采样。转换不保留循环、标记和其他附加元数据。
 
@@ -369,7 +372,7 @@ pwsh -File .\scripts\Start-AssetEditorMCP.ps1 -CheckOnly
 2. 在外部打开交换目录的 `model.glb`。编辑静态网格后导出为新的 `edited.glb`，使用内嵌缓冲区，关闭压缩和动画。不要引用其他文件或 URL。
 3. 给 `ae_gltf_inspect` 传 `fileName="edited.glb"`。查看默认场景中的实例、面数、缺少法线或主 UV 的部件数。给 `ae_gltf_import` 传入该文件名、当前可编辑的 `targetPackId` 和新建的 `targetPath`，例如 `models/edited.rigid_model_v2`。核对导入计划，用此次预检摘要确认。最后打开新模型并检查四视角图。
 
-**当前只交换静态几何。** 导出使用 LOD 0，带骨架的模型取绑定姿势。导入使用 AE 静态网格构建器，得到单级 RMV2。游戏材质绑定、贴图、权重和动画不会往返保留。导入后需另配材质和远景层级。详细限制见[静态 GLB 互通](TECHNICAL.md#静态-glb-互通)。
+**本节的两个基础工具只交换静态几何。** 带骨架及动作的交换请看[2.1.0 带蒙皮的 GLB 工具](MCP-2.1.md#模型骨架和交换)。 导出使用 LOD 0，带骨架的模型取绑定姿势。导入使用 AE 静态网格构建器，得到单级 RMV2。游戏材质绑定、贴图、权重和动画不会往返保留。导入后需另配材质和远景层级。详细限制见[静态 GLB 互通](TECHNICAL.md#静态-glb-互通)。
 
 ## 独立查看和转换贴图
 

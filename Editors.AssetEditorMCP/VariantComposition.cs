@@ -123,8 +123,6 @@ internal sealed partial class EditorTools
             if ((sources != null || r.SourceSha256 != null || r.CandidateNodeIds is { Length: > 0 }) &&
                 !string.Equals(r.SourceSha256, root.Origin.SourceSha256, StringComparison.OrdinalIgnoreCase))
                 throw new ArgumentException("Missing or stale sourceSha256. Read ae_vmd_tree again.");
-            if ((r.CandidateNodeIds?.Length ?? 0) + (r.Choices?.Length ?? 0) > 128)
-                throw new ArgumentException("Choose up to 128 candidates.");
             foreach (var choice in r.Choices ?? [])
                 if (choice?.SlotKey is not { Length: 64 } key || choice.CandidateNodeId <= 0 ||
                     !choices.TryAdd(key, choice.CandidateNodeId))
@@ -150,7 +148,7 @@ internal sealed partial class EditorTools
         private void Consume(long count)
         {
             bytes += count;
-            if (bytes > 128 * 1024 * 1024 || ++visits > 4096)
+            if (bytes + (long)++visits * 2048 > GC.GetGCMemoryInfo().TotalAvailableMemoryBytes / 3)
                 throw new IOException("VMD composition exceeds the read or traversal budget.");
         }
 

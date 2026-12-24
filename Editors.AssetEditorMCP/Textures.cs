@@ -15,8 +15,8 @@ internal sealed partial class EditorTools
 
     private static void CheckDimensions(int width, int height)
     {
-        if (width is < 1 or > 4096 || height is < 1 or > 4096)
-            throw new InvalidDataException("Use a 2D image between 1 and 4096 pixels per side.");
+        if (width is < 1 or > 16384 || height is < 1 or > 16384 || (long)width * height * 12 > GC.GetGCMemoryInfo().TotalAvailableMemoryBytes)
+            throw new InvalidDataException("Use a 2D image between 1 and 16384 pixels per side.");
     }
 
     private static Surface DecodePng(byte[] bytes)
@@ -131,8 +131,8 @@ internal sealed partial class EditorTools
 
     private static byte[] ToDds(Surface image)
     {
-        if (image.Bgra.Length + 128 > AssetData.MaxSize)
-            throw new InvalidDataException("Uncompressed DDS would exceed 64 MiB.");
+        if (image.Bgra.LongLength + 128 > AssetData.MaxSize)
+            throw new InvalidDataException("Uncompressed DDS would exceed the AE byte array limit.");
         var data = new byte[128 + image.Bgra.Length];
         void Put(int offset, int value) => BinaryPrimitives.WriteInt32LittleEndian(data.AsSpan(offset), value);
         "DDS "u8.CopyTo(data);
@@ -162,7 +162,7 @@ internal sealed partial class EditorTools
         using var stream = new MemoryStream();
         encoder.Save(stream);
         if (stream.Length > AssetData.MaxSize)
-            throw new InvalidDataException("Converted PNG would exceed 64 MiB.");
+            throw new InvalidDataException("Converted PNG would exceed the AE byte array limit.");
         return stream.ToArray();
     }
 
@@ -237,5 +237,29 @@ internal sealed partial class EditorTools
             throw new InvalidOperationException("Missing or stale expectedSha256. Review the texture conversion plan again.");
         var written = r.Confirm ? Write(new("textureConvert", r.TargetPackId, targetPath), output) : null;
         return new { plan, planSha256, applied = r.Confirm, written };
+    }
+
+    private object TextureBc(Request r)
+    {
+        var bytes = SourceOfType(r, ".png");
+        RequireSource(r, AssetData.Hash(bytes));
+        var source = DecodePng(bytes);
+        var game = Editable(r.TargetPackId).PackFileSettings.Game;
+        var converter = BuiltinAssembly("texture-import-export")?.GetType(
+            "Editors.TextureImportExport.Importing.Importers.PngToDds.PngToDdsImporter")
+            ?? throw new InvalidOperationException("Enable AE Texture Import and Export.");
+        if (!Enum.TryParse<Shared.GameFormats.RigidModel.Types.TextureType>(r.Query, true, out var kind) ||
+            !Enum.IsDefined(kind)) throw new ArgumentException("Unknown texture type.");
+        var method = converter.GetMethod("Import", [typeof(Stream), kind.GetType(), typeof(Game), typeof(string), typeof(bool), typeof(float)])!;
+        using var input = new MemoryStream(bytes, false);
+        var file = (Shared.Core.PackFiles.Models.PackFile)method.Invoke(null,
+            [input, kind, game, Path.GetFileName(Paths.Asset(r.TargetPath)), r.Rebuild, .5f])!;
+        var output = AssetData.Read(file);
+        var result = DecodeDds(output);
+        if (result.Width != source.Width || result.Height != source.Height ||
+            result.MipLevels != 1 + int.Log2(Math.Max(source.Width, source.Height)))
+            throw new InvalidDataException("DDS mip chain or dimensions did not survive encoding.");
+        return NewAssetPlan(r, ".dds", bytes, output, new { textureType = kind.ToString(), result.Width,
+            result.Height, result.Format, result.MipLevels, convertSpecialTexture = r.Rebuild });
     }
 }

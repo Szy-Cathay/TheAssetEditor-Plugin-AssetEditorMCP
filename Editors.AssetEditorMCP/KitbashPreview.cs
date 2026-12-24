@@ -44,8 +44,6 @@ internal sealed partial class EditorTools
         Rmv2MeshNode[] visible, object? composition = null)
     {
         var baseline = Baseline(request, p);
-        if (p.MultiView && visible.Sum(m => (long)m.Geometry.VertexCount()) > 1_000_000)
-            throw new InvalidOperationException("Use a single view or choose a smaller LOD for more than 1000000 visible vertices.");
         var bounds = WorldBounds(visible);
         var center = baseline?.Center ?? Vector(p.Center, (bounds.Min + bounds.Max) * 0.5f, "center");
         var distance = baseline?.Distance ?? p.Distance ?? Math.Max(0.1f, Vector3.Distance(bounds.Min, bounds.Max) * 1.4f);

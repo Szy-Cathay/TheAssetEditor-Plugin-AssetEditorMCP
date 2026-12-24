@@ -22,7 +22,9 @@ AssetEditorMCP  |  Local MCP over stdio
 4. Use ae_get_capabilities and ae_editor_capabilities before opening a tab.
    ae_open_editor creates a built-in Tools menu tab. ae_open_asset opens a file.
    Check ae_editor_state before ae_close_tab. Closing requires UI access, confirm=true
-   and an unchanged, clean tab created by this stdio session. Close untracked tabs in AE.
+   and a tab created by this stdio session. For untracked editors check canCloseUntracked
+   and explicitly allowUntracked with write access. Use closeReverted only if the full
+   Kitbash undo chain has returned to baseline and canCloseReverted is true.
 5. In Kitbash, read ae_kitbash_geometry before editing vertices or faces. Pass its
    sourceSha256, review the plan, then repeat with confirm=true and the planSha256
    as expectedSha256. Use the original undoId for undo and redo in the same session.
@@ -56,15 +58,39 @@ AssetEditorMCP  |  Local MCP over stdio
 14. Use ae_bmd_inspect and ae_bmd_move for object placement in a new prefab or map.
     Use ae_csc_inspect and ae_csc_edit for composite scene duration and focus.
     Verify the new copy. Editing the duration does not rescale animation tracks.
-15. Use ae_audio_inspect and ae_audio_convert for short PCM16 WAV and Wwise V132
+15. Use ae_audio_inspect and ae_audio_convert for PCM16 WAV and Wwise V132
     WEM clips. Use ae_soundbank_inspect and ae_soundbank_extract for embedded media.
     Conversion does not preserve loop or cue metadata. No automatic playback.
-16. Use ae_workflow_run to stage 1-12 operations. Each step has tool, packId,
+16. Use ae_workflow_run to stage one or more operations. Each step has tool, packId,
     path, sourceSha256, targetPath and optional operation-specific options.
     A link_csc step can point a prefab at a new scene from ae_csc_edit.
     Check the plan before confirming. Verify the receipt after an interruption.
     Use ae_workflow_inspect for the whole project, then ae_workflow_build with
-    its complete receipt and a fresh .pack name. A build needs exchange access.
+    its manifestSha256 and a fresh .pack name. A build needs exchange access.
+17. Version 2.4.0 targets AE 0.81.0. Use 990 seconds for the client tool timeout.
+    If no exchange folder was configured, ae_exchange_prepare can create a
+    session directory after confirmation with write and exchange permissions.
+    Output files remain after disconnect. Always use new names.
+18. For skinned Blender exchange use ae_gltf_export_rigged and ae_gltf_import_rigged.
+    Check animations, materials, and all generated paths before confirming.
+    Use ae_data_inspect and ae_data_edit for structured asset fields.
+    Keep allowDependencyIssues off until unresolved references are reviewed.
+
+19. Use ae_superview_tracks to arrange tracks and ae_viewport_capture for the selected
+    3D tab's last frame. Inspect ae_kitbash_shader before changing values. Some
+    controls affect preview only. Inspect BNK objects with ae_soundbank_object.
+20. ae_plugin_market stages plugin changes for restart. Use isolated=true in a
+    temporary exchange for installer and ae_plugin_configure tests. Local ae_git_action requires
+    Git Manager 0.3.5. Call action=actions for the native operations. Use the active
+    folder packId for panel synchronization. An exchange repository is separate.
+    Check paths, scope and staged changes before confirming. Verify panelSynchronized
+    and refresh ae_git_status if needed. Existing remote commands are separate.
+
+21. Inspect ae_editor_controls before using ae_editor_control on a dedicated tab.
+    Use ae_pack_action for pack selection, reload, unload, managed file moves and exclusions.
+    Use ae_editor_bind for model slots, ae_animation_frames for ranges and ae_viewport_render for lighting.
+    Use ae_scene_element for BMD/CSC and ae_editor_snapshot for supported copies.
+    Use ae_viewport_camera, ae_kitbash_selection and ae_kitbash_arrange for low-level operations.
 
 For manual setup use the absolute path to server\AssetEditorMCP.Server.exe as the
 command, without arguments. The client starts it. It requires the x64 .NET 10
@@ -94,7 +120,8 @@ first. Use AssetEditor's plugin manager and restart AE. Remove unused client ent
 4. 先用 ae_get_capabilities 和 ae_editor_capabilities 查询可用入口。
    ae_open_editor 从内置工具菜单新建标签，ae_open_asset 用文件打开。
    先看 ae_editor_state 的 canClose。ae_close_tab 需要界面权限和 confirm=true，
-   只关闭本次服务创建、未换文件且确认无改动的标签。未报告改动状态的标签请在 AE 中关闭。
+   只关闭本会话创建的标签。未报告改动状态时需 canCloseUntracked 和写入权限，
+   并明确设置 allowUntracked。Kitbash 完全撤销且 canCloseReverted 时可用 closeReverted。
 5. 编辑 Kitbash 顶点或面前，先用 ae_kitbash_geometry 获取编号和 sourceSha256。
    核对预检结果后，用相同参数加 confirm=true 和 expectedSha256=planSha256 确认。
    在同一会话中用原 undoId 撤销和重做。改动留在标签中，需要单独另存。
@@ -123,15 +150,38 @@ first. Use AssetEditor's plugin manager and restart AE. Remove unused client ent
     预检另存特效 XML。核对三个画质等级的修改前后数值，再确认执行。
 14. 用 ae_bmd_inspect 与 ae_bmd_move 查询物体和调整位置。用 ae_csc_inspect
     与 ae_csc_edit 查询复合场景和调整总时长、焦点。均另存副本，不重排轨道。
-15. 用 ae_audio_inspect 与 ae_audio_convert 检查和转换短 WAV 和 WEM 音频。
+15. 用 ae_audio_inspect 与 ae_audio_convert 检查和转换 WAV 和 WEM 音频。
     用 ae_soundbank_inspect 和 ae_soundbank_extract 查询和提取内嵌媒体。
     转换不保留循环和标记，不会自动播放。
-16. 用 ae_workflow_run 预检 1 至 12 步。每步含 tool、packId、path、
+16. 用 ae_workflow_run 预检一个或多个步骤。每步含 tool、packId、path、
     sourceSha256、targetPath 和可选的 options。link_csc 可让预制件副本
     指向本批次生成的新场景。复核后确认执行，中断时按清单核验。
     用 ae_workflow_inspect 清点整个工程，再用完整清单和新文件名调用
     ae_workflow_build。构建需要写入和交换目录权限。
 
-导入和导出请使用已存在的本机专用交换目录。文件夹工程的写入立即生效。
+17. 2.4.0 适配 AE 0.81.0，大型任务的客户端超时建议设为 990 秒。
+    未设置目录时，可在有写入和交换权限的会话中预检 ae_exchange_prepare，
+    确认后创建临时交换目录。断开不会清理输出文件。
+18. 带蒙皮的 Blender 交换用 ae_gltf_export_rigged 和 ae_gltf_import_rigged。
+    确认前检查动画、材质和全部输出路径。结构化资源字段用 ae_data_inspect
+    和 ae_data_edit。检查未解析引用后再决定是否传 allowDependencyIssues。
+
+19. 用 ae_superview_tracks 编排轨道，ae_viewport_capture 读取当前三维标签的原生渲染帧。
+    先查 ae_kitbash_shader 再修改字段，部分仅影响预览。BNK 对象用 ae_soundbank_object。
+20. ae_plugin_market 将变更排到重启时应用，在临时交换目录用 isolated=true
+    可隔离测试安装器和 ae_plugin_configure，隔离配置从默认值开始。
+    ae_git_action 本地操作依赖 Git Manager 0.3.5。用 action=actions 查看调用清单。
+    用活动文件夹工程的 packId 同步面板。交换目录仓库独立执行。确认前检查路径、
+    范围和暂存内容，执行后核对 panelSynchronized，可用 ae_git_status 刷新。
+    既有远端命令独立保留。
+
+21. 用 ae_editor_controls 查询本会话标签上的可用控件，ae_editor_control 控制。
+    ae_scene_element 编辑 BMD 和 CSC，ae_editor_snapshot 另存支持的格式。
+    包切换、重载、卸载、文件改名和打包排除用 ae_pack_action。
+    模型槽位用 ae_editor_bind，复制或删除动作片段用 ae_animation_frames。
+    场景光照、阵营色、网格和剔除用 ae_viewport_render。
+    相机、选择和网格整理用 ae_viewport_camera、ae_kitbash_selection 和 ae_kitbash_arrange。
+
+导入和导出请使用本机专用交换目录。文件夹工程的写入立即生效。
 写入超时请先检查 AE 状态。更新或卸载前断开客户端并停止相应服务进程，
 然后使用 AE 的插件管理功能并重启 AE。卸载后可移除客户端中的配置条目。

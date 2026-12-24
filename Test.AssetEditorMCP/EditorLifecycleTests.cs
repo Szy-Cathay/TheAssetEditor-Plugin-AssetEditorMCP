@@ -52,6 +52,15 @@ public sealed partial class HostTests
                 var state = client.Call("ae_editor_state", new { tabId });
                 Assert.That(state.GetProperty("ownedBySession").GetBoolean(), Is.True);
                 Assert.That(state.GetProperty("tab").GetRawText(), Is.EqualTo(opened.GetRawText()));
+                if (editorId is "Csc_Editor" or "Vfx_Editor" or "SuperView_Editor")
+                {
+                    client.Call("ae_scene_playback", new { tabId });
+                    if (editorId == "Vfx_Editor")
+                    {
+                        var paused = client.Call("ae_scene_playback", new { tabId, action = "seek", seconds = 0.25, loop = true, speed = 1.5 });
+                        Assert.That(paused.GetProperty("playing").GetBoolean(), Is.False);
+                    }
+                }
                 var tracked = opened.GetProperty("tracksChanges").GetBoolean();
                 Assert.That(state.GetProperty("canClose").GetBoolean(), Is.EqualTo(tracked && !opened.GetProperty("modified").GetBoolean()));
                 if (state.GetProperty("canClose").GetBoolean())
@@ -63,6 +72,8 @@ public sealed partial class HostTests
                 else
                 {
                     Assert.That(client.Reject("ae_close_tab", new { tabId, confirm = true }), Does.Contain("unsaved changes"));
+                    Assert.That(state.GetProperty("canCloseUntracked").GetBoolean(), Is.True);
+                    client.Call("ae_close_tab", new { tabId, confirm = true, allowUntracked = true });
                     manual++;
                 }
             }
@@ -76,7 +87,7 @@ public sealed partial class HostTests
             }
         }
         client.Reject("ae_open_editor", new { editorId = "unknown" });
-        TestContext.Out.WriteLine($"Built-in menu tabs: {closed} closed by MCP, {manual} retained for manual close.");
+        TestContext.Out.WriteLine($"Built-in menu tabs: {closed} closed by MCP, {manual} explicitly closed without tracking.");
         Assert.That((closed, manual), Is.EqualTo((13, 6)));
         client.Reject("ae_editor_capabilities", new { editorId = "unknown" });
         Assert.That(client.Call("ae_list_tabs").GetProperty("tabs").GetArrayLength(), Is.Zero);

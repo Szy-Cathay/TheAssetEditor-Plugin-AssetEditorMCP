@@ -16,7 +16,7 @@ internal sealed partial class EditorTools
 
     private MotionInput ReadMotion(string? packId, string? path)
     {
-        var data = SourceOfType(new("info", packId, path), ".anim", 16 * 1024 * 1024);
+        var data = SourceOfType(new("info", packId, path), ".anim");
         var layout = AnimationLayout.Parse(data);
         var file = layout.File;
         if (file.Header.Version is not (7 or 8) || layout.FrameCount < 2 || file.Header.AnimationTotalPlayTimeInSec <= 0)
@@ -24,11 +24,11 @@ internal sealed partial class EditorTools
         var bindPath = Paths.Asset(@"animations\skeletons\" + Paths.Leaf(file.Header.SkeletonName) + ".anim");
         var bind = packs.FindFile(bindPath) ?? throw new FileNotFoundException($"Missing active skeleton {bindPath}.");
         var bindId = Id(packs.GetPackFileContainer(bind) ?? throw new InvalidOperationException("Cannot locate the skeleton pack."));
-        var bindBytes = SourceOfType(new("info", bindId, bindPath), ".anim", 16 * 1024 * 1024);
+        var bindBytes = SourceOfType(new("info", bindId, bindPath), ".anim");
         var skeleton = BindSkeleton(AnimationLayout.Parse(bindBytes).File);
         if (!string.Equals(file.Header.SkeletonName, skeleton.SkeletonName, StringComparison.OrdinalIgnoreCase) ||
-            (long)layout.FrameCount * skeleton.BoneCount > 250_000)
-            throw new InvalidDataException("Incompatible skeleton or more than 250000 frame/bone pairs.");
+            (long)layout.FrameCount * skeleton.BoneCount > Array.MaxLength / 40)
+            throw new InvalidDataException("Incompatible skeleton or more than addressable frame/bone pairs.");
         var names = file.Bones.Select(b => b.Name).ToArray();
         var unnamed = names.All(string.IsNullOrEmpty);
         if (unnamed ? names.Length != skeleton.BoneCount :
@@ -51,7 +51,7 @@ internal sealed partial class EditorTools
         var pluginId = r.Tool == "retarget" ? RemapPlugin : RiderPlugin;
         var assembly = BuiltinAssembly(pluginId) ?? throw new InvalidOperationException($"Enable AE's built-in {pluginId} plugin and restart.");
         var motion = ReadMotion(r.PackId, r.Path);
-        var rigBytes = SourceOfType(new("info", options.SkeletonPackId, options.SkeletonPath), ".anim", 16 * 1024 * 1024);
+        var rigBytes = SourceOfType(new("info", options.SkeletonPackId, options.SkeletonPath), ".anim");
         var rig = BindSkeleton(AnimationLayout.Parse(rigBytes).File);
         try
         {
@@ -88,8 +88,8 @@ internal sealed partial class EditorTools
         var source = input.Skeleton;
         if (source.SkeletonName.Equals(target.SkeletonName, StringComparison.OrdinalIgnoreCase))
             throw new ArgumentException("Retarget to a different skeleton name.");
-        if ((long)input.Clip.DynamicFrames.Count * target.BoneCount > 250_000)
-            throw new InvalidDataException("Target exceeds 250000 frame/bone pairs.");
+        if ((long)input.Clip.DynamicFrames.Count * target.BoneCount > Array.MaxLength / 40)
+            throw new InvalidDataException("Target exceeds addressable frame/bone pairs.");
         var names = StringComparer.OrdinalIgnoreCase;
         var indices = source.BoneNames.Select((name, index) => (name, index)).ToDictionary(x => x.name, x => x.index, names);
         var mapping = target.BoneNames.Select(name => indices.GetValueOrDefault(name, -1)).ToArray();
@@ -139,7 +139,7 @@ internal sealed partial class EditorTools
         var id = tech.BoneNames.FindIndex(n => n.Equals(options.AttachBone, StringComparison.OrdinalIgnoreCase));
         if (id < 0 || tech.GetParentBoneIndex(id) < 0 || rider.Skeleton.BoneCount < 2 ||
             rider.Skeleton.GetDirectChildBones(0).Count == 0 ||
-            (long)rider.Clip.DynamicFrames.Count * mount.Skeleton.BoneCount > 250_000)
+            (long)rider.Clip.DynamicFrames.Count * mount.Skeleton.BoneCount > Array.MaxLength / 40)
             throw new ArgumentException("Invalid attachment bone, rider root or excessive sampling cost.");
         var type = asm.GetType("AnimationEditor.MountAnimationCreator.Services.RiderAttachmentConverter", true)!;
         var instance = Activator.CreateInstance(type, rider.Skeleton, mount.Skeleton, mount.Clip, tech, id)!;

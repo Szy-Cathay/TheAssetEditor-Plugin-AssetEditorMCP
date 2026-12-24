@@ -45,14 +45,13 @@ internal sealed partial class EditorTools
             lods.Where((l, i) => l.LodValue != i).Any() ||
             meshes.Any(m => m.Count == 0))
             throw new InvalidOperationException("Expected consecutive, nonempty LODs matching the source or expanded from a single level.");
-        if (all.Length > 512 || all.Sum(m => (long)m.Geometry.VertexCount()) > 500_000 ||
-            all.Sum(m => (long)m.Geometry.GetIndexCount()) > 3_000_000)
-            throw new InvalidOperationException("Model exceeds 512 meshes, 500000 vertices or 3000000 indices.");
+        // The format constrains indices per mesh. SerializeGeometry checks each part independently.
         if (!all.ToHashSet().SetEquals(scene.GetEnumeratorConditional(_ => true).OfType<Rmv2MeshNode>().Where(m => Ancestors(m).Contains(main))) ||
             all.Any(m => scene.GetWorldPosition(m) != Matrix.Identity || m.AttachmentBoneResolver != null || m.AttachmentOuterWorld != Matrix.Identity))
             throw new InvalidOperationException("Unsupported hierarchy, unbaked transform or external attachment.");
-        if (all.Any(m => m.Material.TryGetCapability<MetalRoughCapability>()?.BuildingBlend != null))
-            throw new InvalidOperationException("Cannot safely export building blend materials.");
+        if (all.Any(m => m.Material.TryGetCapability<MetalRoughCapability>()?.BuildingBlend != null &&
+            (!ws || !m.Material.KeepsBuildingBlend(m.Geometry.VertexFormat))))
+            throw new InvalidOperationException("Building blends need unchanged external bindings. Save as .wsmodel and edit .material via ae_data_edit.");
         if (!ws && all.Any(m => m.Material.LoadedFrom != null || m.Material.TryGetCapability<EmissiveCapability>() != null))
             throw new ArgumentException("Choose .wsmodel to preserve external material bindings and shader parameters.");
 
@@ -69,7 +68,7 @@ internal sealed partial class EditorTools
         foreach (var (relative, data) in outputs)
         {
             if (data.Length > AssetData.MaxSize)
-                throw new InvalidDataException("A model output exceeds 64 MiB.");
+                throw new InvalidDataException("A model output exceeds the AE byte array limit.");
             if (folder)
                 Paths.CheckProject(target, relative, null);
             if (packs.IsPathTaken(target, relative) || packs.FindFile(relative) != null || ignored.Contains(relative))
@@ -190,6 +189,14 @@ internal sealed partial class EditorTools
                 var mesh = meshes[lod][part];
                 var format = mesh.Geometry.VertexFormat;
                 var name = $"{prefix}_lod{lod}_part{part}";
+                if (mesh.Material.KeepsBuildingBlend(format))
+                {
+                    var pathToBlend = Paths.Asset(mesh.Material.LoadedFrom!.Path);
+                    var blend = packs.FindFile(pathToBlend) ?? throw new FileNotFoundException($"Missing material: {pathToBlend}");
+                    reused[pathToBlend] = AssetData.Hash(AssetData.Read(blend));
+                    materials.Add(new XElement("material", new XAttribute("lod_index", lod), new XAttribute("part_index", part), pathToBlend));
+                    continue;
+                }
                 var (fileName, xml) = Template(mesh.Material, name, format);
                 string binding;
                 // Compare serializable state as AE does. Unchanged vanilla files can contain shader data absent from a template.

@@ -122,8 +122,6 @@ internal sealed class ModelDependencyCheck(IPackFileService packs, IPackFileCont
             Invalid("model", path, e.Message);
             return;
         }
-        if (ws.MaterialList.Count > 4096)
-            throw new InvalidDataException("Too many WSModel bindings.");
         Geometry(ws.GeometryPath, path, ws);
     }
 
@@ -165,9 +163,8 @@ internal sealed class ModelDependencyCheck(IPackFileService packs, IPackFileCont
             {
                 data = Read(file);
                 headers = Inspector.ReadHeaders(data);
-                if (headers.LodHeaders.Length == 0 || headers.LodHeaders.Any(h => h.MeshCount == 0) ||
-                    headers.LodHeaders.Sum(h => (long)h.MeshCount) > 4096)
-                    throw new InvalidDataException("Expected nonempty LODs and up to 4096 parts.");
+                if (headers.LodHeaders.Length == 0 || headers.LodHeaders.Any(h => h.MeshCount == 0))
+                    throw new InvalidDataException("Expected nonempty LODs.");
             }
             catch (Exception e) when (e is not OutOfMemoryException)
             {
@@ -327,8 +324,6 @@ internal sealed class ModelDependencyCheck(IPackFileService packs, IPackFileCont
     private byte[] Read(PackFile file)
     {
         bytesRead += AssetData.Size(file);
-        if (bytesRead > 128 * 1024 * 1024)
-            throw new InvalidDataException("Model and material metadata exceed the scan budget.");
         return AssetData.Read(file);
     }
 

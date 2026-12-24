@@ -22,7 +22,7 @@ internal static class ClientConfiguration
         {
             "json" => JsonSerializer.Serialize(new { mcpServers = new { asseteditor = new { command = executable, args = Array.Empty<string>(), env } } }, json),
             "vscode" => JsonSerializer.Serialize(new { servers = new { asseteditor = new { type = "stdio", command = executable, args = Array.Empty<string>(), env } } }, json),
-            "codex" => $"[mcp_servers.asseteditor]\ncommand = {JsonSerializer.Serialize(executable, json)}\ntool_timeout_sec = 75{tomlEnv}",
+            "codex" => $"[mcp_servers.asseteditor]\ncommand = {JsonSerializer.Serialize(executable, json)}\ntool_timeout_sec = 990{tomlEnv}",
             _ => throw new ArgumentException("Expected json, vscode or codex.")
         };
     }

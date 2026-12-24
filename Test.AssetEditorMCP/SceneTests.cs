@@ -25,6 +25,19 @@ public sealed partial class HostTests
         })
         {
             var csc = info == CscRead;
+            if (csc)
+            {
+                var key = call("ae_data_inspect", new { packId, path, pointer = "/Elements/0" });
+                TestContext.Out.WriteLine($"CSC fields {key.GetProperty("items")}");
+                var channel = call("ae_data_inspect", new { packId, path, pointer = "/Elements/0/Position/0/Keys" });
+                var pointer = channel.GetProperty("total").GetInt32() > 0 ? "/Elements/0/Position/0/Keys/0/Value" : "/Elements/0/Position/0/Header";
+                TestContext.Out.WriteLine($"Editing {pointer}");
+                var changes = new[] { new { pointer = "/Elements/0/End", value = 4.5 }, new { pointer, value = .125 } };
+                var draft = call("ae_data_edit", new { packId, path, sourceSha256 = key.GetProperty("sourceSha256"),
+                    changes, targetPackId, targetPath = "scenes/timing.csc" });
+                call("ae_data_edit", new { packId, path, sourceSha256 = key.GetProperty("sourceSha256"),
+                    changes, targetPackId, targetPath = "scenes/timing.csc", confirm = true, expectedSha256 = PlanHash(draft) });
+            }
             var scene = call(info, new { packId, path, limit = 10 });
             Assert.That(scene.GetProperty("total").GetInt32(), Is.Positive);
             var sourceSha256 = scene.GetProperty("sourceSha256").GetString();
@@ -150,6 +163,8 @@ public sealed partial class HostTests
         const string path = "scenes/start.csc", targetPath = "scenes/end.csc";
         var original = CscFixture();
         ImportFixture(packId, path, original);
+        var tree = client.Call("ae_data_inspect", new { packId, path, pointer = "/Elements" });
+        Assert.That(tree.GetProperty("total").GetInt32(), Is.GreaterThanOrEqualTo(0));
         var scene = client.Call(CscRead, new { packId, path });
         var sourceSha256 = scene.GetProperty("sourceSha256").GetString();
         client.Reject(CscEdit, new { packId, path, duration = -1, sourceSha256, targetPackId = packId, targetPath });

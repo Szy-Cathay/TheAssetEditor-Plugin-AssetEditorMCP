@@ -103,7 +103,9 @@ public sealed partial class HostTests
         client.Reject(CopyBatch, new { targetPackId, files = new[] { fresh, Pick("two.txt", "new.txt/file") } });
         client.Reject(CopyBatch, new { targetPackId, files = new[] { Pick("two.txt", "../new.txt") } });
         client.Reject(CopyBatch, new { targetPackId, files = Array.Empty<object>() });
-        client.Reject(CopyBatch, new { targetPackId, files = Enumerable.Repeat(fresh, 65).ToArray() });
+        var duplicates = client.Call(CopyBatch, new { targetPackId, files = Enumerable.Repeat(fresh, 65).ToArray() });
+        Assert.That(duplicates.GetProperty("summary").GetProperty("selected").GetInt32(), Is.EqualTo(65));
+        Assert.That(duplicates.GetProperty("summary").GetProperty("destinations").GetInt32(), Is.EqualTo(1));
         client.Reject(CopyBatch, new { targetPackId, files = new[] { fresh }, includeExternal = true });
         var pending = client.Call(CopyBatch, new { targetPackId, files = new[] { fresh } });
         var expectedSha256 = client.Call("ae_asset_info", new { packId = targetPackId, path = "one.txt" }).GetProperty("sha256").GetString();

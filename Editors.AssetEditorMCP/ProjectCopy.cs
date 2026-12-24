@@ -9,10 +9,20 @@ namespace AssetEditorMCP;
 
 internal sealed partial class EditorTools
 {
-    private const int MaxBatchFiles = 128;
-    private const long BatchBudget = 128L * 1024 * 1024;
+    // Copies keep source identity and digest, not the whole content of a multi-GiB project.
+    private sealed record CopySource(string PackId, string Path, string Sha256, byte[]? Data, long Size = 0)
+    {
+        public long Length => Data?.LongLength ?? Size;
+    }
 
-    private sealed record CopySource(string PackId, string Path, string Sha256, byte[] Data);
+    private byte[] ReadCopy(CopySource source)
+    {
+        if (source.Data != null) return source.Data;
+        var data = AssetData.Read(FileInPack(new("projectCopy", source.PackId, source.Path)));
+        if (AssetData.Hash(data) != source.Sha256) throw new IOException($"Source changed: {source.Path}.");
+        return data;
+    }
+
     private sealed record CopyEntry(string PackId, string SourcePath, string Path, string Sha256, long Bytes,
         string Action, string? ExistingSha256, int References, bool Overrides, int? DuplicateOfIndex);
     private sealed record Verification(string Path, string Status, string? Sha256 = null);
@@ -25,15 +35,8 @@ internal sealed partial class EditorTools
             string.Equals(PathNormalization.NormalizeFileName(s), path, StringComparison.OrdinalIgnoreCase)) ||
         pack.ContainerType == PackFileContainerType.SystemFolder && pack.PackFileSettings.IsExcluded(path);
 
-    private static void Charge(ref long used, PackFile file)
-    {
-        if (!AssetData.CanRead(file) || (used += AssetData.Size(file)) > BatchBudget)
-            throw new InvalidDataException("Use files up to 64 MiB and batches up to 128 MiB.");
-    }
-
     private static Verification[] CheckReceipt(IPackFileContainer target, ReceiptFile[] receipt)
     {
-        long checkedBytes = 0;
         var result = new List<Verification>();
         foreach (var item in receipt)
         {
@@ -49,8 +52,7 @@ internal sealed partial class EditorTools
                     result.Add(new(item.Path, "missing"));
                     continue;
                 }
-                Charge(ref checkedBytes, file);
-                var actual = AssetData.Hash(AssetData.Read(file));
+                var actual = HashFile(target, item.Path, file);
                 result.Add(new(item.Path, item.Sha256 == actual ? "matching" : "changed", actual));
             }
         }
@@ -59,9 +61,9 @@ internal sealed partial class EditorTools
 
     private static ReceiptFile[] NormalizedReceipt(Request r)
     {
-        if (r.Receipt is not { Length: >= 1 and <= MaxBatchFiles } entries ||
+        if (r.Receipt is not { Length: >= 1 } entries ||
             entries.Any(e => e == null || e.Sha256 is not { Length: 64 } || !e.Sha256.All(Uri.IsHexDigit)))
-            throw new ArgumentException("Use a receipt with 1-128 paths and their SHA-256 values.");
+            throw new ArgumentException("Use a receipt with nonempty paths and their SHA-256 values.");
         var receipt = entries.Select(e => new ReceiptFile(Paths.Asset(e.Path), e.Sha256.ToUpperInvariant()))
             .OrderBy(e => e.Path, StringComparer.Ordinal).ToArray();
         if (receipt.Select(e => e.Path).Distinct(StringComparer.OrdinalIgnoreCase).Count() != entries.Length)
@@ -75,17 +77,20 @@ internal sealed partial class EditorTools
         var receipt = NormalizedReceipt(r);
         var items = CheckReceipt(target, receipt);
         var matching = items.Count(i => i.Status == "matching");
+        if (r.Offset < 0 || r.Limit is < 1 or > 256) throw new ArgumentException("Use offset >= 0, limit 1-256.");
         return new { r.PackId, manifestSha256 = ManifestHash(receipt), complete = matching == items.Length,
             matching, missing = items.Count(i => i.Status == "missing"), changed = items.Count(i => i.Status == "changed"),
-            excluded = items.Count(i => i.Status == "excluded"), items };
+            excluded = items.Count(i => i.Status == "excluded"), total = items.Length,
+            items = items.Skip(r.Offset).Take(r.Limit).ToArray(),
+            nextOffset = r.Offset < items.Length - r.Limit ? (int?)(r.Offset + r.Limit) : null };
     }
 
     private object CopyProject(Request r)
     {
         var target = Editable(r.TargetPackId);
         var options = r.Project ?? throw new ArgumentException("Supply files to copy.");
-        if (options.Files is not { Length: >= 1 and <= 64 } || options.Files.Any(f => f == null))
-            throw new ArgumentException("Supply 1-64 file selections.");
+        if (options.Files is not { Length: >= 1 } || options.Files.Any(f => f == null))
+            throw new ArgumentException("Supply at least one file selection.");
         if (options.IncludeExternal && !options.IncludeDependencies)
             throw new ArgumentException("includeExternal requires includeDependencies.");
 
@@ -95,19 +100,14 @@ internal sealed partial class EditorTools
         var scanned = new HashSet<(string, string)>();
         var gamePaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var externalPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        long sourceBytes = 0, scanBytes = 0, totalBytes = 0;
-        int pathBytes = 0;
+        long totalBytes = 0;
 
         void Select(string packId, string sourcePath, string destination)
         {
             if (!sources.TryGetValue((packId, sourcePath), out var source))
             {
-                if (sources.Count >= 256)
-                    throw new InvalidDataException("Too many distinct sources. Split the selection.");
                 var file = FileInPack(new("projectCopy", packId, sourcePath));
-                Charge(ref sourceBytes, file);
-                var bytes = AssetData.Read(file);
-                source = new(packId, sourcePath, AssetData.Hash(bytes), bytes);
+                source = new(packId, sourcePath, HashFile(Pack(packId), sourcePath, file), null, AssetData.Size(file));
                 sources.Add((packId, sourcePath), source);
             }
             if (selected.TryGetValue(destination, out var previous))
@@ -117,10 +117,7 @@ internal sealed partial class EditorTools
                 references[destination]++;
                 return;
             }
-            totalBytes += source.Data.LongLength;
-            pathBytes += Encoding.UTF8.GetByteCount(destination) + Encoding.UTF8.GetByteCount(sourcePath);
-            if (selected.Count >= MaxBatchFiles || totalBytes > BatchBudget || pathBytes > 96 * 1024)
-                throw new InvalidDataException("Use at most 128 output paths, 96 KiB of path text and 128 MiB of content.");
+            totalBytes += source.Length;
             selected.Add(destination, source);
             references.Add(destination, 1);
         }
@@ -138,8 +135,6 @@ internal sealed partial class EditorTools
             if (!scanned.Add((file.PackId, path)))
                 continue;
             var check = ModelCheck(root, path);
-            if ((scanBytes += check.BytesRead) > BatchBudget)
-                throw new InvalidDataException("Model dependency metadata exceeds 128 MiB. Use fewer models.");
             foreach (var item in check.Items)
             {
                 if (item.Status is not ("game" or "local" or "external" or "shadowed") || item.PackId == null)
@@ -174,7 +169,7 @@ internal sealed partial class EditorTools
         var byHash = new Dictionary<string, int>(StringComparer.Ordinal);
         var items = new List<CopyEntry>();
         var writesImmediately = target.ContainerType == PackFileContainerType.SystemFolder;
-        long previousBytes = 0;
+        if (r.Offset < 0 || r.Limit is < 1 or > 256) throw new ArgumentException("Use offset >= 0, limit 1-256.");
         var active = packs.GetActiveGamePackFileContainers();
         foreach (var (path, source) in selected.OrderBy(x => x.Key, StringComparer.Ordinal))
         {
@@ -194,14 +189,13 @@ internal sealed partial class EditorTools
             else
             {
                 if (writesImmediately) Paths.CheckProject(target, path, file);
-                Charge(ref previousBytes, file);
-                previous = AssetData.Hash(AssetData.Read(file));
+                previous = HashFile(target, path, file);
                 action = previous == source.Sha256 ? "same" : "conflict";
             }
             var duplicate = byHash.TryGetValue(source.Sha256, out var index) ? index : (int?)null;
             byHash.TryAdd(source.Sha256, items.Count);
             var overrides = action == "create" && active.Any(p => p != target && p.ContainsFile(path));
-            items.Add(new(source.PackId, source.Path, path, source.Sha256, source.Data.LongLength, action, previous,
+            items.Add(new(source.PackId, source.Path, path, source.Sha256, source.Length, action, previous,
                 references[path], overrides, duplicate));
         }
 
@@ -241,7 +235,7 @@ internal sealed partial class EditorTools
                     if (Editable(r.TargetPackId) != target)
                         throw new InvalidOperationException("Target pack changed.");
                     CheckNewAsset(target, item.Path, allowOverride);
-                    Write(new(r.Tool, r.TargetPackId, item.Path), selected[item.Path].Data);
+                    Write(new(r.Tool, r.TargetPackId, item.Path), ReadCopy(selected[item.Path]));
                     completed.Add(item.Path);
                 }
                 failedPath = null;
@@ -263,7 +257,10 @@ internal sealed partial class EditorTools
         var result = new
         {
             r.TargetPackId, planSha256, manifestSha256, canApply, state, applied = state == "complete", writesImmediately,
-            needsPackSave = r.Confirm && !writesImmediately && pending.Length > 0, summary, items, receipt, completed, steps,
+            needsPackSave = r.Confirm && !writesImmediately && pending.Length > 0, summary,
+            items = items.Skip(r.Offset).Take(r.Limit).ToArray(), receipt = receipt.Skip(r.Offset).Take(r.Limit).ToArray(),
+            nextOffset = r.Offset < items.Count - r.Limit ? (int?)(r.Offset + r.Limit) : null,
+            completed = completed.Skip(r.Offset).Take(r.Limit).ToArray(), completedCount = completed.Count, steps = steps?.Skip(r.Offset).Take(r.Limit).ToArray(),
             failedPath, error, recovery = error == null ? null :
                 "Verify receipt with ae_project_verify. Replan with the original inputs and resumeSha256=manifestSha256. Review and confirm the new plan."
         };

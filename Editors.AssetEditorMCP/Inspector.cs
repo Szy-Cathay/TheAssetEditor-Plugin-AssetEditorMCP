@@ -61,8 +61,8 @@ internal static class Inspector
 
     internal static string Xml(byte[] bytes)
     {
-        if (bytes.Length > 4 * 1024 * 1024)
-            throw new InvalidDataException("XML exceeds 4 MiB.");
+        if (bytes.LongLength * 12 > GC.GetGCMemoryInfo().TotalAvailableMemoryBytes)
+            throw new InvalidDataException("XML would exceed the available memory.");
         var text = AssetData.Decode(bytes);
         using var reader = XmlReader.Create(new StringReader(text), new() { DtdProcessing = DtdProcessing.Prohibit });
         while (reader.Read())

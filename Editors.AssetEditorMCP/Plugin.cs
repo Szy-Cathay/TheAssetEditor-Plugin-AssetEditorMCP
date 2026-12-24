@@ -69,12 +69,12 @@ internal sealed class Listener(EditorTools tools) : IDisposable
         await editor.WaitAsync(token);
         try
         {
-            return await dispatcher.InvokeAsync(() =>
+            return await dispatcher.InvokeAsync(async () =>
             {
                 token.ThrowIfCancellationRequested();
-                var result = tools.Execute(request);
+                var result = await tools.ExecuteAsync(request, token);
                 return result is Reply reply ? reply : new Reply(JsonSerializer.SerializeToElement(result, Protocol.Json));
-            }, DispatcherPriority.Background, token);
+            }, DispatcherPriority.Background, token).Task.Unwrap();
         }
         finally
         {
@@ -96,7 +96,7 @@ internal sealed class Listener(EditorTools tools) : IDisposable
                     using var lifetime = CancellationTokenSource.CreateLinkedTokenSource(token);
                     lifetime.CancelAfter(TimeSpan.FromSeconds(5));
                     var request = await Protocol.ReceiveAsync<Request>(pipe, lifetime.Token);
-                    lifetime.CancelAfter(TimeSpan.FromSeconds(55));
+                    lifetime.CancelAfter(request.IsBulk ? TimeSpan.FromMinutes(15) : TimeSpan.FromSeconds(55));
                     // Cancel queued dispatcher work on disconnect. Never interrupt a save in progress.
                     var closed = WatchDisconnectAsync(pipe, lifetime);
                     try

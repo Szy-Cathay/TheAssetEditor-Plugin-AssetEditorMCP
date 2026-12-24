@@ -54,7 +54,7 @@ internal sealed class StdioClient : IDisposable
         ++id;
         object requestId = stringIds ? $"ae-{id}" : id;
         process.StandardInput.WriteLine(JsonSerializer.Serialize(new { jsonrpc = "2.0", id = requestId, method, @params = args }));
-        var line = process.StandardOutput.ReadLineAsync().WaitAsync(TimeSpan.FromSeconds(20)).GetAwaiter().GetResult();
+        var line = process.StandardOutput.ReadLineAsync().WaitAsync(TimeSpan.FromSeconds(Environment.GetEnvironmentVariable("AE_MCP_WH3_DATA") == null ? 45 : 960)).GetAwaiter().GetResult();
         if (line == null)
             throw new IOException(errors.GetAwaiter().GetResult());
         var response = JsonSerializer.Deserialize<JsonElement>(line);

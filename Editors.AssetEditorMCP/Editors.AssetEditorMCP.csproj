@@ -14,11 +14,14 @@
   </PropertyGroup>
   <Import Project="$(AeRoot)Editors\Plugin.props" />
   <ItemGroup>
+    <ProjectReference Include="$(AeRoot)AssetEditor.Hosting\AssetEditor.Hosting.csproj" />
+    <ProjectReference Include="$(AeRoot)Editors\Shared\Editors.Shared.Core\Editors.Shared.Core.csproj" />
     <ProjectReference Include="$(AeRoot)Shared\SharedCore\Shared.Core\Shared.Core.csproj" />
     <ProjectReference Include="$(AeRoot)Shared\SharedUI\Shared.Ui\Shared.Ui.csproj" />
     <ProjectReference Include="$(AeRoot)Shared\GameFiles\Shared.GameFormats.csproj" />
     <ProjectReference Include="$(AeRoot)GameWorld\GameWorldCore\GameWorld.Core\GameWorld.Core.csproj" />
     <ProjectReference Include="..\AssetEditorMCP.Server\AssetEditorMCP.Server.csproj" ReferenceOutputAssembly="false" AdditionalProperties="" />
+    <EmbeddedResource Include="EditorBindings.json" LogicalName="EditorBindings.json" />
     <Compile Include="..\Protocol.cs" />
     <Compile Include="..\ClientConfiguration.cs" />
     <None Update="SETUP.txt" CopyToOutputDirectory="PreserveNewest" />

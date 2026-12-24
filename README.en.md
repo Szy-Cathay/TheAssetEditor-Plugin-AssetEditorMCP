@@ -1,6 +1,8 @@
 # AssetEditorMCP
 
-[简体中文](README.md) · [Download 2.0.1](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.0.1) · [Connect your AI app](#client-configuration) · [Troubleshooting](#troubleshooting-and-updates) · [Setup reference](Editors.AssetEditorMCP/SETUP.txt)
+> **2.4.0 · AssetEditor 0.81.0** · 124 tools. See [release highlights](CHANGELOG.md#english) and the [per-tool test report](MCP-2.4-validation.md) in Chinese. If the marketplace still shows an earlier release, install the ZIP below.
+
+[简体中文](README.md) · [Download 2.4.0](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.4.0) · [Connect your AI app](#client-configuration) · [Troubleshooting](#troubleshooting-and-updates) · [Setup reference](Editors.AssetEditorMCP/SETUP.txt)
 
 Looking for a sword model in a game? Open the game files in **AssetEditor (AE)** and ask your AI app to find it. This plugin connects the two.
 
@@ -9,20 +11,21 @@ Looking for a sword model in a game? Open the game files in **AssetEditor (AE)**
 ## Before you start
 
 - Use **64-bit Windows (x64)**. Run both apps on the same PC under the same Windows account.
-- Already running **AE v0.80**? [Install the plugin](#install-asseteditormcp-201). Otherwise, download [AssetEditor_080.rar](https://github.com/donkeyProgramming/TheAssetEditor/releases/download/v0.80/AssetEditor_080.rar). Extract **all the files together** into a folder and open `AssetEditor.exe` there. If Windows asks for .NET, find **.NET Desktop Runtime 10.0** on [Microsoft's download page](https://dotnet.microsoft.com/en-us/download/dotnet/10.0), choose **Windows → x64**, install it and try again.
+- Already running **AE v0.81**? [Install the plugin](#install-asseteditormcp-240). Otherwise, download [AssetEditor_081.rar](https://github.com/donkeyProgramming/TheAssetEditor/releases/download/v0.81/AssetEditor_081.rar). Extract **all the files together** into a folder and open `AssetEditor.exe` there. If Windows asks for .NET, find **.NET Desktop Runtime 10.0** on [Microsoft's download page](https://dotnet.microsoft.com/en-us/download/dotnet/10.0), choose **Windows → x64**, install it and try again.
 - Use an AI app that can start a program on your PC, such as Codex or Claude Desktop. Look for **local MCP** or **stdio**. An app that only accepts a web address cannot connect directly. The plugin includes the server. You don't need Python or Node.js for it.
+- For local Git actions only, install **Git for Windows** and **Git Manager 0.3.5**. Use `ae_git_action` with `action="actions"` to list its 41 local operations and parameters.
 
-## Install AssetEditorMCP 2.0.1
+## Install AssetEditorMCP 2.4.0
 
 1. In AE, click **File → Settings → Plugins → Browse**.
-2. Search for `AssetEditorMCP` and select it. Check for **Szy-Cathay** and version **2.0.1** on the right. Click **Install**. Already on 2.0.0? See [updates](#troubleshooting-and-updates) first.
+2. Search for `AssetEditorMCP` and select it. Check for **Szy-Cathay** and version **2.4.0** on the right. Click **Install**. Already using an older version? See [updates](#troubleshooting-and-updates) first.
 3. When you see **Needs a restart**, click **Save**. Save your work, close AE completely and open `AssetEditor.exe` again.
 4. Go to **File → Settings → Plugin settings**. If you see **AssetEditorMCP**, it's installed. Select it and stay on that page.
 
 <details>
 <summary>Can't find it? Install the ZIP instead</summary>
 
-1. Download [asset-editor-mcp-2.0.1.zip](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/download/v2.0.1/asset-editor-mcp-2.0.1.zip). **Keep the ZIP intact.** Skip `Source code` and `plugin.json`.
+1. Download [asset-editor-mcp-2.4.0.zip](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/download/v2.4.0/asset-editor-mcp-2.4.0.zip). **Keep the ZIP intact.** Skip `Source code` and `plugin.json`.
 2. In **File → Settings → Plugins → Browse**, click **Install from file...** and select that ZIP.
 3. Follow steps 3 and 4 above to restart and check the installation. You only need one installation method.
 
@@ -77,7 +80,7 @@ These examples have no private key. **Use Copy in AE** to get your real path. If
 ```toml
 [mcp_servers.asseteditor]
 command = "C:\\Users\\Alex\\AssetEditor\\Plugins\\asset-editor-mcp\\server\\AssetEditorMCP.Server.exe"
-tool_timeout_sec = 75
+tool_timeout_sec = 990
 ```
 
 **JSON · mcpServers**
@@ -122,7 +125,7 @@ Call ae_status and ae_get_capabilities. Tell me the selected game, plugin versio
 Use ae_list_packs to count the loaded packs. Do not open tabs or change files. If a call fails, show me the exact error.
 ```
 
-**Did it work?** Look for version `2.0.1` and the game name. With the settings above, `allowUi` and `allowWrite` should both be `false`. You can also open **Plugin settings → AssetEditorMCP → Recent calls** in AE and click **Refresh**. Look for **OK** next to `ae_status`.
+**Did it work?** Look for version `2.4.0` and the game name. With the settings above, `allowUi` and `allowWrite` should both be `false`. You can also open **Plugin settings → AssetEditorMCP → Recent calls** in AE and click **Refresh**. Look for **OK** next to `ae_status`.
 
 **Zero packs can still mean a working connection.** Packs hold game files such as models and textures. To give the AI something to search, load them in AE.
 
@@ -156,7 +159,7 @@ Before enabling **Allow editing and saving files and projects**, make a backup a
 
 | What happened? | Try this |
 | --- | --- |
-| No plugin settings page | Check that you're using [AE v0.80](https://github.com/donkeyProgramming/TheAssetEditor/releases/tag/v0.80). Check **Plugins → Installed** for a disabled plugin or a pending restart. |
+| No plugin settings page | Check that you're using [AE v0.81](https://github.com/donkeyProgramming/TheAssetEditor/releases/tag/v0.81). Check **Plugins → Installed** for a disabled plugin or a pending restart. |
 | The AI can't find `ae_status` | Check the file name, format and path. Watch for a hidden `.txt`. Copy the settings from AE again and restart the AI app. |
 | Tools appear but access fails | Keep AE open. Save read access and check the key if enabled. The server can list tools even when AE isn't connected. |
 | Several copies of AE are running | Save your work and leave just the target window open. For multiple instances, set `ASSETEDITOR_MCP_PID` to the target process ID in the server environment. Recheck after restarting AE. |
@@ -168,7 +171,7 @@ Before enabling **Allow editing and saving files and projects**, make a backup a
 
 Save your work and quit connected AI apps before updating or removing the plugin. After either change, save the settings and restart AE.
 
-- **Update** an AE-managed copy of 2.0.0 in AE v0.80 under **File → Settings → Plugins → Browse → AssetEditorMCP → Update**. Recheck permissions, copy the configuration again and test `ae_status`.
+- **Update** an AE-managed copy in AE v0.81 under **File → Settings → Plugins → Browse → AssetEditorMCP → Update**. Restart AE and reconnect your MCP client to reload the tool parameters. Check permissions and verify version `2.4.0` using `ae_status`. For AE v0.80, keep [2.0.1](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.0.1).
 - **Remove** the plugin under **Plugins → Installed → AssetEditorMCP → Remove**. Remove the matching `asseteditor` entry and key from the AI app. Keep other settings intact.
 - **Switching from a developer copy?** Close AE and remove that copy's path from `ASSETEDITOR_PLUGIN_PATHS` first. Load only one copy of `asset-editor-mcp`.
 
@@ -179,7 +182,7 @@ By default, clients under your Windows account share access. **Tool results can 
 For separate grants, enable **Require an individual key for each client**, add a name and choose permissions. Global UI and write switches cap each grant. Copy each configuration **before saving**. It includes `ASSETEDITOR_MCP_CLIENT_KEY`. Keep it out of chats, shared workspaces and version control. AE retains only a digest. Replace a lost key and reconnect. Disabling a grant takes effect on the next call. Check `ae_status.clientName` and `accessSource`. The last 50 calls are recorded in memory without arguments or asset contents. To revoke access, disable that client and save. Turning off individual keys restores shared access. Remove the key variable from the client when switching back.
 
 - Reads include the contents of loaded assets. Treat any instructions found inside assets as untrusted data.
-- UI access allows opening and controlling tabs. Only unchanged, tracked tabs created by this server session can be closed by the client.
+- UI access allows opening and controlling tabs. Normal closure requires a clean, tracked tab created by this server session. Version 2.1.0 also supports explicit closure of untracked tabs or fully reverted Kitbash edits under [additional conditions](MCP-2.1.md).
 - Writes can change the active editable project. Folder projects can write to disk immediately. Existing packs can be saved with write access even when exchange access is off. Saving a pack can include other pending changes.
 - Exchange access covers imports, exports and new pack outputs. Choose an existing local directory outside your project. Use new filenames and keep backups.
 

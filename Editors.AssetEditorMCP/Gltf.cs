@@ -1,6 +1,5 @@
 using System.IO;
 using System.Reflection;
-using System.Security.Cryptography;
 using System.Text.Json;
 using Shared.Core.Games;
 using Shared.Core.PackFiles.Models;
@@ -15,15 +14,17 @@ internal sealed partial class EditorTools
         var name = Paths.Leaf(r.FileName);
         if (!name.EndsWith(".glb", StringComparison.OrdinalIgnoreCase) || string.IsNullOrWhiteSpace(Path.GetFileNameWithoutExtension(name)))
             throw new ArgumentException("Use a plain .glb filename in the exchange folder.");
-        var output = r.Tool == "glbExport";
+        var output = r.Tool is "glbExport" or "glbRigExport";
         var location = Paths.Exchange(exchange, name, output);
         try
         {
             var native = new NativeGltf(catalog);
+            if (r.Tool == "glbRigExport") return ExportRig(native, r, location);
+            if (r.Tool == "glbRigImport") return ImportRig(native, r, location);
             if (output)
                 return ExportGlb(native, r, location);
             var bytes = ReadExchange(location);
-            var info = GlbValidation.Inspect(bytes);
+            var info = GlbValidation.Inspect(bytes, r.Tool == "glbInspect");
             var scene = native.Parse(bytes);
             var input = new { fileName = name, sourceSha256 = AssetData.Hash(bytes), bytes = bytes.Length, scene = info };
             if (r.Tool == "glbInspect")
@@ -38,7 +39,7 @@ internal sealed partial class EditorTools
             var stats = ValidateStatic(model);
             var data = ModelFactory.Create().Save(model);
             if (data.Length > AssetData.MaxSize)
-                throw new InvalidDataException("Generated RMV2 exceeds 64 MiB.");
+                throw new InvalidDataException("Generated RMV2 exceeds the AE byte array limit.");
             var plan = new
             {
                 input, r.TargetPackId, targetPath, model = stats, staticGeometryOnly = true, importMaterials = false,
@@ -61,8 +62,8 @@ internal sealed partial class EditorTools
 
     private static object ValidateStatic(RmvFile model)
     {
-        if (model.ModelList.Length != 1 || model.ModelList[0].Length is 0 or > 512)
-            throw new InvalidDataException("Expected one populated LOD with at most 512 meshes.");
+        if (model.ModelList.Length != 1 || model.ModelList[0].Length == 0)
+            throw new InvalidDataException("Expected one populated LOD.");
         var parts = model.ModelList[0];
         int vertices = 0, triangles = 0;
         foreach (var part in parts)
@@ -77,8 +78,6 @@ internal sealed partial class EditorTools
             vertices += v.Length;
             triangles += indices.Length / 3;
         }
-        if (vertices > 500_000 || triangles > 1_000_000)
-            throw new InvalidDataException("The built model exceeds 500000 vertices or 1000000 triangles.");
         return new { version = model.Header.Version.ToString(), meshes = parts.Length, vertices, triangles };
     }
 
@@ -98,10 +97,8 @@ internal sealed partial class EditorTools
         if (Path.GetExtension(geometryPath) != ".rigid_model_v2")
             throw new ArgumentException("Choose a .rigid_model_v2 or a .wsmodel with RMV2 geometry.");
         var headers = Inspector.ReadHeaders(geometry);
-        if (headers.LodHeaders.Length is 0 or > 16 || headers.LodHeaders.Sum(l => (long)l.MeshCount) > 4096 ||
-            headers.LodHeaders[0].MeshCount is 0 or > 512 || headers.LodHeaders[0].TotalLodIndexSize > 6_000_000 ||
-            headers.LodHeaders[0].TotalLodVertexSize > 32_000_000)
-            throw new InvalidDataException("Invalid or oversized model for LOD 0 export.");
+        if (headers.LodHeaders.Length == 0 || headers.LodHeaders[0].MeshCount == 0)
+            throw new InvalidDataException("No meshes in LOD 0.");
         var data = native.Export(services, PackFile.CreateFromBytes(Path.GetFileName(geometryPath), geometry));
         var scene = GlbValidation.Inspect(data);
         _ = native.Parse(data);
@@ -114,16 +111,7 @@ internal sealed partial class EditorTools
             staticGeometryOnly = true, exportMaterials = false, r.FileName, bytes = data.Length, sha256 = AssetData.Hash(data), scene
         };
         var planSha256 = GltfPlan(r, plan, location);
-        if (r.Confirm)
-        {
-            using var fileStream = new FileStream(Paths.Exchange(exchange, r.FileName, true), FileMode.CreateNew,
-                FileAccess.ReadWrite, FileShare.None);
-            fileStream.Write(data);
-            fileStream.Flush(true);
-            fileStream.Position = 0;
-            if (Convert.ToHexString(SHA256.HashData(fileStream)) != plan.sha256)
-                throw new IOException("GLB output readback mismatch. Inspect the exchange folder.");
-        }
+        if (r.Confirm) WriteExchange(location, data, plan.sha256);
         return new { plan, planSha256, applied = r.Confirm };
     }
 
@@ -131,7 +119,7 @@ internal sealed partial class EditorTools
     {
         var hash = AssetData.Hash(JsonSerializer.SerializeToUtf8Bytes(new { r.Tool, location, plan }, Protocol.Json));
         if (r.Confirm && !string.Equals(hash, r.ExpectedSha256, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException("Missing or stale expectedSha256. Review the glTF plan again.");
+            throw new InvalidOperationException("Missing or stale expectedSha256. Review the exchange plan again.");
         return hash;
     }
 }

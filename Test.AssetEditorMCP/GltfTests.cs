@@ -118,32 +118,8 @@ public sealed partial class HostTests
     {
         var (packId, path, name, _) = ExportGlbFixture();
         var blender = Environment.GetEnvironmentVariable("AE_MCP_BLENDER_EXE") ?? throw new InvalidOperationException("Specify AE_MCP_BLENDER_EXE.");
-        var isolated = Directory.CreateDirectory(Path.Combine(exchange, "blender-user")).FullName;
         const string fileName = "from-blender.glb";
-        var start = new ProcessStartInfo(blender)
-        {
-            RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false,
-            CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden, WorkingDirectory = exchange
-        };
-        foreach (var directory in new[] { "RESOURCES", "CONFIG", "SCRIPTS", "DATAFILES", "EXTENSIONS" })
-            start.Environment["BLENDER_USER_" + directory] = Path.Combine(isolated, directory);
-        start.Environment["TEMP"] = start.Environment["TMP"] = isolated;
-        foreach (var arg in new[] { "--background", "--factory-startup", "--disable-autoexec", "--offline-mode",
-            "--python-exit-code", "1", "--python", Path.Combine(Root, "Test.AssetEditorMCP", "Clients", "blender_exchange.py"),
-            "--", Path.Combine(exchange, name), Path.Combine(exchange, fileName) })
-            start.ArgumentList.Add(arg);
-        using var process = Process.Start(start)!;
-        var stdout = process.StandardOutput.ReadToEndAsync();
-        var stderr = process.StandardError.ReadToEndAsync();
-        if (!process.WaitForExit(120000))
-        {
-            process.Kill(entireProcessTree: true);
-            throw new TimeoutException("Blender exchange timed out.");
-        }
-        var messages = stdout.GetAwaiter().GetResult() + stderr.GetAwaiter().GetResult();
-        TestContext.Out.WriteLine(messages);
-        Assert.That(process.ExitCode, Is.Zero, messages);
-        Assert.That(messages, Does.Contain("static GLB export"));
+        RunBlender(blender, name, fileName, false);
         var info = client.Call(InspectGlbTool, new { fileName });
         var targetPath = "test/from-blender.rigid_model_v2";
         var plan = client.Call(ImportGlbTool, new { fileName, targetPackId = packId, targetPath });
@@ -218,5 +194,58 @@ public sealed partial class HostTests
             client.Reject(ImportGlbTool, new { fileName, targetPackId = packId, targetPath });
         }
         client.Reject("ae_asset_info", new { packId, path = targetPath });
+    }
+    private void RunBlender(string blender, string name, string fileName, bool rigged)
+    {
+        var isolated = Directory.CreateDirectory(Path.Combine(exchange, "blender-user")).FullName;
+        var start = new ProcessStartInfo(blender)
+        {
+            RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false,
+            CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden, WorkingDirectory = exchange
+        };
+        foreach (var directory in new[] { "RESOURCES", "CONFIG", "SCRIPTS", "DATAFILES", "EXTENSIONS" })
+            start.Environment["BLENDER_USER_" + directory] = Path.Combine(isolated, directory);
+        start.Environment["TEMP"] = start.Environment["TMP"] = isolated;
+        foreach (var arg in new[] { "--background", "--factory-startup", "--disable-autoexec", "--offline-mode",
+            "--python-exit-code", "1", "--python", Path.Combine(Root, "Test.AssetEditorMCP", "Clients", rigged ? "blender_rig.py" : "blender_exchange.py"),
+            "--", Path.Combine(exchange, name), Path.Combine(exchange, fileName) })
+            start.ArgumentList.Add(arg);
+        using var process = Process.Start(start)!;
+        var stdout = process.StandardOutput.ReadToEndAsync();
+        var stderr = process.StandardError.ReadToEndAsync();
+        if (!process.WaitForExit(120000))
+        {
+            process.Kill(entireProcessTree: true);
+            throw new TimeoutException("Blender exchange timed out.");
+        }
+        var messages = stdout.GetAwaiter().GetResult() + stderr.GetAwaiter().GetResult();
+        TestContext.Out.WriteLine(messages);
+        Assert.That(process.ExitCode, Is.Zero, messages);
+        Assert.That(messages, Does.Contain(rigged ? "rigged GLB export" : "static GLB export"));
+    }
+
+    private void CheckRiggedExchange(string packId, string path, string targetPackId)
+    {
+        const string output = "general-rig.glb";
+        var animationPaths = new[] { GeneralIdle };
+        const string export = "ae_gltf_export_rigged", import = "ae_gltf_import_rigged";
+        var plan = client.Call(export, new { packId, path, fileName = output, animationPaths });
+        Assert.That(File.Exists(Path.Combine(exchange, output)), Is.False);
+        client.Call(export, new { packId, path, fileName = output, animationPaths, confirm = true, expectedSha256 = PlanHash(plan) });
+        var fileName = output;
+        if (Environment.GetEnvironmentVariable("AE_MCP_BLENDER_EXE") is string blender)
+        {
+            fileName = "blender-rig.glb";
+            RunBlender(blender, output, fileName, true);
+        }
+        var scene = client.Call(InspectGlbTool, new { fileName }).GetProperty("scene");
+        TestContext.Out.WriteLine($"Rigged GLB: {scene}");
+        foreach (var field in new[] { "images", "skins", "animations", "materials" })
+            Assert.That(scene.GetProperty(field).GetInt32(), Is.Positive);
+        var targetDirectory = "mcp-tests/rigged";
+        var load = client.Call(import, new { fileName, targetPackId, targetDirectory });
+        TestContext.Out.WriteLine($"Rigged import: {load.GetProperty("steps")}");
+        var result = client.Call(import, new { fileName, targetPackId, targetDirectory, confirm = true, expectedSha256 = PlanHash(load) });
+        Assert.That(result.GetProperty("completedCount").GetInt32(), Is.GreaterThan(1));
     }
 }

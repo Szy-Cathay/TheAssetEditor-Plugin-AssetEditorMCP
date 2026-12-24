@@ -108,12 +108,37 @@ public sealed partial class HostTests
         var sourceSha256 = scene.GetProperty("sourceSha256").GetString();
         const uint id = 4000000001u;
         var row = client.Call(BankRead, new { packId, path, id }).GetProperty("items")[0];
+        const string copy = "audio/changed.bnk";
+        CommitNew("ae_soundbank_event", new { packId, path, sourceSha256, id = 601, targetPackId = packId,
+            targetPath = copy, actionIds = new[] { 123u } });
+        var traced = client.Call("ae_soundbank_trace", new { banks = new[] { new { packId, path = copy } }, id = 601 });
+        Assert.That(traced.GetProperty("items")[1].GetProperty("id").GetUInt32(), Is.EqualTo(123));
+        var bankBytes = TestBank(encoded);
+        BitConverter.GetBytes(135u).CopyTo(bankBytes,8);
+        const string typed = "audio/typed.bnk";
+        ImportFixture(packId,typed,bankBytes);
+        var typedHash=client.Call(BankRead,new {packId,path=typed}).GetProperty("sourceSha256");
+        CommitNew("ae_soundbank_event",new { packId,path=typed,sourceSha256=typedHash,id=601,targetPackId=packId,
+            targetPath="audio/typed2.bnk",actionIds=new[]{123u} });
+        var obj=client.Call("ae_soundbank_object",new {packId,path="audio/typed2.bnk",id=601,pointer="/Actions/0/ActionId"});
+        Assert.That(obj.GetProperty("value").GetUInt32(), Is.EqualTo(123));
+        CommitNew("ae_soundbank_object",new {packId,path="audio/typed2.bnk",id=601,pointer="/Actions/0/ActionId",value=321,
+            sourceSha256=obj.GetProperty("sourceSha256"),targetPackId=packId,targetPath="audio/typed3.bnk"});
+        var changed=client.Call("ae_soundbank_object",new {packId,path="audio/typed3.bnk",id=601,pointer="/Actions/0/ActionId"});
+        Assert.That(changed.GetProperty("value").GetUInt32(), Is.EqualTo(321));
+        var raw = TestBank([0,1,2,3]);
+        ImportFixture(packId, "partial.bnk", raw);
+        var rawInfo = client.Call(BankRead, new { packId, path = "partial.bnk" });
+        CommitNew("ae_soundbank_extract_raw", new { packId, path = "partial.bnk", sourceSha256 = rawInfo.GetProperty("sourceSha256"),
+            id, targetPackId = packId, targetPath = "partial.wem" });
         Assert.That(row.GetProperty("bytes").GetInt32(), Is.EqualTo(encoded.Length));
         client.Reject(ExtractMedia, new { packId, path, sourceSha256, id = 601, targetPackId = packId, targetPath });
         CommitNew(ExtractMedia, new { packId, path, sourceSha256, id, targetPackId = packId, targetPath });
         const string fileName = "extracted.wem";
         client.Call("ae_export_asset", new { packId, path = targetPath, fileName });
         Assert.That(File.ReadAllBytes(Path.Combine(exchange, fileName)), Is.EqualTo(encoded));
+        var silent = client.Call("ae_audio_play", new { packId, path = targetPath, action = "play" });
+        Assert.That(silent.GetProperty("started").GetBoolean(), Is.False);
         var bad = new Dictionary<string, byte[]> { ["cut.bnk"] = bank[..^1], ["cut.wav"] = Tone()[..^1], ["cut.wem"] = encoded[..^1] };
         var corrupt = (byte[])bank.Clone();
         BitConverter.GetBytes(int.MaxValue).CopyTo(corrupt, 62);

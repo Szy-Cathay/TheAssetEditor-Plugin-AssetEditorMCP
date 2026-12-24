@@ -23,8 +23,6 @@ internal sealed partial class EditorTools
         var file = owner.FindFile(path) ?? throw new FileNotFoundException($"Missing pose asset {path}.");
         if (owner.ContainerType == PackFileContainerType.SystemFolder)
             Paths.CheckProject(owner, path, file);
-        if (AssetData.Size(file) > 16 * 1024 * 1024)
-            throw new InvalidDataException("Use an animation up to 16 MiB.");
         var animation = AnimationLayout.Parse(AssetData.Read(file)).File;
         var header = animation.Header;
         if (!string.Equals(header.SkeletonName, skeletonName, StringComparison.OrdinalIgnoreCase))
@@ -45,7 +43,7 @@ internal sealed partial class EditorTools
         var animationPath = Paths.Asset(r.AnimationPath);
         var animation = ReadPoseFile(animationPath, skeletonName, out var packId);
         var count = animation.AnimationParts.Sum(p => (long)p.DynamicFrames.Count);
-        if (count is < 1 or > 12000 || count * skeleton.BoneCount > 1_000_000)
+        if (count < 1 || (long)count * skeleton.BoneCount > Array.MaxLength / 40)
             throw new InvalidDataException("Animation exceeds the pose sampling budget or has no dynamic frames.");
         var frame = r.Frame ?? 0;
         var clip = new AnimationClip(animation, skeleton);
@@ -74,9 +72,6 @@ internal sealed partial class EditorTools
             throw new InvalidOperationException("No visible models. Check ae_vmd_composition and ae_vmd_issues.");
         if (lod >= models.Max(m => m.LodCount))
             throw new ArgumentException("No model has the requested LOD.");
-        if (models.Length > 128 || models.Sum(e => e.Asset!.Model.ModelList.Take(lod == 0 ? 1 : int.MaxValue)
-            .SelectMany(l => l).Sum(m => (long)m.Mesh.VertexList.Length)) > 1_000_000)
-            throw new InvalidDataException("Preview at most 128 model instances and 1000000 loaded vertices.");
 
         var warnings = entries.SelectMany(e => e.Warnings).Take(16).ToList();
         var skeleton = models.Where(e => string.IsNullOrWhiteSpace(e.AttachPoint))

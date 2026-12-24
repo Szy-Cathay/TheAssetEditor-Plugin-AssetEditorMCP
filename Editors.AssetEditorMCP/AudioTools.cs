@@ -10,7 +10,7 @@ namespace AssetEditorMCP;
 
 internal sealed partial class EditorTools
 {
-    private const int AudioLimit = 12 * 1024 * 1024;
+    private const int AudioLimit = AssetData.MaxSize;
     private sealed record Section(int Offset, int Length);
 
     // Guard all chunk sizes before passing media to AE's parsers. The last odd-length
@@ -21,11 +21,10 @@ internal sealed partial class EditorTools
             BitConverter.ToUInt32(data, 4) != data.Length - 8 || !data.AsSpan(8).StartsWith("WAVE"u8)))
             throw new InvalidDataException("Expected a complete RIFF WAVE file.");
         var sections = new Dictionary<string, Section>();
-        int count = 0;
         for (int i = wave ? 12 : 0; i < data.Length;)
         {
-            if (data.Length - i < 8 || ++count > 128)
-                throw new InvalidDataException("Invalid audio chunk header or too many chunks.");
+            if (data.Length - i < 8)
+                throw new InvalidDataException("Invalid audio chunk header.");
             var name = Encoding.ASCII.GetString(data, i, 4);
             var length = BitConverter.ToInt32(data, i + 4);
             i += 8;
@@ -42,7 +41,7 @@ internal sealed partial class EditorTools
     private static PcmAudio DecodeShortClip(byte[] bytes, string extension)
     {
         if (bytes.Length > AudioLimit)
-            throw new InvalidDataException("Audio exceeds 12 MiB.");
+            throw new InvalidDataException("Audio exceeds the AE byte array limit.");
         var chunks = AudioSections(bytes, true);
         if (!chunks.TryGetValue("fmt ", out var fmt) || !chunks.TryGetValue("data", out var data) ||
             fmt.Length < 16 || fmt.Offset > data.Offset || data.Length == 0)
@@ -63,34 +62,35 @@ internal sealed partial class EditorTools
         }
         else
         {
-            if (fmt.Length != 66 || BitConverter.ToInt32(fields[24..]) is <= 0 or > 2880000 ||
-                BitConverter.ToInt32(fields[24..]) > rate * 60 || fields[64] is < 6 or > 13 ||
+            if (fmt.Length != 66 || BitConverter.ToInt32(fields[24..]) <= 0 ||
+                (long)BitConverter.ToInt32(fields[24..]) * channels * 4 > Array.MaxLength || fields[64] is < 6 or > 13 ||
                 fields[65] < fields[64] || fields[65] > 13)
                 throw new InvalidDataException("Expected a short Wwise Vorbis V132 clip.");
             int seek = BitConverter.ToInt32(fields[40..]);
             int first = BitConverter.ToInt32(fields[44..]);
-            if (seek < 0 || seek > data.Length - 2 || seek % 4 != 0 || seek > 65536 ||
+            if (seek < 0 || seek > data.Length - 2 || seek % 4 != 0 ||
                 first < seek + 2 + BitConverter.ToUInt16(bytes, data.Offset + seek) || first >= data.Length)
                 throw new InvalidDataException("Invalid WEM seek table or setup packet.");
             int packets = 0;
             for (int i = first; i < data.Length;)
             {
-                if (data.Length - i < 2 || ++packets > 16384)
+                if (data.Length - i < 2)
                     throw new InvalidDataException("Incomplete or excessive WEM packets.");
+                packets++;
                 int size = BitConverter.ToUInt16(bytes, data.Offset + i);
                 if (size == 0 || size > data.Length - i - 2)
                     throw new InvalidDataException("Incomplete WEM packet.");
                 i += 2 + size;
             }
-            if ((long)packets * (1 << fields[65]) > 32 * 1024 * 1024)
+            if ((long)packets * (1 << fields[65]) > Array.MaxLength / (4 * channels))
                 throw new InvalidDataException("WEM decoding budget exceeded.");
             pcm = WemConverter.ToPcm(bytes);
             if (Math.Abs(pcm.SampleCount - BitConverter.ToInt32(fields[24..])) > (1 << fields[65]))
                 throw new InvalidDataException("Decoded length disagrees with WEM metadata.");
         }
         if (pcm.BitsPerSample != 16 || pcm.SampleRate != rate || pcm.Channels != channels ||
-            pcm.SampleCount < 1 || pcm.SampleCount > 60 * rate)
-            throw new InvalidDataException("Use up to 60 seconds of decodable audio.");
+            pcm.SampleCount < 1)
+            throw new InvalidDataException("Use a non-empty decodable PCM16 clip.");
         return pcm;
     }
 
@@ -102,7 +102,7 @@ internal sealed partial class EditorTools
         for (int i = 0; i < samples.Length; i++)
         {
             double value = samples[i] / 32768.0;
-            int bin = i / pcm.Channels * peaks.Length / pcm.SampleCount;
+            int bin = (int)((long)i / pcm.Channels * peaks.Length / pcm.SampleCount);
             peaks[bin] = Math.Max(peaks[bin], Math.Abs(value));
             sum += value * value;
         }
@@ -162,12 +162,12 @@ internal sealed partial class EditorTools
     {
         CheckPage(r);
         var path = Paths.Asset(r.Path);
-        var bytes = SourceOfType(r, ".bnk", 32 * 1024 * 1024);
+        var bytes = SourceOfType(r, ".bnk");
         var sourceSha256 = AssetData.Hash(bytes);
         var chunks = AudioSections(bytes, false);
         if (!chunks.TryGetValue("BKHD", out var header) || header.Length is < 20 or > 4096 ||
-            chunks.TryGetValue("HIRC", out var hirc) && (hirc.Length < 4 || BitConverter.ToUInt32(bytes, hirc.Offset) > 200000) ||
-            chunks.TryGetValue("DIDX", out var didx) && didx.Length > 12 * 200000)
+            chunks.TryGetValue("HIRC", out var hirc) && (hirc.Length < 4 || BitConverter.ToUInt32(bytes, hirc.Offset) > (hirc.Length - 4) / 9) ||
+            chunks.TryGetValue("DIDX", out var didx) && didx.Length % 12 != 0)
             throw new InvalidDataException("Invalid or oversized bank index.");
         var bankId = BitConverter.ToUInt32(bytes, header.Offset + 4);
         var index = BnkFile.BuildIndex(path, bytes.Length, (offset, length) => bytes.AsSpan(checked((int)offset), length).ToArray());
@@ -188,9 +188,11 @@ internal sealed partial class EditorTools
         RequireSource(r, sourceSha256);
         var matches = index.DidxEntries.Where(m => m.Id == id).Take(2).ToList();
         if (matches.Count != 1 || matches[0].Size > AudioLimit)
-            throw new ArgumentException("Choose a unique embedded media id up to 12 MiB.");
+            throw new ArgumentException("Choose a unique embedded media id.");
         var entry = matches[0];
         var output = bytes.AsSpan(checked((int)(index.DataOffset!.Value + entry.Offset)), (int)entry.Size).ToArray();
+        if (r.Tool == "bankRaw") return NewAssetPlan(r, ".wem", bytes, output, new { bankId, id, byteExact = true,
+            riff = output.AsSpan().StartsWith("RIFF"u8), decoded = false });
         var decoded = DecodeShortClip(output, ".wem");
         return NewAssetPlan(r, ".wem", bytes, output, new { bankId, id, decoded = Levels(decoded), byteExact = true });
     }

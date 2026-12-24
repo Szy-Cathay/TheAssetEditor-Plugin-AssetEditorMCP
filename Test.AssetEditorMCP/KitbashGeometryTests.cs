@@ -298,6 +298,58 @@ public sealed partial class HostTests
     }
 
     [Test]
+    public void ShaderControlsAreBoundToCurrentMeshAndReversible()
+    {
+        var (_,_,tabId,nodeId)=GeometryFixture();
+        try
+        {
+            var snapshot=client.Call("ae_kitbash_shader",new {tabId,nodeId}).GetProperty("plan").GetProperty("before");
+            var flag=snapshot.EnumerateObject().First(x=>x.Name.EndsWith(".UseAlpha"));
+            var values=new Dictionary<string,bool> { [flag.Name]=!flag.Value.GetBoolean() };
+            var plan=client.Call("ae_kitbash_shader",new {tabId,nodeId,values});
+            client.Reject("ae_kitbash_shader",new {tabId,nodeId,values,confirm=true,expectedSha256="stale"});
+            var edit=client.Call("ae_kitbash_shader",new {tabId,nodeId,values,confirm=true,expectedSha256=PlanHash(plan)});
+            Assert.That(client.Call("ae_kitbash_shader",new {tabId,nodeId}).GetProperty("plan").GetProperty("before").GetProperty(flag.Name).GetBoolean(),
+                Is.EqualTo(!flag.Value.GetBoolean()));
+            client.Call("ae_kitbash_undo",new {tabId,undoId=EditId(edit)});
+            Assert.That(JsonElement.DeepEquals(snapshot,client.Call("ae_kitbash_shader",new {tabId,nodeId}).GetProperty("plan").GetProperty("before")),Is.True);
+        }
+        finally { CloseFixtureModel(); }
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public void ClosingRevertedKitbashRequiresAnUninterruptedOwnerUndo(bool panelChanged)
+    {
+        var (_, _, tabId, nodeId) = GeometryFixture();
+        var manager = host.GetRequiredService<IEditorManager>();
+        var tab = ui.Invoke(() => manager.GetAllEditors()[manager.GetCurrentEditor()]);
+        try
+        {
+            var edit = client.Call("ae_kitbash_transform", new { tabId, nodeIds = new[] { nodeId }, translation = new[] { 1, 0, 0 } });
+            var close = new { tabId, confirm = true, closeReverted = true };
+            client.Reject("ae_close_tab", close);
+            if (panelChanged)
+                ui.Invoke(() => ((ISaveableEditor)tab).HasUnsavedChanges = true);
+            client.Call("ae_kitbash_undo", new { tabId, undoId = EditId(edit) });
+            var state = client.Call("ae_editor_state", new { tabId });
+            Assert.That(state.GetProperty("canClose").GetBoolean(), Is.False);
+            Assert.That(state.GetProperty("canCloseReverted").GetBoolean(), Is.EqualTo(!panelChanged));
+            using var other = new StdioClient(Plugin);
+            other.Reject("ae_close_tab", close);
+            client.Reject("ae_close_tab", new { tabId, confirm = true });
+            if (panelChanged)
+                client.Reject("ae_close_tab", close);
+            else
+                Assert.That(client.Call("ae_close_tab", close).GetProperty("closingReverted").GetBoolean(), Is.True);
+        }
+        finally
+        {
+            if (ui.Invoke(() => manager.GetAllEditors().Contains(tab))) CloseFixtureModel();
+        }
+    }
+
+    [Test]
     public void ReplayIsBoundToTabSessionAndUninterruptedHistory()
     {
         var (_, _, tabId, nodeId) = GeometryFixture();

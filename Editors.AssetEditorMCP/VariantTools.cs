@@ -106,8 +106,6 @@ internal static class VariantDocument
     {
         var nodes = document.Descendants().Where(n => n.Name == "VARIANT_MESH" ||
             n.Name == "SLOT" || n.Name == "VARIANT_MESH_REFERENCE").ToArray();
-        if (nodes.Length > 16384)
-            throw new InvalidDataException("Too many VMD nodes.");
         foreach (var n in nodes.Skip(1))
             if (n.Parent?.Name != (n.Name == "SLOT" ? "VARIANT_MESH" : "SLOT"))
                 throw new InvalidDataException("Invalid VMD node hierarchy.");
@@ -116,8 +114,8 @@ internal static class VariantDocument
 
     internal static byte[] Edit(byte[] source, VariantEdit[] changes)
     {
-        if (changes.Length is < 1 or > 128 || changes.Any(c => c == null))
-            throw new ArgumentException("Supply 1-128 changes.");
+        if (changes.Length == 0 || changes.Any(c => c == null))
+            throw new ArgumentException("Supply at least one change.");
         var document = Parse(source);
         var nodes = Nodes(document);
         if (changes.Any(c => c.NodeId < 1 || c.NodeId > nodes.Length))

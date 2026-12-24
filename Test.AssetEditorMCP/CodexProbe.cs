@@ -56,14 +56,14 @@ internal static class CodexProbe
             var threadId = thread.GetProperty("thread").GetProperty("id").GetString();
             var inventory = Ask(3, "mcpServerStatus/list", new { threadId, serverName = "asseteditor" });
             var tools = inventory.GetProperty("data")[0].GetProperty("tools");
-            Assert.That(tools.EnumerateObject().Count(), Is.EqualTo(80), inventory.GetRawText());
+            Assert.That(tools.EnumerateObject().Count(), Is.EqualTo(124), inventory.GetRawText());
             var nextId = 3;
             JsonElement Call(string tool, object arguments)
             {
                 var response = Ask(++nextId, "mcpServer/tool/call", new { threadId, server = "asseteditor", tool, arguments });
                 Assert.That(response.TryGetProperty("isError", out var error) && error.GetBoolean(), Is.False, response.GetRawText());
                 Assert.That(response.TryGetProperty("structuredContent", out var data), Is.True, response.GetRawText());
-                if (tool is "ae_kitbash_preview" or "ae_vmd_preview" or "ae_texture_preview")
+                if (tool is "ae_kitbash_preview" or "ae_vmd_preview" or "ae_texture_preview" or "ae_scene_preview")
                     StdioClient.VerifyImage(response, exchange);
                 return data;
             }

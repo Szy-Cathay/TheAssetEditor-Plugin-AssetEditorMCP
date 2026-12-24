@@ -21,7 +21,7 @@ internal sealed partial class EditorTools
                 throw new ArgumentException("Use an XML file in a vfx folder.");
         }
         CheckPath(r.Path);
-        var source = SourceOfType(r, ".xml", 4 * 1024 * 1024);
+        var source = SourceOfType(r, ".xml");
         var assembly = BuiltinAssembly(VfxPlugin) ?? throw new InvalidOperationException("Enable AE's built-in VFX editor and restart.");
         try { return ReadEffect(r, options, source, assembly); }
         catch (TargetInvocationException ex) { throw new InvalidDataException($"AE VFX editor: {ex.GetBaseException().Message}"); }
@@ -111,8 +111,6 @@ internal sealed partial class EditorTools
                 [document, parent, edit.Property, edit.Field, edit.Tier, next, !edit.Linked]);
             docType.GetMethod("Apply")!.Invoke(document, [changes]);
             var output = Save(document);
-            if (output.Length > 4 * 1024 * 1024)
-                throw new InvalidDataException("Effect exceeds 4 MiB.");
             var stored = Find(Load(output));
             var after = ValuesAt(stored, edit.Field);
             var min = ValuesAt(stored, "min");

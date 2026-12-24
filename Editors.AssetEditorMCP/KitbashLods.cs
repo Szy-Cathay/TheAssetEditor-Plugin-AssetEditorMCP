@@ -73,17 +73,12 @@ internal sealed partial class EditorTools
         if (ratios.Length is < 1 or > 4 || (levels.Length > 1 && ratios.Length != levels.Length - 1) ||
             !ValidRatios(ratios))
             throw new ArgumentException("Supply one strictly decreasing keep ratio (0,1] per lower level, up to four.");
-        var existing = (r.Rebuild ? levels.Take(1) : levels).SelectMany(l => l.GetAllModels(false)).ToArray();
-        if (existing.Length + nodes.Length * ratios.Length > 512 ||
-            existing.Sum(m => (long)m.Geometry.VertexCount()) + nodes.Sum(m => (long)m.Geometry.VertexCount()) * ratios.Length > 500_000 ||
-            existing.Sum(m => (long)m.Geometry.GetIndexCount()) + nodes.Sum(m => (long)m.Geometry.GetIndexCount()) * ratios.Length > 3_000_000)
-            throw new ArgumentException("The unreduced copies would exceed the model export budget. Select fewer parts.");
-        var sourceTriangles = nodes.Sum(m => m.Geometry.GetIndexCount() / 3);
+        var sourceTriangles = nodes.Sum(m => (long)m.Geometry.GetIndexCount() / 3);
         var plan = ratios.Select((ratio, i) => new
         {
             lod = i + 1, ratio, existingMeshes = levels.Length == 1 ? 0 : levels[i + 1].GetAllModels(false).Count,
             generatedMeshes = nodes.Length,
-            targetTriangles = nodes.Sum(m => (int)Math.Ceiling(m.Geometry.GetIndexCount() / 3 * (m.ReduceMeshOnLodGeneration ? ratio : 1)))
+            targetTriangles = nodes.Sum(m => (long)Math.Ceiling(m.Geometry.GetIndexCount() / 3 * (m.ReduceMeshOnLodGeneration ? ratio : 1)))
         }).ToArray();
         if (!r.Confirm)
             return new { r.TabId, r.Rebuild, applied = false, sourceTriangles, ratioSource, levels = plan };

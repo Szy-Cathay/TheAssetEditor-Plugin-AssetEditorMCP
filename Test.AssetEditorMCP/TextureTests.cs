@@ -47,6 +47,14 @@ public sealed partial class HostTests
         ImportFixture(packId, path, stream.ToArray());
         JsonElement Preview(string input, string channel = "rgba") => client.Call(TextureTool, new { packId, path = input, channel });
         var initial = Preview(path);
+        var hash = client.Call("ae_asset_info", new { packId, path }).GetProperty("sha256");
+        foreach (var textureType in new[] { "BaseColour", "Normal" })
+        {
+            var targetPath = "mcp-" + textureType.ToLowerInvariant() + ".dds";
+            CommitNew("ae_texture_compress", new { packId, path, sourceSha256 = hash, targetPackId = packId, targetPath,
+                textureType, convertSpecialTexture = true });
+            Assert.That(Preview(targetPath).GetProperty("mipLevels").GetInt32(), Is.EqualTo(7));
+        }
         Assert.That(Pixels(initial), Is.EqualTo(pixels));
         var scaled = client.Call(TextureTool, new { packId, path, size = 32 });
         Assert.That(scaled.GetProperty("width").GetInt32(), Is.EqualTo(32));

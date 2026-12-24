@@ -123,6 +123,13 @@ public sealed partial class HostTests
         var summary = client.Call(IndexTool, new { packId, path, limit = 2 });
         var sourceSha256 = summary.GetProperty("sourceSha256").GetString();
         Assert.That(summary.GetProperty("nextOffset").GetInt32(), Is.EqualTo(2));
+        client.Reject(EntryTool,new { packId,path,sourceSha256,index = 0, action = "rename", newName = "../unsafe.anim", targetPackId = packId, targetPath = "x.animpack" });
+        client.Reject(EntryTool,new { packId,path,sourceSha256,index = 0, action = "rename", newName = "wrong.xml", targetPackId = packId, targetPath = "x.animpack" });
+        CommitNew(EntryTool,new { packId,path,sourceSha256,index = 0, action = "rename", newName = "renamed.anim", targetPackId = packId, targetPath = "renamed.animpack" });
+        var renamed = client.Call(IndexTool,new { packId,path = "renamed.animpack" }).GetProperty("items");
+        Assert.That(renamed[0].GetProperty("name").GetString(),Is.EqualTo("renamed.anim"));
+        for (int i = 0; i < 2; i++)
+            Assert.That(renamed[i].GetProperty("sha256").GetString(),Is.EqualTo(summary.GetProperty("items")[i].GetProperty("sha256").GetString()));
         var child = client.Call(IndexTool, new { packId, path, query = "条目" }).GetProperty("items")[0];
         Assert.That(child.GetProperty("index").GetInt32(), Is.EqualTo(1));
         client.Reject(EntryTool, new { packId, path, sourceSha256 = "stale", index = 0, action = "extract", targetPackId = packId, targetPath = "x.anim" });

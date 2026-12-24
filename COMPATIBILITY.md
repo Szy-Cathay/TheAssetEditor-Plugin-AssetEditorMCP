@@ -1,6 +1,20 @@
 # AssetEditorMCP 兼容性与覆盖范围
 
-适用版本 `2.0.1`。基线为 [AssetEditor v0.80](https://github.com/donkeyProgramming/TheAssetEditor/releases/tag/v0.80) 的 [c4e82b8](https://github.com/donkeyProgramming/TheAssetEditor/commit/c4e82b8c1e552ff5e7cadd789fe5c1e48e2cbfbd)。工具是否可用还取决于宿主实际注册的接口、当前工程和客户端授权。
+## 2.4.0 · AssetEditor 0.81.0
+
+宿主为 [AssetEditor v0.81](https://github.com/donkeyProgramming/TheAssetEditor/releases/tag/v0.81)，对应提交 [55ccbcb](https://github.com/donkeyProgramming/TheAssetEditor/commit/55ccbcb58f4a58337b276973e9e2cffe086cc429)。插件 ID 仍为 `asset-editor-mcp`。新版客户端应发现 124 个工具。升级后需重新连接客户端以刷新参数。访问权限由宿主和各客户端授权共同决定。
+
+| 范围 | 当前支持与验证入口 |
+| --- | --- |
+| 安装与升级 | [2.4.0 下载](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.4.0) · [中英文安装说明](README.md) · [发布流程](.github/workflows/build.yml) |
+| MCP | Python、TypeScript 和 Codex 本地 stdio，见[实测范围](MCP-2.4-validation.md)和[124 项调用记录](MCP-2.4-tools.csv) |
+| 资产与编辑器 | [工程与资产](MCP-2.1.md) · [场景、音频与插件](MCP-2.2.md) · [编辑器控制](MCP-2.3.md) · [命令映射](MCP-2.3-commands.csv) |
+| Git | [本地 41 项](MCP-2.4.md)依赖可选的 Git Manager 0.3.5 和 Git for Windows。Git Manager 的远端管理尚未接入 |
+| 测试边界 | 核验了本地调用、工程结果和 Git 面板视图模型。未逐项验收所有客户端界面、全部资产组合或游戏内表现 |
+
+## 2.0.1 历史兼容性记录
+
+以下各节保留上一正式版的测试条件和结果。适用版本 `2.0.1`。基线为 [AssetEditor v0.80](https://github.com/donkeyProgramming/TheAssetEditor/releases/tag/v0.80) 的 [c4e82b8](https://github.com/donkeyProgramming/TheAssetEditor/commit/c4e82b8c1e552ff5e7cadd789fe5c1e48e2cbfbd)。工具是否可用还取决于宿主实际注册的接口、当前工程和客户端授权。
 
 ## 客户端和协议
 

@@ -20,7 +20,7 @@ internal sealed partial class EditorTools
     {
         var vertices = geometry.VertexArray;
         var indices = geometry.IndexArray;
-        if (vertices.Length is 0 or > RmvMesh.MaxVertexCount || indices.Length is 0 or > 3_000_000 ||
+        if (vertices.Length is 0 or > RmvMesh.MaxVertexCount || indices.Length == 0 ||
             indices.Length % 3 != 0 || indices.Any(i => i >= vertices.Length))
             throw new InvalidDataException("Invalid or oversized triangle mesh.");
         // Bind the element numbers to the actual buffers. Viewport animation does not invalidate bind-space edits.
@@ -73,7 +73,7 @@ internal sealed partial class EditorTools
                 return new
                 {
                     vertexId = id, position = Values(v.Position3()), worldPosition = Values(pose.GetProjectedWorldVertex(id)),
-                    normal = Values(v.Normal), uv = new[] { v.TextureCoordinate.X, v.TextureCoordinate.Y },
+                    normal = Values(v.Normal), tangent = Values(v.Tangent), bitangent = Values(v.BiNormal), uv = new[] { v.TextureCoordinate.X, v.TextureCoordinate.Y },
                     uv1 = new[] { v.TextureCoordinate1.X, v.TextureCoordinate1.Y },
                     boneIndices = v.GetBoneIndexs()[..geometry.WeightCount], weights = v.GetBoneWeights()[..geometry.WeightCount]
                 };
@@ -103,7 +103,7 @@ internal sealed partial class EditorTools
         var vertices = r.Tool == "meshVertices";
         if (vertices ? options.Operation != "vertices" : options.Operation is not ("copy" or "split" or "remove"))
             throw new ArgumentException("Use copy, split or remove for face edits.");
-        var ids = ElementIds(options.Ids, vertices ? geometry.VertexCount() : geometry.GetIndexCount() / 3, 16384);
+        var ids = ElementIds(options.Ids, vertices ? geometry.VertexCount() : geometry.GetIndexCount() / 3, int.MaxValue);
         var planSha256 = AssetData.Hash(JsonSerializer.SerializeToUtf8Bytes(new
         {
             r.TabId, nodeId = Id(mesh), sourceSha256, options.Operation, ids = ids.Order().ToArray(), r.Translation, options.UvOffset
@@ -139,44 +139,7 @@ internal sealed partial class EditorTools
             if (uv != Vector2.Zero)
                 vertex.TextureCoordinate = t;
         }
-        var index = geometry.IndexArray;
-        var tab = Tab(r.TabId);
-        var version = translation != Vector3.Zero && (tab as IFileEditor)?.CurrentFile?.Extension.ToLowerInvariant() is ".wsmodel" or ".rigid_model_v2"
-            ? SourceHeaders(tab).Header.Version : RmvVersionEnum.RMV2_V6;
-        var storedBefore = new Vector3?[before.Length];
-        var storedAfter = new Vector3?[before.Length];
-        Vector3 Stored(int id, bool changed)
-        {
-            var moved = changed && marked[id];
-            var cache = moved ? storedAfter : storedBefore;
-            if (cache[id] is { } value)
-                return value;
-            // AE truncates instead of rounding. V8 also scales XYZ by W. Use the host codec in both directions.
-            var p = VertexLoadHelper.CreatePositionForVersion((moved ? after : before)[id].Position, version, geometry.WeightCount != 0);
-            var v = VertexLoadHelper.CreatVector4HalfFloat2(p.X, p.Y, p.Z, p.W);
-            var result = new Vector3(v.X, v.Y, v.Z);
-            cache[id] = result;
-            return result;
-        }
-        bool Collapsed(int a, int b, int c, bool changed)
-        {
-            var origin = Stored(a, changed);
-            return Vector3.Cross(Stored(b, changed) - origin, Stored(c, changed) - origin) == Vector3.Zero;
-        }
-        int touched = 0, partial = 0;
-        for (var i = 0; i < index.Length; i += 3)
-        {
-            var a = index[i];
-            var b = index[i + 1];
-            var c = index[i + 2];
-            if (!marked[a] && !marked[b] && !marked[c])
-                continue;
-            touched++;
-            if (!marked[a] || !marked[b] || !marked[c])
-                partial++;
-            if (translation != Vector3.Zero && Collapsed(a, b, c, true) && !Collapsed(a, b, c, false))
-                throw new ArgumentException($"Edit would collapse face {i / 3} at RMV2 position precision.");
-        }
+        var (touched, partial) = ValidatePositions(r, mesh, after, marked, translation != Vector3.Zero);
         var edit = MeshTransform.FromVertexEdit(mesh, after);
         var sample = ids.Take(8).Select(i => new
         {
@@ -269,5 +232,49 @@ internal sealed partial class EditorTools
         result.IndexArray = indices;
         // SceneNode.OnNodeAdded creates the GPU resources and builds the bounds.
         return result;
+    }
+    private (int,int) ValidatePositions(Request r, Rmv2MeshNode mesh, VertexPositionNormalTextureCustom[] after, bool[] marked, bool movedPositions)
+    {
+        var geometry = mesh.Geometry;
+        var before = geometry.VertexArray;
+        var index = geometry.IndexArray;
+        var tab = Tab(r.TabId);
+        var version = movedPositions && (tab as IFileEditor)?.CurrentFile?.Extension.ToLowerInvariant() is ".wsmodel" or ".rigid_model_v2"
+            ? SourceHeaders(tab).Header.Version : RmvVersionEnum.RMV2_V6;
+        var storedBefore = new Vector3?[before.Length];
+        var storedAfter = new Vector3?[before.Length];
+        Vector3 Stored(int id, bool changed)
+        {
+            var moved = changed && marked[id];
+            var cache = moved ? storedAfter : storedBefore;
+            if (cache[id] is { } value)
+                return value;
+            // AE truncates instead of rounding. V8 also scales XYZ by W. Use the host codec in both directions.
+            var p = VertexLoadHelper.CreatePositionForVersion((moved ? after : before)[id].Position, version, geometry.WeightCount != 0);
+            var v = VertexLoadHelper.CreatVector4HalfFloat2(p.X, p.Y, p.Z, p.W);
+            var result = new Vector3(v.X, v.Y, v.Z);
+            cache[id] = result;
+            return result;
+        }
+        bool Collapsed(int a, int b, int c, bool changed)
+        {
+            var origin = Stored(a, changed);
+            return Vector3.Cross(Stored(b, changed) - origin, Stored(c, changed) - origin) == Vector3.Zero;
+        }
+        int touched = 0, partial = 0;
+        for (var i = 0; i < index.Length; i += 3)
+        {
+            var a = index[i];
+            var b = index[i + 1];
+            var c = index[i + 2];
+            if (!marked[a] && !marked[b] && !marked[c])
+                continue;
+            touched++;
+            if (!marked[a] || !marked[b] || !marked[c])
+                partial++;
+            if (movedPositions && Collapsed(a, b, c, true) && !Collapsed(a, b, c, false))
+                throw new ArgumentException($"Edit would collapse face {i / 3} at RMV2 position precision.");
+        }
+        return (touched, partial);
     }
 }

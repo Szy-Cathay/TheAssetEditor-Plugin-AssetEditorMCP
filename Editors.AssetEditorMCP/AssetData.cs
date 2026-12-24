@@ -8,7 +8,7 @@ namespace AssetEditorMCP;
 
 internal static class AssetData
 {
-    internal const int MaxSize = 64 * 1024 * 1024;
+    internal const int MaxSize = 0x7FFFFFC7; // CLR byte array ceiling. AE codecs materialize a single entry.
     private static readonly UTF8Encoding Utf8 = new(false, true);
 
     internal static string Hash(byte[] data) => Convert.ToHexString(SHA256.HashData(data));
@@ -22,7 +22,7 @@ internal static class AssetData
     internal static byte[] Read(PackFile file)
     {
         if (!CanRead(file))
-            throw new InvalidDataException("Asset exceeds 64 MiB.");
+            throw new InvalidDataException("Entry cannot fit in an AE byte array.");
         var data = file.DataSource.ReadData();
         if (data.LongLength != Size(file))
             throw new InvalidDataException("Asset size changed during read. Refresh AE.");
@@ -54,7 +54,7 @@ internal static class AssetData
     {
         if (offset < 0 || offset > length || limit is < 1 or > 65536)
             throw new ArgumentException("Offset outside data or limit outside 1-65536.");
-        return Math.Min(offset + limit, length);
+        return offset + Math.Min(limit, length - offset);
     }
 
     internal static byte[] Replace(byte[] original, string? find, string? replacement)
@@ -70,7 +70,7 @@ internal static class AssetData
         var changed = string.Concat(text.AsSpan(0, index), replacement, text.AsSpan(index + find.Length));
         var bom = original.AsSpan().StartsWith(Encoding.UTF8.Preamble);
         if (Utf8.GetByteCount(changed) + (bom ? 3 : 0) > MaxSize)
-            throw new InvalidDataException("Result exceeds 64 MiB.");
+            throw new InvalidDataException("Encoded result exceeds the AE byte array limit.");
         return Utf8.GetBytes(bom ? "\uFEFF" + changed : changed);
     }
 

@@ -75,7 +75,7 @@ internal sealed partial class EditorTools
         foreach (var material in edited)
         {
             if (material.TryGetCapability<MetalRoughCapability>()?.BuildingBlend != null)
-                throw new ArgumentException("Building blend materials are not supported.");
+                throw new ArgumentException("For building blends, edit the external .material using ae_data_edit and retain the original shader.");
             if (patch.UseAlpha is bool alpha)
                 material.GetCapability<MaterialBaseCapability>().UseAlpha = alpha;
             if (patch.EmissiveStrength != null || patch.EmissiveTint != null)
