@@ -39,7 +39,8 @@ internal sealed partial class EditorTools
         if (item is null or Delegate or Type or System.Windows.DependencyObject or System.IO.Stream or Task) return false;
         if (item is IList && item is not byte[]) return true;
         var ns = item.GetType().Namespace ?? "";
-        return ns.StartsWith("Editors.") || ns.StartsWith("Editor.") || ns.StartsWith("Shared.Ui.") ||
+        return ns is "AnimationEditor.MountAnimationCreator.ViewModels" or "AnimationEditor.AnimationKeyframeEditor" ||
+            ns.StartsWith("Editors.") || ns.StartsWith("Editor.") || ns.StartsWith("Shared.Ui.") ||
             ns.StartsWith("Shared.GameFormats.") || ns.StartsWith("Shared.Core.Misc") || ns.StartsWith("Shared.Core.Observable") ||
             ns.StartsWith("GameWorld.Core.Animation") || ns.StartsWith("GameWorld.Core.SceneNodes");
     }

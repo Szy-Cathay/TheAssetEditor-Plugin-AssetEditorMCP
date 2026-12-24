@@ -18,13 +18,7 @@ public sealed partial class HostTests
         var project=Directory.CreateDirectory(Path.Combine(temp,"nested")).FullName;
         string Attach(string folder)
         {
-            ui.Invoke(() =>
-            {
-                var container=new SystemFolderContainer(folder,Game.Warhammer3,host.GetRequiredService<IFileSystemAccess>());
-                Assert.That(Packs.AddContainer(container),Is.Not.Null);
-                Packs.SetEditablePack(container);
-            });
-            return client.Call("ae_status").GetProperty("editablePackId").GetString()!;
+            return ApplyProject("ae_project_action",new {action="create",path=folder}).GetProperty("packId").GetString()!;
         }
         const string tool="ae_git_action";
         JsonElement Apply(object options)

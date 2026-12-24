@@ -15,6 +15,10 @@ internal sealed partial class EditorTools
     {
         ["bind"] = new("ae_editor_bind", Grant.Both),
         ["frames"] = new("ae_animation_frames", Grant.Write),
+        ["openProject"] = new("ae_open_project", Grant.Both | Grant.Exchange),
+        ["projectAction"] = new("ae_project_action", Grant.Both | Grant.Exchange),
+        ["nativeList"] = new("ae_native_commands", Grant.Ui),
+        ["nativeCall"] = new("ae_native_call", Grant.Both | Grant.Exchange),
         ["packAction"] = new("ae_pack_action", Grant.Both),
         ["selection"] = new("ae_kitbash_selection", Grant.Ui),
         ["arrange"] = new("ae_kitbash_arrange", Grant.Both),
@@ -213,7 +217,7 @@ internal sealed partial class EditorTools
 
     private object EditorCapabilities(EditorInfo info)
     {
-        var tabTools = new List<string> { "ae_editor_state", "ae_select_tab", "ae_editor_controls", "ae_editor_control" };
+        var tabTools = new List<string> { "ae_editor_state", "ae_select_tab", "ae_editor_controls", "ae_editor_control", "ae_native_commands", "ae_native_call" };
         if (SnapshotFormat(info.Id.Value) != null) tabTools.Add("ae_editor_snapshot");
         if (info.Id.Value is "BMD_Editor" or "Csc_Editor") tabTools.Add("ae_scene_element");
         if (HasSlots(info.Id.Value)) tabTools.Add("ae_editor_bind");

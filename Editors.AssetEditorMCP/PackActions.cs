@@ -31,9 +31,17 @@ internal sealed partial class EditorTools
                 if (pack.IsReadOnly || active == pack) throw new InvalidOperationException("Choose a different writable pack.");
             }
             if (r.Query == "release" && active != pack) throw new ArgumentException("Only the active pack can be released.");
-            if (r.Query == "reload" && (folder || string.IsNullOrEmpty(pack.SystemFilePath)))
-                throw new ArgumentException("Only saved normal packs can be reloaded.");
-            var state = new { r.PackId, action = r.Query, pack.Name, count = pack.GetFileCount(),
+            if (r.Query == "reload" && string.IsNullOrEmpty(pack.SystemFilePath))
+                throw new ArgumentException("Only disk-backed packs and projects can be reloaded.");
+            var reloadFolder = folder && r.Query == "reload";
+            string? metadata = null;
+            if (reloadFolder)
+            {
+                var root = DiskPath(pack.SystemFilePath);
+                InspectDirectory(root);
+                metadata = DiskHash(Path.Combine(root,ProjectFileName));
+            }
+            var state = new { r.PackId, metadata, action = r.Query, pack.Name, count = pack.GetFileCount(),
                 selected = active == null ? null : Id(active), stamp = !folder && pack.SystemFilePath is { Length: > 0 } file
                     ? PackFileStamp.Read(file) : null };
             var digest = DigestPlan(state);
@@ -43,6 +51,23 @@ internal sealed partial class EditorTools
             {
                 case "activate": packs.SetEditablePack(pack); break;
                 case "release": packs.SetEditablePack(null); break;
+                case "reload" when reloadFolder:
+                    // The native .pack reload operation does not accept SystemFolderContainer.
+                    // Prepare the replacement and watcher while the old project is still live.
+                    var fresh = scopes.GetRequiredServiceRootScope<IPackFileContainerLoader>().CreateFromSystemFolder(pack.SystemFilePath!);
+                    try
+                    {
+                        packs.UnloadPackContainer(pack);
+                        if (packs.GetAllPackfileContainers().Contains(pack)) throw new InvalidOperationException("Reload cancelled.");
+                        if (packs.AddContainer(fresh,active == pack) == null) throw new IOException("AE rejected the refreshed folder.");
+                        pack = fresh;
+                    }
+                    catch
+                    {
+                        if (!packs.GetAllPackfileContainers().Contains(fresh)) (fresh as IDisposable)?.Dispose();
+                        throw;
+                    }
+                    break;
                 case "reload":
                     packs.ReloadPackContainer(pack);
                     diskVersions.Remove(pack);
@@ -53,10 +78,11 @@ internal sealed partial class EditorTools
                     break;
             }
             return new { planSha256 = digest, applied = true, editablePackId = packs.GetEditablePack() is { } currentPack ? Id(currentPack) : null,
-                unloaded = r.Query == "unload" };
+                packId = r.Query == "unload" ? null : Id(pack), unloaded = r.Query == "unload" };
         }
         _ = Editable(r.PackId);
         var path = Paths.Asset(r.Path);
+        if (r.Query is "removeFolder" or "renameFolder") return FolderAction(r,pack,path,handles);
         var source = pack.FindFile(path) ?? throw new ArgumentException("Missing file.");
         if (handles.Contains(source)) throw new InvalidOperationException("Close this file first.");
         if (folder) Paths.CheckProject(pack,path,source);
@@ -79,8 +105,10 @@ internal sealed partial class EditorTools
             throw new ArgumentException("Invalid pack action or target.");
         if (r.Query == "remove")
         {
-            if (folder || !current.Exchange) throw new InvalidOperationException("Removal needs a normal pack and exchange access.");
+            if (!current.Exchange) throw new InvalidOperationException("Removal needs exchange access.");
             backup = Paths.Exchange(exchange,r.FileName,true);
+            if (folder && backup.StartsWith(Path.TrimEndingDirectorySeparator(pack.SystemFilePath!)+"\\",StringComparison.OrdinalIgnoreCase))
+                throw new IOException("Choose a backup outside the project.");
             if (!backup.EndsWith(".bak",StringComparison.OrdinalIgnoreCase)) throw new ArgumentException("Choose a new .bak file.");
         }
         else if (r.FileName != null) throw new ArgumentException("Only remove accepts a backupFileName.");

@@ -1,0 +1,129 @@
+﻿工具,成功返回次数,其中确认调用,测试分组
+ae_animation_batch_export,2,1,data
+ae_animation_frames,6,3,bind
+ae_animation_keyframes,2,1,data
+ae_animation_retarget,2,1,assets
+ae_animation_rider,2,1,assets
+ae_animation_sample,2,0,data
+ae_animation_trim,2,1,assets
+ae_animpack_edit,4,2,assets extended
+ae_animpack_entries,4,0,assets data extended
+ae_asset_info,63,0,assets bind copies elements more pack panels roundtrip services tracks views
+ae_audio_convert,2,1,assets
+ae_audio_inspect,1,0,assets
+ae_audio_play,3,1,more
+ae_bmd_inspect,2,0,assets framing
+ae_bmd_move,2,1,assets
+ae_check_model_dependencies,1,0,assets
+ae_close_tab,109,109,assets batch bind copies details dialogs elements end extended extras framing lower model more panels services special tracks ui views
+ae_copy_asset,1,0,assets
+ae_create_pack,13,0,assets bind copies data elements extended model more pack panels roundtrip services special
+ae_csc_edit,2,1,assets
+ae_csc_inspect,1,0,assets
+ae_data_edit,4,2,data special
+ae_data_inspect,5,0,data special
+ae_editor_bind,29,11,bind dialogs end extended
+ae_editor_capabilities,24,0,catalog tracks views
+ae_editor_control,142,71,bind elements end extended lower panels special
+ae_editor_controls,118,0,copies details end extras panels special
+ae_editor_snapshot,66,33,bind copies elements extended panels
+ae_editor_state,123,0,batch bind copies details dialogs elements end extended extras framing lower model panels services special tracks ui views
+ae_exchange_prepare,24,17,admin assets bind commands copies data elements extended model more pack panels projects roundtrip services special views
+ae_export_asset,2,0,assets more
+ae_get_capabilities,29,0,admin assets batch bind catalog commands copies data details dialogs elements end extended extras framing lower model more native pack panels projects roundtrip services special tracks ui views wwise
+ae_git_action,142,59,admin native
+ae_git_status,50,0,data native
+ae_gltf_export,2,1,assets
+ae_gltf_export_rigged,2,1,data
+ae_gltf_import,2,1,assets
+ae_gltf_import_rigged,2,1,data
+ae_gltf_inspect,1,0,data
+ae_import_asset,6,0,assets more
+ae_import_into_tab,1,0,model
+ae_inspect_asset,3,0,elements extended more
+ae_kitbash_animation,6,0,lower ui
+ae_kitbash_arrange,24,12,lower
+ae_kitbash_copy,2,0,model
+ae_kitbash_edit_faces,2,1,model
+ae_kitbash_edit_vertices,2,1,model
+ae_kitbash_generate_lods,1,1,model
+ae_kitbash_geometry,5,0,model ui
+ae_kitbash_material,2,0,model ui
+ae_kitbash_merge,1,1,model
+ae_kitbash_objects,1,1,ui
+ae_kitbash_pin,2,1,ui
+ae_kitbash_preview,1,0,ui
+ae_kitbash_redo,2,0,lower model
+ae_kitbash_save_model,2,1,model
+ae_kitbash_scene,14,0,end lower model ui
+ae_kitbash_select,3,0,end lower model
+ae_kitbash_selection,17,0,lower
+ae_kitbash_set_material,1,0,model
+ae_kitbash_set_weights,2,1,model
+ae_kitbash_shader,3,1,ui
+ae_kitbash_skin,5,0,ui
+ae_kitbash_skin_wrap,2,1,ui
+ae_kitbash_surface,2,1,ui
+ae_kitbash_sync_material,2,1,model
+ae_kitbash_transform,1,0,model
+ae_kitbash_undo,30,0,lower model ui
+ae_kitbash_weight_rows,2,1,ui
+ae_list_editors,3,0,catalog tracks views
+ae_list_packs,45,0,admin assets batch bind catalog commands copies data details dialogs elements end extended extras framing lower model more native pack panels projects roundtrip services special tracks ui views wwise
+ae_list_plugins,3,0,catalog tracks views
+ae_list_tabs,24,0,batch services tracks views
+ae_load_pack,1,0,assets
+ae_meta_edit,2,1,more
+ae_meta_inspect,2,0,more
+ae_model_rerig,2,1,more
+ae_native_call,905,55,batch commands dialogs end extras services
+ae_native_commands,158,0,commands details dialogs end extras
+ae_open_asset,70,0,batch bind copies details dialogs elements end extended extras framing lower model more panels services special tracks ui views
+ae_open_editor,47,0,assets bind dialogs end extras special tracks ui
+ae_open_project,7,3,native projects
+ae_pack_action,50,25,commands end native pack projects services
+ae_pack_report,1,0,data
+ae_plugin_configure,20,4,data roundtrip
+ae_plugin_market,32,12,admin views
+ae_project_action,27,12,commands native projects
+ae_project_copy,2,1,assets
+ae_project_verify,1,0,assets
+ae_read_bytes,1,0,assets
+ae_read_text,4,0,assets details projects
+ae_replace_text,1,0,assets
+ae_resolve_asset,2,0,assets commands
+ae_save_pack,14,14,assets bind copies data elements extended model more pack panels projects roundtrip services special
+ae_scene_element,50,23,elements panels
+ae_scene_playback,6,0,framing tracks ui views
+ae_scene_preview,1,0,more
+ae_search_assets,6,0,assets data elements end extended extras
+ae_select_tab,1,0,assets
+ae_skeleton_edit,2,1,assets
+ae_skeleton_inspect,4,0,extended more
+ae_skeleton_rebuild,2,1,more
+ae_soundbank_event,2,1,more
+ae_soundbank_extract,2,1,assets
+ae_soundbank_extract_raw,2,1,more
+ae_soundbank_inspect,3,0,more roundtrip wwise
+ae_soundbank_object,18,5,more roundtrip wwise
+ae_soundbank_trace,3,0,more wwise
+ae_status,52,0,admin assets batch bind catalog commands copies data details dialogs elements end extended extras framing lower model more native pack panels projects roundtrip services special tracks ui views wwise
+ae_superview_tracks,18,8,tracks
+ae_texture_compress,4,2,more
+ae_texture_convert,2,1,assets
+ae_texture_preview,2,0,more
+ae_vfx_edit,2,1,assets
+ae_vfx_inspect,1,0,assets
+ae_viewport_camera,20,0,extras framing lower
+ae_viewport_capture,10,0,framing tracks views
+ae_viewport_render,27,0,extras
+ae_vmd_composition,1,0,assets
+ae_vmd_edit,2,1,assets
+ae_vmd_issues,1,0,assets
+ae_vmd_preview,1,0,assets
+ae_vmd_save_composition,2,1,assets
+ae_vmd_tree,1,0,assets
+ae_workflow_build,4,2,data
+ae_workflow_inspect,3,0,data
+ae_workflow_run,2,1,assets
+ae_write_text,6,0,assets pack projects services

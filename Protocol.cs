@@ -22,10 +22,10 @@ internal sealed record Request(string Tool, string? PackId = null, string? Path 
     GeometryOptions? Geometry = null, TextureOptions? Texture = null, ProjectCopyOptions? Project = null,
     ReceiptFile[]? Receipt = null, int Part = 0, int? LastFrame = null, EntryOptions? Entry = null,
     RigOptions? Rig = null, TransferOptions? Transfer = null, VfxOptions? Vfx = null, float? Duration = null,
-    AudioOptions? Audio = null, WorkflowStep[]? Steps = null, JsonElement? Options = null)
+    AudioOptions? Audio = null, WorkflowStep[]? Steps = null, JsonElement? Options = null, bool Activate = true, bool Interactive = false)
 {
     // Internal execution mode only, never accepted from the transport.
-    internal bool IsBulk => Tool is "pluginMarket" or "gitAction" or "bankObject" or "workflowIndex" or "workflowBuild" or "save" or "animEdit" or "meshLods" or "saveModel" or "meshWrap" or "projectCopy" or "projectVerify"
+    internal bool IsBulk => Tool is "openProject" or "projectAction" or "nativeCall" or "pluginMarket" or "gitAction" or "bankObject" or "workflowIndex" or "workflowBuild" or "save" or "animEdit" or "meshLods" or "saveModel" or "meshWrap" or "projectCopy" or "projectVerify"
         or "glbRigExport" or "glbRigImport" or "fileReport" or "textureBc" or "bankTrace" or "meshSurface"
         or "animationKeys" or "animationExport" or "rerig" or "dataRead" or "dataEdit" or "animEntries" or "workflowRun" or "vmdSaveComposition" or "audioConvert" or "bankEvent";
     internal bool StageOnly { get; init; }

@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 AE = ROOT / 'TheAssetEditor'
 OUTPUT = ROOT / 'Editors.AssetEditorMCP' / 'EditorBindings.json'
+NATIVE = ROOT / 'Editors.AssetEditorMCP' / 'NativeBindings.json'
 IDS = {
     'AnimationFragmentEditor': 'AnimationPack_Editor AnimationBatchExporter_Editor',
     'AnimationReTarget': 'AnimationRetarget_Editor', 'AudioEditor': 'Audio_Editor',
@@ -22,7 +23,7 @@ IDS = {
 }
 INPUTS = {'IsChecked','SelectedItem','SelectedValue','SelectedIndex','Value','IsSelected','IsExpanded',
           'Text','IsOn','SelectedColor','SelectedDate','SelectedObject','SelectedValuePath','Color'}
-def scan(locations=None):
+def scan(locations=None, methods=None):
     result = {}
     files = subprocess.check_output(['git','-C',AE,'ls-files','-z','Editors','AssetEditor','AssetEditor.Hosting',
                                      'AssetEditorUpdater','Shared','GameWorld'])
@@ -44,6 +45,8 @@ def scan(locations=None):
             out['commands'].update(re.findall(r'public\s+(?:I\w*Command|RelayCommand)(?:<[^>]*>)?\??\s+(\w+)',s))
             continue
         s = re.sub(r'<!--.*?-->', '', s, flags=re.S)
+        if methods is not None:
+            methods.setdefault(module,set()).update(re.findall(r'\bMethodBinding\s+(\w+)',s))
         for match in re.finditer(r'([\w.]+)\s*=\s*"\{(?:[a-zA-Z]+:)?(?:Binding|MethodBinding)\s+(?:Path\s*=\s*)?([\w.]+)([^"]*)"', s):
             prop, name, args = match.groups()
             fields = [x for x in name.split('.') if x and x[0].isupper() and x!='DataContext']
@@ -111,7 +114,14 @@ if __name__=='__main__':
     parser.add_argument('--check-map',type=Path,help='Check host coverage and referenced tool names in a decision CSV')
     args=parser.parse_args()
     parser_files = {}
-    result=scan(parser_files)
+    methods={}
+    result=scan(parser_files,methods)
+    scoped = {editor:sorted(methods.get(module,set()) | methods.get("Shared",set()))
+              for module,editors in IDS.items() for editor in editors.split()}
+    native = json.dumps(scoped,ensure_ascii=False,sort_keys=True,indent=1)+'\n'
+    if args.update: NATIVE.write_text(native,encoding="utf-8",newline="\n")
+    if NATIVE.read_text(encoding="utf-8") != native: raise SystemExit('Review changed AE MethodBinding targets.')
+    print(len(set().union(*methods.values())),'XAML method names checked')
     if args.check_map: check_map(result, args.check_map)
     text=generate(result)
     if args.update: OUTPUT.write_text(text,encoding='utf-8',newline='\n')

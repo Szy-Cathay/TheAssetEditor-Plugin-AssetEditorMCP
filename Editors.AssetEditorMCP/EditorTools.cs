@@ -28,6 +28,9 @@ internal sealed partial class EditorTools(IPackFileService packs, ApplicationSet
 
     private object Dispatch(Request r) => r.Tool switch
     {
+        "openProject" or "projectAction" => ProjectAction(r),
+        "nativeList" => NativeCommands(r),
+        "nativeCall" => NativeCall(r),
         "packAction" => PackAction(r),
         "selection" => MeshSelection(r),
         "arrange" => EditMeshes(r),

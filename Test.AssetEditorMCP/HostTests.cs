@@ -569,7 +569,7 @@ public sealed partial class HostTests
         using var auto = new StdioClient(Plugin, pin: false);
         var result = auto.Send("tools/list", new { });
         var tools = result.GetProperty("tools").EnumerateArray().ToArray();
-        Assert.That(tools.Select(t => t.GetProperty("name").GetString()).Distinct().Count(), Is.EqualTo(124));
+        Assert.That(tools.Select(t => t.GetProperty("name").GetString()).Distinct().Count(), Is.EqualTo(128));
         var policy = client.Call("ae_get_capabilities").GetProperty("tools").EnumerateArray().ToArray();
         Assert.That(policy.Select(t => t.GetProperty("name").GetString()), Is.EquivalentTo(tools.Select(t => t.GetProperty("name").GetString())));
         Assert.That(policy.All(t => t.GetProperty("permitted").GetBoolean()), Is.True);

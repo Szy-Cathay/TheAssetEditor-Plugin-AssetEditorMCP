@@ -8,7 +8,7 @@ namespace AssetEditorMCP;
 internal static partial class Tools
 {
     [McpServerTool(Name = "ae_pack_action", Destructive = true, OpenWorld = false)]
-    [Description("Manage a non-game pack. activate, release, reload or unload a clean pack. On the active editable pack give path for duplicate, rename (same directory), move (same filename), exclude or include when serializing. Use a full unused relative targetPath for duplicate/rename/move. remove requires a new backupFileName in the exchange folder and affects a normal pack entry only. Folder projects write immediately. Review then confirm with expectedSha256=planSha256.")]
+    [Description("Manage a non-game pack. activate, release, reload or unload a clean pack. On the active editable pack give path for duplicate, rename (same directory), move (same filename), exclude or include when serializing. Use a full unused relative targetPath for duplicate/rename/move. remove requires a new .bak backupFileName in the exchange folder. renameFolder takes the full sibling targetPath. removeFolder requires a new .zip backupFileName. Reloading a folder returns a new packId. Folder projects write immediately. Review then confirm with expectedSha256=planSha256.")]
     public static Task<CallToolResult> PackAction(string packId, string action, CancellationToken ct, string? path = null,
         string? targetPath = null, string? backupFileName = null, bool confirm = false, string? expectedSha256 = null) =>
         Bridge.Call(new("packAction",packId,path,Query:action,TargetPath:targetPath,FileName:backupFileName,

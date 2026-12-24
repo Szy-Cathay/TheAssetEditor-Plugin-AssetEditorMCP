@@ -1,0 +1,268 @@
+﻿原测试分组,上下文,名称,命令 ID,执行状态,实测观察或限制
+typedPreview,AnimationBatchExporter_Editor,Drop,editor/reorder,已执行,已核对排序结果
+requiresInput,AnimationBatchExporter_Editor,CreateEmptyWarhammer3AnimSetFileCommand,service/Editors.AnimationFragmentEditor.AnimationPack.Commands.CreateEmptyWarhammer3AnimSetFileCommand/0,已提交窗口,TextInputWindow，提交后核对列表项数
+requiresInput,AnimationBatchExporter_Editor,RemoveSelectedFileCommand,service/Editors.AnimationFragmentEditor.AnimationPack.Commands.RemoveSelectedFileCommand/0,已执行,命令正常返回
+requiresInput,AnimationBatchExporter_Editor,RenameSelectedFileCommand,service/Editors.AnimationFragmentEditor.AnimationPack.Commands.RenameSelectedFileCommand/0,已提交窗口,TextInputWindow，提交后核对列表项数
+typedPreview,AnimationBatchExporter_Editor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,AnimationBatchExporter_Editor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,AnimationKeyFrame_Editor,Drop,editor/reorder,已执行,已核对排序结果
+typedPreview,AnimationKeyFrame_Editor,DeleteFrameBoneCommand,service/Editors.KeyframeEditor.Commands.DeleteFrameBoneCommand/0,已执行,已撤销，撤销前后帧数 104/105
+typedPreview,AnimationKeyFrame_Editor,DuplicateFrameBoneCommand,service/Editors.KeyframeEditor.Commands.DuplicateFrameBoneCommand/0,已执行,已撤销，撤销前后帧数 106/105
+typedPreview,AnimationKeyFrame_Editor,InterpolateFramesBoneCommand,service/Editors.KeyframeEditor.Commands.InterpolateFramesBoneCommand/0,已执行,已撤销，撤销前后帧数 105/105
+typedPreview,AnimationKeyFrame_Editor,InterpolateFramesSelectedBonesBoneCommand,service/Editors.KeyframeEditor.Commands.InterpolateFramesSelectedBonesBoneCommand/0,已执行,已撤销，撤销前后帧数 105/105
+requiresInput,AnimationKeyFrame_Editor,PasteIntoSelectedBonesInRangeTransformFromClipboardBoneCommand,service/Editors.KeyframeEditor.Commands.PasteIntoSelectedBonesInRangeTransformFromClipboardBoneCommand/0,已执行,已撤销，撤销前后帧数 105/105
+typedPreview,AnimationKeyFrame_Editor,PasteIntoSelectedBonesTransformBoneCommand,service/Editors.KeyframeEditor.Commands.PasteIntoSelectedBonesTransformBoneCommand/0,已执行,已撤销，撤销前后帧数 105/105
+requiresInput,AnimationKeyFrame_Editor,PasteIntoSelectedBonesTransformFromClipboardBoneCommand,service/Editors.KeyframeEditor.Commands.PasteIntoSelectedBonesTransformFromClipboardBoneCommand/0,已执行,已撤销，撤销前后帧数 105/105
+requiresInput,AnimationKeyFrame_Editor,PasteWholeInRangeTransformFromClipboardBoneCommand,service/Editors.KeyframeEditor.Commands.PasteWholeInRangeTransformFromClipboardBoneCommand/0,已执行,已撤销，撤销前后帧数 105/105
+typedPreview,AnimationKeyFrame_Editor,PasteWholeTransformBoneCommand,service/Editors.KeyframeEditor.Commands.PasteWholeTransformBoneCommand/0,已执行,已撤销，撤销前后帧数 105/105
+requiresInput,AnimationKeyFrame_Editor,PasteWholeTransformFromClipboardBoneCommand,service/Editors.KeyframeEditor.Commands.PasteWholeTransformFromClipboardBoneCommand/0,已执行,已撤销，撤销前后帧数 105/105
+typedPreview,AnimationKeyFrame_Editor,ResetTransformBoneCommand,service/Editors.KeyframeEditor.Commands.ResetTransformBoneCommand/0,已执行,已撤销，撤销前后帧数 105/105
+typedPreview,AnimationKeyFrame_Editor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,AnimationKeyFrame_Editor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,AnimationKeyFrame_Editor,BoneSelectionCommand,service/GameWorld.Core.Commands.Bone.BoneSelectionCommand/0,已执行,已入栈，模式和选中数 Bone 1
+requiresInput,AnimationKeyFrame_Editor,TransformBoneCommand,service/GameWorld.Core.Commands.Bone.TransformBoneCommand/0,已执行,已入栈，模式和选中数 Bone 1，未模拟手柄拖动
+typedPreview,AnimationKeyFrame_Editor,FaceSelectionCommand,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/0,已执行,已入栈，模式和选中数 Face 1
+typedPreview,AnimationKeyFrame_Editor,FaceSelectionCommand,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/1,已执行,已入栈，模式和选中数 Face 2
+requiresInput,AnimationKeyFrame_Editor,ObjectSelectionCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/0,已执行,已入栈，模式和选中数 Object 1
+requiresInput,AnimationKeyFrame_Editor,ObjectSelectionCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/1,已执行,已入栈，模式和选中数 Object 1
+typedPreview,AnimationKeyFrame_Editor,ObjectSelectionModeCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/0,已执行,已入栈，模式和选中数 Object 0
+requiresInput,AnimationKeyFrame_Editor,ObjectSelectionModeCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/1,已执行,已入栈，模式和选中数 Bone 0
+requiresInput,AnimationKeyFrame_Editor,TransformVertexCommand,service/GameWorld.Core.Commands.Vertex.TransformVertexCommand/0,已执行,AE 撤销栈已记录单位变换，未拖动手柄
+typedPreview,AnimationKeyFrame_Editor,VertexSelectionCommand,service/GameWorld.Core.Commands.Vertex.VertexSelectionCommand/0,已执行,已入栈，模式和选中数 Vertex 2
+typedPreview,AnimationPack_Editor,ReloadFile,editor/reload,已执行,命令正常返回
+typedPreview,AnimationPack_Editor,Drop,editor/reorder,已执行,已核对排序结果
+requiresInput,AnimationPack_Editor,CreateEmptyWarhammer3AnimSetFileCommand,service/Editors.AnimationFragmentEditor.AnimationPack.Commands.CreateEmptyWarhammer3AnimSetFileCommand/0,已提交窗口,TextInputWindow，提交后核对列表项数
+requiresInput,AnimationPack_Editor,RemoveSelectedFileCommand,service/Editors.AnimationFragmentEditor.AnimationPack.Commands.RemoveSelectedFileCommand/0,已执行,命令正常返回
+requiresInput,AnimationPack_Editor,RenameSelectedFileCommand,service/Editors.AnimationFragmentEditor.AnimationPack.Commands.RenameSelectedFileCommand/0,已提交窗口,TextInputWindow，提交后核对列表项数
+typedPreview,AnimationPack_Editor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,AnimationPack_Editor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,AnimationRetarget_Editor,Drop,editor/reorder,已执行,已核对排序结果
+typedPreview,AnimationRetarget_Editor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,AnimationRetarget_Editor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,AnimationRetarget_Editor,BoneSelectionCommand,service/GameWorld.Core.Commands.Bone.BoneSelectionCommand/0,已执行,已入栈，模式和选中数 Bone 1
+requiresInput,AnimationRetarget_Editor,TransformBoneCommand,service/GameWorld.Core.Commands.Bone.TransformBoneCommand/0,已执行,已入栈，模式和选中数 Bone 1，未模拟手柄拖动
+typedPreview,AnimationRetarget_Editor,FaceSelectionCommand,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/0,已执行,已入栈，模式和选中数 Face 1
+typedPreview,AnimationRetarget_Editor,FaceSelectionCommand,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/1,已执行,已入栈，模式和选中数 Face 2
+requiresInput,AnimationRetarget_Editor,ObjectSelectionCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/0,已执行,已入栈，模式和选中数 Object 1
+requiresInput,AnimationRetarget_Editor,ObjectSelectionCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/1,已执行,已入栈，模式和选中数 Object 1
+typedPreview,AnimationRetarget_Editor,ObjectSelectionModeCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/0,已执行,已入栈，模式和选中数 Object 0
+requiresInput,AnimationRetarget_Editor,ObjectSelectionModeCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/1,已执行,已入栈，模式和选中数 Bone 0
+requiresInput,AnimationRetarget_Editor,TransformVertexCommand,service/GameWorld.Core.Commands.Vertex.TransformVertexCommand/0,已执行,AE 撤销栈已记录单位变换，未拖动手柄
+typedPreview,AnimationRetarget_Editor,VertexSelectionCommand,service/GameWorld.Core.Commands.Vertex.VertexSelectionCommand/0,已执行,已入栈，模式和选中数 Vertex 2
+requiresInput,Audio_Editor,AddActionEventCommand,audio/ActionEventType/Add,已执行,已核对项目中的文件、状态、事件或对话路径数量
+requiresInput,Audio_Editor,RemoveActionEventCommand,audio/ActionEventType/Remove,已执行,已核对项目中的文件、状态、事件或对话路径数量
+requiresInput,Audio_Editor,AddDialogueEventCommand,audio/DialogueEvent/Add,已执行,已核对项目中的文件、状态、事件或对话路径数量
+requiresInput,Audio_Editor,AddDialogueEventByPasteCommand,audio/DialogueEvent/AddByPaste,已执行,已核对项目中的文件、状态、事件或对话路径数量
+requiresInput,Audio_Editor,RemoveDialogueEventCommand,audio/DialogueEvent/Remove,已执行,已核对项目中的文件、状态、事件或对话路径数量
+requiresInput,Audio_Editor,AddStateCommand,audio/StateGroup/Add,已执行,已核对项目中的文件、状态、事件或对话路径数量
+requiresInput,Audio_Editor,RemoveStateCommand,audio/StateGroup/Remove,已执行,已核对项目中的文件、状态、事件或对话路径数量
+typedPreview,Audio_Editor,ReloadFile,editor/reload,已执行,命令正常返回
+typedPreview,Audio_Editor,Drop,editor/reorder,已执行,已核对项目中的文件、状态、事件或对话路径数量
+requiresInput,Audio_Editor,SetAudioFilesCommand,service/Editors.Audio.AudioEditor.Commands.AudioFilesExplorer.SetAudioFilesCommand/0,已执行,已核对项目中的文件、状态、事件或对话路径数量
+requiresInput,Audio_Editor,AddRowsToViewerCommand,service/Editors.Audio.AudioEditor.Commands.AudioProjectEditor.AddRowsToViewerCommand/0,已执行,已核对项目中的文件、状态、事件或对话路径数量
+requiresInput,Audio_Editor,EditViewerRowsCommand,service/Editors.Audio.AudioEditor.Commands.AudioProjectViewer.EditViewerRowsCommand/0,已执行,已核对项目中的文件、状态、事件或对话路径数量
+requiresInput,Audio_Editor,PasteViewerRowsCommand,service/Editors.Audio.AudioEditor.Commands.AudioProjectViewer.PasteViewerRowsCommand/0,已执行,已核对项目中的文件、状态、事件或对话路径数量
+requiresInput,Audio_Editor,RemoveViewerRowsCommand,service/Editors.Audio.AudioEditor.Commands.AudioProjectViewer.RemoveViewerRowsCommand/0,已执行,已核对项目中的文件、状态、事件或对话路径数量
+typedPreview,Audio_Editor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,已核对项目中的文件、状态、事件或对话路径数量
+typedPreview,Audio_Editor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,已核对项目中的文件、状态、事件或对话路径数量
+typedPreview,AudioExplorer_Editor,Drop,editor/reorder,已执行,已核对排序结果
+typedPreview,AudioExplorer_Editor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,AudioExplorer_Editor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,BMD_Editor,ReloadFile,editor/reload,已执行,命令正常返回
+typedPreview,BMD_Editor,Drop,editor/reorder,已执行,已核对排序结果
+typedPreview,BMD_Editor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,BMD_Editor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,BMD_Editor,BoneSelectionCommand,service/GameWorld.Core.Commands.Bone.BoneSelectionCommand/0,已执行,已入栈，模式和选中数 Bone 1
+requiresInput,BMD_Editor,TransformBoneCommand,service/GameWorld.Core.Commands.Bone.TransformBoneCommand/0,已执行,已入栈，模式和选中数 Bone 1，未模拟手柄拖动
+typedPreview,BMD_Editor,FaceSelectionCommand,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/0,已执行,已入栈，模式和选中数 Face 1
+typedPreview,BMD_Editor,FaceSelectionCommand,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/1,已执行,已入栈，模式和选中数 Face 2
+requiresInput,BMD_Editor,ObjectSelectionCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/0,已执行,已入栈，模式和选中数 Object 1
+requiresInput,BMD_Editor,ObjectSelectionCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/1,已执行,已入栈，模式和选中数 Object 1
+typedPreview,BMD_Editor,ObjectSelectionModeCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/0,已执行,已入栈，模式和选中数 Object 0
+requiresInput,BMD_Editor,ObjectSelectionModeCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/1,已执行,已入栈，模式和选中数 Bone 0
+requiresInput,BMD_Editor,TransformVertexCommand,service/GameWorld.Core.Commands.Vertex.TransformVertexCommand/0,已执行,AE 撤销栈已记录单位变换，未拖动手柄
+typedPreview,BMD_Editor,VertexSelectionCommand,service/GameWorld.Core.Commands.Vertex.VertexSelectionCommand/0,已执行,已入栈，模式和选中数 Vertex 2
+typedPreview,Csc_Editor,ReloadFile,editor/reload,已执行,命令正常返回
+typedPreview,Csc_Editor,Drop,editor/reorder,已执行,已核对排序结果
+typedPreview,Csc_Editor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,Csc_Editor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,Csc_Editor,BoneSelectionCommand,service/GameWorld.Core.Commands.Bone.BoneSelectionCommand/0,已执行,已入栈，模式和选中数 Bone 1
+requiresInput,Csc_Editor,TransformBoneCommand,service/GameWorld.Core.Commands.Bone.TransformBoneCommand/0,已执行,已入栈，模式和选中数 Bone 1，未模拟手柄拖动
+typedPreview,Csc_Editor,FaceSelectionCommand,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/0,已执行,已入栈，模式和选中数 Face 1
+typedPreview,Csc_Editor,FaceSelectionCommand,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/1,已执行,已入栈，模式和选中数 Face 2
+requiresInput,Csc_Editor,ObjectSelectionCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/0,已执行,已入栈，CSC 自动清除非场景元素的对象选择
+requiresInput,Csc_Editor,ObjectSelectionCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/1,已执行,已入栈，CSC 自动清除非场景元素的对象选择
+typedPreview,Csc_Editor,ObjectSelectionModeCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/0,已执行,已入栈，模式和选中数 Object 0
+requiresInput,Csc_Editor,ObjectSelectionModeCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/1,已执行,已入栈，模式和选中数 Bone 0
+requiresInput,Csc_Editor,TransformVertexCommand,service/GameWorld.Core.Commands.Vertex.TransformVertexCommand/0,已执行,AE 撤销栈已记录单位变换，未拖动手柄
+typedPreview,Csc_Editor,VertexSelectionCommand,service/GameWorld.Core.Commands.Vertex.VertexSelectionCommand/0,已执行,已入栈，模式和选中数 Vertex 2
+typedPreview,host,TouchedFileRecorderExtractCommand,MenuBar/TouchedFileRecorderExtractCommand,已执行,已检查返回数据或生成文件
+requiresInput,host,GetGenericAnimationSets,campaign/fragments,已执行,已检查返回数据或生成文件
+requiresInput,host,FreezeRootBoneCommand,campaign/freeze,已执行,已检查返回数据或生成文件
+requiresInput,host,GenerateFromBattleSetCommand,campaign/generate,已执行,已检查返回数据或生成文件
+typedPreview,host,CreateWindow,editor/window,已打开窗口,Window
+typedPreview,host,OpenGamePackCommand,service/AssetEditor.UiCommands.OpenGamePackCommand/0,已执行,game loaded
+requiresInput,host,OpenUpdaterWindowCommand,service/AssetEditor.UiCommands.OpenUpdaterWindowCommand/0,已打开窗口,UpdaterWindow
+tree,host,ClosePackContainerFileCommand,tree/MainApplication/0/ClosePackContainerFileCommand,已执行,命令正常返回
+tree,host,SetAsEditablePackCommand,tree/MainApplication/1/SetAsEditablePackCommand,已执行,命令正常返回
+tree,host,CreateFolderCommand,tree/MainApplication/10/CreateFolderCommand,已执行,命令正常返回
+tree,host,DuplicateFileCommand,tree/MainApplication/11/DuplicateFileCommand,已执行,命令正常返回
+tree,host,RenameNodeCommand,tree/MainApplication/12/RenameNodeCommand,已执行,命令正常返回
+tree,host,DeleteNodeCommand,tree/MainApplication/13/DeleteNodeCommand,已执行,命令正常返回
+tree,host,CopyNodePathCommand,tree/MainApplication/14/CopyNodePathCommand,未执行,会改写系统剪贴板
+tree,host,ToggleIgnoredForSerializationCommand,tree/MainApplication/15/ToggleIgnoredForSerializationCommand,已执行,命令正常返回
+tree,host,ExportToDirectoryCommand,tree/MainApplication/16/ExportToDirectoryCommand,已执行,exported fixture file read back
+tree,host,AdvancedExportCommand,tree/MainApplication/17/AdvancedExportCommand,已打开窗口,隔离窗口已取消，未执行文件转换
+tree,host,ExportCAVp8AsWebMCommand,tree/MainApplication/18/ExportCAVp8AsWebMCommand,未执行,原生 WebM 需要电影事件和匹配的 WEM，单帧无声测试文件没有配套音频
+tree,host,ExportCAVp8AsIvfCommand,tree/MainApplication/19/ExportCAVp8AsIvfCommand,已执行,命令正常返回
+tree,host,SavePackFileContainerCommand,tree/MainApplication/2/SavePackFileContainerCommand,已执行,命令正常返回
+tree,host,ExportBmdAsTerryProjectCommand,tree/MainApplication/20/ExportBmdAsTerryProjectCommand,已执行,命令正常返回
+tree,host,RmvToTextCommand,tree/MainApplication/21/RmvToTextCommand,未执行,生成后会调用系统资源管理器定位报告
+tree,host,ExpandNodeCommand,tree/MainApplication/22/ExpandNodeCommand,已执行,命令正常返回
+tree,host,CollapseNodeCommand,tree/MainApplication/23/CollapseNodeCommand,已执行,命令正常返回
+tree,host,OpenPackInFileExplorerCommand,tree/MainApplication/24/OpenPackInFileExplorerCommand,未执行,会启动系统资源管理器
+tree,host,OpenNodeInHxDCommand,tree/MainApplication/25/OpenNodeInHxDCommand,未执行,会启动外部 HxD
+tree,host,OpenNodeInNotepadCommand,tree/MainApplication/26/OpenNodeInNotepadCommand,未执行,会启动外部文本编辑器
+tree,host,SaveAsPackFileContainerCommand,tree/MainApplication/3/SaveAsPackFileContainerCommand,已执行,命令正常返回
+tree,host,ChangeOutputLocationCommand,tree/MainApplication/4/ChangeOutputLocationCommand,已执行,命令正常返回
+tree,host,ReloadPackFromDiskCommand,tree/MainApplication/5/ReloadPackFromDiskCommand,已执行,命令正常返回
+tree,host,CopyToEditablePackCommand,tree/MainApplication/6/CopyToEditablePackCommand,已执行,命令正常返回
+tree,host,ImportFileCommand,tree/MainApplication/7/ImportFileCommand,已执行,命令正常返回
+tree,host,ImportDirectoryCommand,tree/MainApplication/8/ImportDirectoryCommand,已执行,命令正常返回
+tree,host,AdvancedImportCommand,tree/MainApplication/9/AdvancedImportCommand,已打开窗口,隔离窗口已取消，未执行文件转换
+tree,host,ExpandNodeCommand,tree/Simple/0/ExpandNodeCommand,已执行,命令正常返回
+tree,host,CollapseNodeCommand,tree/Simple/1/CollapseNodeCommand,已执行,命令正常返回
+tree,host,CreateFolderCommand,tree/Simple/2/CreateFolderCommand,已执行,命令正常返回
+typedPreview,Kitbash_Editor,CanImport,editor/canImport,已执行,命令正常返回
+typedPreview,Kitbash_Editor,ReloadFile,editor/reload,已执行,命令正常返回
+typedPreview,Kitbash_Editor,Drop,editor/reorder,已执行,已核对排序结果
+typedPreview,Kitbash_Editor,PinMeshToVertexCommand,service/Editors.KitbasherEditor.ChildEditors.PinTool.Commands.PinMeshToVertexCommand/0,已执行,AE 已记入撤销栈
+typedPreview,Kitbash_Editor,SkinWrapRiggingCommand,service/Editors.KitbasherEditor.ChildEditors.PinTool.Commands.SkinWrapRiggingCommand/0,已执行,AE 已记入撤销栈
+requiresInput,Kitbash_Editor,RemapBoneIndexesCommand,service/Editors.KitbasherEditor.ChildEditors.ReRiggingTool.RemapBoneIndexesCommand/0,已执行,AE 已记入撤销栈
+requiresInput,Kitbash_Editor,AddObjectsToGroupCommand,service/Editors.KitbasherEditor.Commands.AddObjectsToGroupCommand/0,已执行,AE 已记入撤销栈
+typedPreview,Kitbash_Editor,AssignMaterialFromOtherMeshCommand,service/Editors.KitbasherEditor.Commands.AssignMaterialFromOtherMeshCommand/0,已执行,AE 已记入撤销栈
+typedPreview,Kitbash_Editor,CombineMeshCommand,service/Editors.KitbasherEditor.Commands.CombineMeshCommand/0,已执行,AE 已记入撤销栈
+typedPreview,Kitbash_Editor,ConstructPrimitiveCommand,service/Editors.KitbasherEditor.Commands.ConstructPrimitiveCommand/0,已执行,AE 已记入撤销栈
+requiresInput,Kitbash_Editor,ConvertFacesToVertexSelectionCommand,service/Editors.KitbasherEditor.Commands.ConvertFacesToVertexSelectionCommand/0,已执行,已入栈，模式和选中数 Vertex 3
+requiresInput,Kitbash_Editor,CreateAnimatedMeshPoseCommand,service/Editors.KitbasherEditor.Commands.CreateAnimatedMeshPoseCommand/0,已执行,AE 已记入撤销栈
+typedPreview,Kitbash_Editor,DeleteFaceCommand,service/Editors.KitbasherEditor.Commands.DeleteFaceCommand/0,已执行,AE 已记入撤销栈
+typedPreview,Kitbash_Editor,DeleteObjectsCommand,service/Editors.KitbasherEditor.Commands.DeleteObjectsCommand/0,已执行,AE 已记入撤销栈
+typedPreview,Kitbash_Editor,DeleteObjectsCommand,service/Editors.KitbasherEditor.Commands.DeleteObjectsCommand/1,已执行,AE 已记入撤销栈
+requiresInput,Kitbash_Editor,DivideObjectIntoSubmeshesCommand,service/Editors.KitbasherEditor.Commands.DivideObjectIntoSubmeshesCommand/0,已执行,AE 已记入撤销栈
+typedPreview,Kitbash_Editor,DuplicateFacesCommand,service/Editors.KitbasherEditor.Commands.DuplicateFacesCommand/0,已执行,AE 已记入撤销栈
+typedPreview,Kitbash_Editor,DuplicateObjectCommand,service/Editors.KitbasherEditor.Commands.DuplicateObjectCommand/0,已执行,AE 已记入撤销栈
+typedPreview,Kitbash_Editor,GroupObjectsCommand,service/Editors.KitbasherEditor.Commands.GroupObjectsCommand/0,已执行,AE 已记入撤销栈
+typedPreview,Kitbash_Editor,ReduceMeshCommand,service/Editors.KitbasherEditor.Commands.ReduceMeshCommand/0,已执行,AE 已记入撤销栈
+typedPreview,Kitbash_Editor,SetPivotPointCommand,service/Editors.KitbasherEditor.Commands.SetPivotPointCommand/0,已执行,AE 已记入撤销栈
+typedPreview,Kitbash_Editor,UnGroupObjectsCommand,service/Editors.KitbasherEditor.Commands.UnGroupObjectsCommand/0,已执行,AE 已记入撤销栈
+requiresInput,Kitbash_Editor,CopyTexturesToPackCommand,service/Editors.KitbasherEditor.UiCommands.CopyTexturesToPackCommand/0,已执行,命令正常返回
+typedPreview,Kitbash_Editor,ImportReferenceMeshCommand,service/Editors.KitbasherEditor.UiCommands.ImportReferenceMeshCommand/0,已执行,命令正常返回
+typedPreview,Kitbash_Editor,ImportReferenceMeshCommand,service/Editors.KitbasherEditor.UiCommands.ImportReferenceMeshCommand/1,已执行,命令正常返回
+typedPreview,Kitbash_Editor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,Kitbash_Editor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,Kitbash_Editor,BoneSelectionCommand,service/GameWorld.Core.Commands.Bone.BoneSelectionCommand/0,已执行,已入栈，模式和选中数 Bone 1
+requiresInput,Kitbash_Editor,TransformBoneCommand,service/GameWorld.Core.Commands.Bone.TransformBoneCommand/0,已执行,已入栈，模式和选中数 Bone 1，未模拟手柄拖动
+typedPreview,Kitbash_Editor,FaceSelectionCommand,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/0,已执行,已入栈，模式和选中数 Face 1
+typedPreview,Kitbash_Editor,FaceSelectionCommand,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/1,已执行,已入栈，模式和选中数 Face 2
+typedPreview,Kitbash_Editor,ObjectSelectionCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/0,已执行,已入栈，模式和选中数 Object 1
+typedPreview,Kitbash_Editor,ObjectSelectionCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/1,已执行,已入栈，模式和选中数 Object 1
+typedPreview,Kitbash_Editor,ObjectSelectionModeCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/0,已执行,已入栈，模式和选中数 Object 0
+typedPreview,Kitbash_Editor,ObjectSelectionModeCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/1,已执行,已入栈，模式和选中数 Bone 0
+typedPreview,Kitbash_Editor,TransformVertexCommand,service/GameWorld.Core.Commands.Vertex.TransformVertexCommand/0,已执行,AE 撤销栈已记录单位变换，未拖动手柄
+typedPreview,Kitbash_Editor,VertexSelectionCommand,service/GameWorld.Core.Commands.Vertex.VertexSelectionCommand/0,已执行,已入栈，模式和选中数 Vertex 2
+typedPreview,Meta_Editor,ReloadFile,editor/reload,已执行,命令正常返回
+typedPreview,Meta_Editor,Drop,editor/reorder,已执行,已核对排序结果
+requiresInput,Meta_Editor,DeleteEntryCommand,service/Editors.AnimationMeta.MetaEditor.Commands.DeleteEntryCommand/0,已执行,命令正常返回
+requiresInput,Meta_Editor,NewEntryCommand,service/Editors.AnimationMeta.MetaEditor.Commands.NewEntryCommand/0,已提交窗口,NewMetaDataEntryWindow，提交后核对列表项数
+typedPreview,Meta_Editor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,Meta_Editor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,MountTool_Editor,Drop,editor/reorder,已执行,已核对排序结果
+typedPreview,MountTool_Editor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,MountTool_Editor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,MountTool_Editor,BoneSelectionCommand,service/GameWorld.Core.Commands.Bone.BoneSelectionCommand/0,已执行,已入栈，模式和选中数 Bone 1
+requiresInput,MountTool_Editor,TransformBoneCommand,service/GameWorld.Core.Commands.Bone.TransformBoneCommand/0,已执行,已入栈，模式和选中数 Bone 1，未模拟手柄拖动
+typedPreview,MountTool_Editor,FaceSelectionCommand,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/0,已执行,已入栈，模式和选中数 Face 1
+typedPreview,MountTool_Editor,FaceSelectionCommand,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/1,已执行,已入栈，模式和选中数 Face 2
+requiresInput,MountTool_Editor,ObjectSelectionCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/0,已执行,已入栈，模式和选中数 Object 1
+requiresInput,MountTool_Editor,ObjectSelectionCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/1,已执行,已入栈，模式和选中数 Object 1
+typedPreview,MountTool_Editor,ObjectSelectionModeCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/0,已执行,已入栈，模式和选中数 Object 0
+requiresInput,MountTool_Editor,ObjectSelectionModeCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/1,已执行,已入栈，模式和选中数 Bone 0
+requiresInput,MountTool_Editor,TransformVertexCommand,service/GameWorld.Core.Commands.Vertex.TransformVertexCommand/0,已执行,AE 撤销栈已记录单位变换，未拖动手柄
+typedPreview,MountTool_Editor,VertexSelectionCommand,service/GameWorld.Core.Commands.Vertex.VertexSelectionCommand/0,已执行,已入栈，模式和选中数 Vertex 2
+typedPreview,MusicDat_Editor,ReloadFile,editor/reload,已执行,命令正常返回
+typedPreview,MusicDat_Editor,Drop,editor/reorder,已执行,已核对排序结果
+typedPreview,MusicDat_Editor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,MusicDat_Editor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,MusicProject_Editor,ReloadFile,editor/reload,已执行,命令正常返回
+typedPreview,MusicProject_Editor,Drop,editor/reorder,已执行,已核对排序结果
+typedPreview,MusicProject_Editor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,MusicProject_Editor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,SuperView_Editor,ReloadFile,editor/reload,已执行,命令正常返回
+typedPreview,SuperView_Editor,Drop,editor/reorder,已执行,已核对排序结果
+typedPreview,SuperView_Editor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,SuperView_Editor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,SuperView_Editor,BoneSelectionCommand,service/GameWorld.Core.Commands.Bone.BoneSelectionCommand/0,已执行,已入栈，模式和选中数 Bone 1
+requiresInput,SuperView_Editor,TransformBoneCommand,service/GameWorld.Core.Commands.Bone.TransformBoneCommand/0,已执行,已入栈，模式和选中数 Bone 1，未模拟手柄拖动
+typedPreview,SuperView_Editor,FaceSelectionCommand,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/0,已执行,已入栈，模式和选中数 Face 1
+typedPreview,SuperView_Editor,FaceSelectionCommand,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/1,已执行,已入栈，模式和选中数 Face 2
+requiresInput,SuperView_Editor,ObjectSelectionCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/0,已执行,已入栈，模式和选中数 Object 1
+requiresInput,SuperView_Editor,ObjectSelectionCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/1,已执行,已入栈，模式和选中数 Object 1
+typedPreview,SuperView_Editor,ObjectSelectionModeCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/0,已执行,已入栈，模式和选中数 Object 0
+requiresInput,SuperView_Editor,ObjectSelectionModeCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/1,已执行,已入栈，模式和选中数 Bone 0
+requiresInput,SuperView_Editor,TransformVertexCommand,service/GameWorld.Core.Commands.Vertex.TransformVertexCommand/0,已执行,AE 撤销栈已记录单位变换，未拖动手柄
+typedPreview,SuperView_Editor,VertexSelectionCommand,service/GameWorld.Core.Commands.Vertex.VertexSelectionCommand/0,已执行,已入栈，模式和选中数 Vertex 2
+typedPreview,Texture_Editor,ReloadFile,editor/reload,已执行,命令正常返回
+typedPreview,Texture_Editor,Drop,editor/reorder,已执行,已核对排序结果
+typedPreview,Texture_Editor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,Texture_Editor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,Vfx_Editor,ReloadFile,editor/reload,已执行,命令正常返回
+typedPreview,Vfx_Editor,Drop,editor/reorder,已执行,已核对排序结果
+typedPreview,Vfx_Editor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,Vfx_Editor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,Vfx_Editor,BoneSelectionCommand,service/GameWorld.Core.Commands.Bone.BoneSelectionCommand/0,已执行,已入栈，模式和选中数 Bone 1
+requiresInput,Vfx_Editor,TransformBoneCommand,service/GameWorld.Core.Commands.Bone.TransformBoneCommand/0,已执行,已入栈，模式和选中数 Bone 1，未模拟手柄拖动
+typedPreview,Vfx_Editor,FaceSelectionCommand,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/0,已执行,已入栈，模式和选中数 Face 1
+typedPreview,Vfx_Editor,FaceSelectionCommand,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/1,已执行,已入栈，模式和选中数 Face 2
+requiresInput,Vfx_Editor,ObjectSelectionCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/0,已执行,已入栈，模式和选中数 Object 1
+requiresInput,Vfx_Editor,ObjectSelectionCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/1,已执行,已入栈，模式和选中数 Object 1
+typedPreview,Vfx_Editor,ObjectSelectionModeCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/0,已执行,已入栈，模式和选中数 Object 0
+requiresInput,Vfx_Editor,ObjectSelectionModeCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/1,已执行,已入栈，模式和选中数 Bone 0
+requiresInput,Vfx_Editor,TransformVertexCommand,service/GameWorld.Core.Commands.Vertex.TransformVertexCommand/0,已执行,AE 撤销栈已记录单位变换，未拖动手柄
+typedPreview,Vfx_Editor,VertexSelectionCommand,service/GameWorld.Core.Commands.Vertex.VertexSelectionCommand/0,已执行,已入栈，模式和选中数 Vertex 2
+typedPreview,VisualSkeletonEditor,ReloadFile,editor/reload,已执行,命令正常返回
+typedPreview,VisualSkeletonEditor,Drop,editor/reorder,已执行,已核对排序结果
+typedPreview,VisualSkeletonEditor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,VisualSkeletonEditor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,VisualSkeletonEditor,BoneSelectionCommand,service/GameWorld.Core.Commands.Bone.BoneSelectionCommand/0,已执行,已入栈，模式和选中数 Bone 1
+requiresInput,VisualSkeletonEditor,TransformBoneCommand,service/GameWorld.Core.Commands.Bone.TransformBoneCommand/0,已执行,已入栈，模式和选中数 Bone 1，未模拟手柄拖动
+typedPreview,VisualSkeletonEditor,FaceSelectionCommand,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/0,已执行,已入栈，模式和选中数 Face 1
+typedPreview,VisualSkeletonEditor,FaceSelectionCommand,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/1,已执行,已入栈，模式和选中数 Face 2
+requiresInput,VisualSkeletonEditor,ObjectSelectionCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/0,已执行,已入栈，模式和选中数 Object 1
+requiresInput,VisualSkeletonEditor,ObjectSelectionCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/1,已执行,已入栈，模式和选中数 Object 1
+typedPreview,VisualSkeletonEditor,ObjectSelectionModeCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/0,已执行,已入栈，模式和选中数 Object 0
+requiresInput,VisualSkeletonEditor,ObjectSelectionModeCommand,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/1,已执行,已入栈，模式和选中数 Bone 0
+requiresInput,VisualSkeletonEditor,TransformVertexCommand,service/GameWorld.Core.Commands.Vertex.TransformVertexCommand/0,已执行,AE 撤销栈已记录单位变换，未拖动手柄
+typedPreview,VisualSkeletonEditor,VertexSelectionCommand,service/GameWorld.Core.Commands.Vertex.VertexSelectionCommand/0,已执行,已入栈，模式和选中数 Vertex 2
+typedPreview,XML_Anim_Editor,ReloadFile,editor/reload,已执行,命令正常返回
+typedPreview,XML_Anim_Editor,Drop,editor/reorder,已执行,已核对排序结果
+typedPreview,XML_Anim_Editor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,XML_Anim_Editor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,XML_CampaginBin_Edtior,ReloadFile,editor/reload,已执行,命令正常返回
+typedPreview,XML_CampaginBin_Edtior,Drop,editor/reorder,已执行,已核对排序结果
+typedPreview,XML_CampaginBin_Edtior,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,XML_CampaginBin_Edtior,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,XML_Editor,ReloadFile,editor/reload,已执行,命令正常返回
+typedPreview,XML_Editor,Drop,editor/reorder,已执行,已核对排序结果
+typedPreview,XML_Editor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,XML_Editor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,XML_InvBoneEditor,ReloadFile,editor/reload,已执行,命令正常返回
+typedPreview,XML_InvBoneEditor,Drop,editor/reorder,已执行,已核对排序结果
+typedPreview,XML_InvBoneEditor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,XML_InvBoneEditor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+typedPreview,XML_VariantMesh_Editor,ReloadFile,editor/reload,已执行,命令正常返回
+typedPreview,XML_VariantMesh_Editor,Drop,editor/reorder,已执行,已核对排序结果
+typedPreview,XML_VariantMesh_Editor,DisplayExportFileToolCommand,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,已打开窗口,ExportWindow
+typedPreview,XML_VariantMesh_Editor,DisplayImportFileToolCommand,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+新增 requiresInput,host,OpenSelectionList,selection/open,已打开窗口,全选和取消全选均回读结果
+新增 typedPreview,Kitbash_Editor,InspectSceneNode,scene/inspect,已执行,切换网格面板和主节点面板
+新增 typedPreview,Csc_Editor,ItemClickCommand,timeline/{timelineId}/click,已执行,传入当前时间轴项目执行选择命令

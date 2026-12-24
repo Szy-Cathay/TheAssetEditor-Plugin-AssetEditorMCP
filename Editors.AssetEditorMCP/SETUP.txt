@@ -20,6 +20,15 @@ AssetEditorMCP  |  Local MCP over stdio
    Up to four requests can connect at once. Editor calls run one at a time.
    On a timeout or write conflict, read the target again before retrying.
 4. Use ae_get_capabilities and ae_editor_capabilities before opening a tab.
+   To open a folder project use ae_open_project with the absolute local folder path
+   containing aeproject.json. No loaded pack or exchange copy is needed. Check the plan,
+   then repeat with confirm=true and expectedSha256 set to the returned planSha256.
+   ae_project_action handles creation, importing packs, recent files and project builds.
+   Full UI, write and exchange grants allow these operations outside the exchange folder.
+   ae_native_commands lists live menu, tree, editor and service commands. ae_native_call
+   dispatches a listed id. interactive=true allows dialogs and other native side effects,
+   including the clipboard, external applications and global settings. Grant full access
+   only to trusted clients. Dispatch does not establish that an operation completed.
    ae_open_editor creates a built-in Tools menu tab. ae_open_asset opens a file.
    Check ae_editor_state before ae_close_tab. Closing requires UI access, confirm=true
    and a tab created by this stdio session. For untracked editors check canCloseUntracked
@@ -67,7 +76,7 @@ AssetEditorMCP  |  Local MCP over stdio
     Check the plan before confirming. Verify the receipt after an interruption.
     Use ae_workflow_inspect for the whole project, then ae_workflow_build with
     its manifestSha256 and a fresh .pack name. A build needs exchange access.
-17. Version 2.4.0 targets AE 0.81.0. Use 990 seconds for the client tool timeout.
+17. Version 2.5.0 targets AE 0.81.0. Use 990 seconds for the client tool timeout.
     If no exchange folder was configured, ae_exchange_prepare can create a
     session directory after confirmation with write and exchange permissions.
     Output files remain after disconnect. Always use new names.
@@ -118,6 +127,13 @@ first. Use AssetEditor's plugin manager and restart AE. Remove unused client ent
 3. 重新连接后调用 ae_status 和 ae_list_packs。多开时在服务端环境变量
    ASSETEDITOR_MCP_PID 指定目标 AssetEditor 的进程编号。
 4. 先用 ae_get_capabilities 和 ae_editor_capabilities 查询可用入口。
+   打开已有文件夹工程时，给 ae_open_project 传入含 aeproject.json 的本机目录绝对路径。
+   先查看计划，再传 confirm=true 和 expectedSha256，后者填入返回的 planSha256。
+   ae_project_action 用于新建、导入、查看最近列表或构建工程。工程操作需要界面、写入
+   和交换目录权限，并可访问交换目录外的工程。文件夹工程的改动会立即写入磁盘。
+   用 ae_native_commands 查当前命令。传 query="@context" 获取可用对象。
+   用 ae_native_call 调用已列出的命令。interactive=true 可能打开窗口、启动外部程序、
+   操作剪贴板或修改设置。先核对目标和副作用，超时后查状态再决定是否重试。
    ae_open_editor 从内置工具菜单新建标签，ae_open_asset 用文件打开。
    先看 ae_editor_state 的 canClose。ae_close_tab 需要界面权限和 confirm=true，
    只关闭本会话创建的标签。未报告改动状态时需 canCloseUntracked 和写入权限，
@@ -159,7 +175,7 @@ first. Use AssetEditor's plugin manager and restart AE. Remove unused client ent
     用 ae_workflow_inspect 清点整个工程，再用完整清单和新文件名调用
     ae_workflow_build。构建需要写入和交换目录权限。
 
-17. 2.4.0 适配 AE 0.81.0，大型任务的客户端超时建议设为 990 秒。
+17. 2.5.0 适配 AE 0.81.0，大型任务的客户端超时建议设为 990 秒。
     未设置目录时，可在有写入和交换权限的会话中预检 ae_exchange_prepare，
     确认后创建临时交换目录。断开不会清理输出文件。
 18. 带蒙皮的 Blender 交换用 ae_gltf_export_rigged 和 ae_gltf_import_rigged。

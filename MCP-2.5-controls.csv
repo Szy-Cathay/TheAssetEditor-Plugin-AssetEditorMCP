@@ -1,0 +1,22 @@
+﻿模块,名称,入口,执行状态,实测观察或限制
+AssetEditor,CancelCommand,child/changes/CancelCommand,已执行,已取消隔离插件移除计划
+AssetEditor,ClearCommand,child/storage/{itemId}/ClearCommand,已执行,空测试目录清理回调已运行
+AssetEditor,OpenCommand,child/storage/{itemId}/OpenCommand,已发现，未启动外部程序,未打开系统目录
+AssetEditor,OpenFolderCommand,child/plugin/{itemId}/OpenFolderCommand,已发现，未启动外部程序,未启动资源管理器
+AssetEditor,OpenHelpPageCommand,child/plugin/{itemId}/OpenHelpPageCommand,已发现，未启动外部程序,未启动外部帮助程序
+AssetEditor,OpenRepoCommand,child/browser/OpenRepoCommand,已发现，未启动外部程序,传入市场条目生成计划，未启动浏览器
+AssetEditor,RefreshCommand,child/browser/RefreshCommand,已执行,刷新后回读 5 项
+AssetEditor,RemoveSelectedCommand,child/installed/RemoveSelectedCommand,已执行,隔离 Better UI 副本进入待移除列表
+AssetEditor,SkipVersionCommand,view/{modelId}/SkipVersionCommand,已执行,测试候选版本，个人设置禁写
+Kitbashing,AddFromSelectionCommand,child/wrap/AddFromSelectionCommand,已执行,源网格数变为 1
+Kitbashing,ClearSourceMeshesCommand,child/wrap/ClearSourceMeshesCommand,已执行,源网格数变为 0
+Kitbashing,CopyPivotToAllMeshesCommand,mesh/CopyPivotToAllMeshesCommand,已执行,几何面板执行返回，未逐个核对枢轴
+Kitbashing,CopyTexturesToOutputPack,mainNode/@CopyTexturesToOutputPack,已执行,临时包载入 4 个文件
+Kitbashing,ResetAttachmentPointListCommand,mainNode/ResetAttachmentPointListCommand,已执行,主节点执行返回，未逐个核对挂点
+Kitbashing,SetSelectionCommand,child/pin/SetSelectionCommand,已执行,回读顶点 0
+Shared,CancelImportCommand,view/{modelId}/CancelImportCommand,已执行,已启动导入，取消前后目标包均为 4 个文件
+Shared,CopyScaleToChildren,view/{modelId}/@CopyScaleToChildren,已执行,已选骨骼，未逐个验证子骨骼缩放
+Shared,ResetOffsetTransforms,view/{modelId}/@ResetOffsetTransforms,已执行,已选骨骼，命令返回
+SharedUI,DeselectAll,selection/DeselectAll,已执行,选中数为 0
+SharedUI,ItemClickCommand,timeline/{timelineId}/click,已执行,已执行带时间轴项目 ID 的点击命令
+SharedUI,SelectAll,selection/SelectAll,已执行,2 项均选中

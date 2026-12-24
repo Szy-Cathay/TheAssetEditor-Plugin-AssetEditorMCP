@@ -1,8 +1,10 @@
 # 技术手册
 
-当前版本为 2.4.0，宿主为 AE 0.81.0。参阅[2.4 本地 Git](MCP-2.4.md)、[逐项实测](MCP-2.4-validation.md)、[2.3 工具指南](MCP-2.3.md)、[2.2 工具](MCP-2.2.md)及[2.1 大工程工具](MCP-2.1.md)。
+正式版 2.5.0 适配 AE 0.81.0，提供 128 个 MCP 工具。[工程和原生命令调用](MCP-2.5.md) · [验证范围](MCP-2.5-validation.md)。下文按对应的已发布版本查阅。
 
-[正式包](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.4.0)下载后置于 `packages\release\2.4.0`。以下命令在仓库根目录运行。测试源码前先完成下方构建。
+相关版本参阅[2.4 本地 Git](MCP-2.4.md)、[逐项实测](MCP-2.4-validation.md)、[2.3 工具指南](MCP-2.3.md)、[2.2 工具](MCP-2.2.md)及[2.1 大工程工具](MCP-2.1.md)。
+
+[正式包](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.5.0)下载后置于 `packages\release\2.5.0`。以下命令在仓库根目录运行。测试源码前先完成下方构建。
 
 ## 本地 Git 接口复验
 
@@ -10,7 +12,7 @@
 
 ```powershell
 $env:AE_MCP_PEER_PLUGINS = (Resolve-Path .\.local\v240\peer).Path
-$env:AE_MCP_TEST_ARCHIVE = (Resolve-Path .\packages\release\2.4.0\asset-editor-mcp-2.4.0.zip).Path
+$env:AE_MCP_TEST_ARCHIVE = (Resolve-Path .\packages\release\2.5.0\asset-editor-mcp-2.5.0.zip).Path
 dotnet test Test.AssetEditorMCP -c Release --filter FullyQualifiedName~NativeGitProjectScopeAndDraft
 Remove-Item Env:AE_MCP_PEER_PLUGINS, Env:AE_MCP_TEST_ARCHIVE
 ```
@@ -39,7 +41,7 @@ pwsh -File .\scripts\Start-AssetEditorMCP.ps1 -CheckOnly
 
 ```powershell
 pwsh -File .\scripts\Pack-Test.ps1 -CheckOnly
-pwsh -File .\scripts\Test-PluginArchive.ps1 -Archive .\packages\release\2.4.0\asset-editor-mcp-2.4.0.zip -ExpectedVersion 2.4.0 -ExpectedAssetEditorVersion 0.81.0
+pwsh -File .\scripts\Test-PluginArchive.ps1 -Archive .\packages\release\2.5.0\asset-editor-mcp-2.5.0.zip -ExpectedVersion 2.5.0 -ExpectedAssetEditorVersion 0.81.0
 ```
 
 ## 客户端与安装回归
@@ -57,7 +59,7 @@ pwsh -File .\scripts\Test-PluginArchive.ps1 -Archive .\packages\release\2.4.0\as
 - [其他 SDK 联调](scripts/Test-McpClients.ps1) 使用 uv、Python 3.12、Node.js 和 npm，在 `.local` 中安装固定版本的 Python 与 TypeScript MCP SDK。仅测试需要这些工具。两个客户端各自启动独立服务进程，通过同一个测试宿主核对握手、工具描述、错误、UTF-8 读写和 PNG 哈希。以下命令在已构建的源码目录中运行。设置页截图使用单独的 WPF 测试进程。两项测试均无需桌面键鼠。
 
 ```powershell
-$zip = (Resolve-Path .\packages\release\2.4.0\asset-editor-mcp-2.4.0.zip).Path
+$zip = (Resolve-Path .\packages\release\2.5.0\asset-editor-mcp-2.5.0.zip).Path
 pwsh -File .\scripts\Test-McpClients.ps1 -PluginArchive $zip
 $oldArchive = $env:AE_MCP_TEST_ARCHIVE
 try {

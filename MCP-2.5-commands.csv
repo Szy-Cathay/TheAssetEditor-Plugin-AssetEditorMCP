@@ -1,0 +1,628 @@
+﻿来源,模块,源码标识,分类,可调用入口或限制
+AE,AnimationFragmentEditor,CopyFullPathActionCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationPack_Editor · panel/CopyFullPathActionCommand。按当前上下文刷新参数和 ID
+AE,AnimationFragmentEditor,CreateEmptyWarhammer3AnimSetFileActionCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationPack_Editor · panel/CreateEmptyWarhammer3AnimSetFileActionCommand。按当前上下文刷新参数和 ID
+AE,AnimationFragmentEditor,CreateEmptyWarhammer3AnimSetFileCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationBatchExporter_Editor · service/Editors.AnimationFragmentEditor.AnimationPack.Commands.CreateEmptyWarhammer3AnimSetFileCommand/0。按当前上下文刷新参数和 ID
+AE,AnimationFragmentEditor,CreateExampleAnimationDbCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationBatchExporter_Editor · service/Editors.AnimationFragmentEditor.AnimationPack.Commands.CreateExampleAnimationDbCommand/0。按当前上下文刷新参数和 ID
+AE,AnimationFragmentEditor,ExportAnimationSlotCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationBatchExporter_Editor · service/Editors.AnimationFragmentEditor.AnimationPack.Commands.ExportAnimationSlotCommand/0。按当前上下文刷新参数和 ID
+AE,AnimationFragmentEditor,ExportAnimationSlotsWh2ActionCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationPack_Editor · panel/ExportAnimationSlotsWh2ActionCommand。按当前上下文刷新参数和 ID
+AE,AnimationFragmentEditor,ExportAnimationSlotsWh3ActionCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationPack_Editor · panel/ExportAnimationSlotsWh3ActionCommand。按当前上下文刷新参数和 ID
+AE,AnimationFragmentEditor,GenerateMetaJsonDataReportCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationBatchExporter_Editor · service/Editors.AnimationFragmentEditor.Reports.GenerateMetaJsonDataReportCommand/0。按当前上下文刷新参数和 ID
+AE,AnimationFragmentEditor,OpenActionCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationPack_Editor · panel/OpenActionCommand。按当前上下文刷新参数和 ID
+AE,AnimationFragmentEditor,Process,发现同名入口,ae_native_commands → ae_native_call · AnimationBatchExporter_Editor · panel/@Process。按当前上下文刷新参数和 ID
+AE,AnimationFragmentEditor,RedoCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationPack_Editor · panel/RedoCommand。按当前上下文刷新参数和 ID
+AE,AnimationFragmentEditor,RemoveActionCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationPack_Editor · panel/RemoveActionCommand。按当前上下文刷新参数和 ID
+AE,AnimationFragmentEditor,RemoveSelectedFileCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationBatchExporter_Editor · service/Editors.AnimationFragmentEditor.AnimationPack.Commands.RemoveSelectedFileCommand/0。按当前上下文刷新参数和 ID
+AE,AnimationFragmentEditor,RenameActionCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationPack_Editor · panel/RenameActionCommand。按当前上下文刷新参数和 ID
+AE,AnimationFragmentEditor,RenameSelectedFileCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationBatchExporter_Editor · service/Editors.AnimationFragmentEditor.AnimationPack.Commands.RenameSelectedFileCommand/0。按当前上下文刷新参数和 ID
+AE,AnimationFragmentEditor,SaveActionCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationPack_Editor · panel/SaveActionCommand。按当前上下文刷新参数和 ID
+AE,AnimationFragmentEditor,UndoCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationPack_Editor · panel/UndoCommand。按当前上下文刷新参数和 ID
+AE,AnimationReTarget,ClearRelativeBoneCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationRetarget_Editor · path /BoneManager · panel/ClearRelativeBoneCommand。按当前上下文刷新参数和 ID
+AE,AnimationReTarget,ResetSelectedBoneCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationRetarget_Editor · path /BoneManager · panel/ResetSelectedBoneCommand。按当前上下文刷新参数和 ID
+AE,AnimationReTarget,ShowBoneMappingWindowCommand,已实测窗口开关,ae_native_commands → ae_native_call · AnimationRetarget_Editor · path /BoneManager · panel/ShowBoneMappingWindowCommand。按当前上下文刷新参数和 ID
+AE,AnimationReTarget,ShowSaveSettingsCommand,已实测窗口开关,ae_native_commands → ae_native_call · AnimationRetarget_Editor · path /SaveManager · panel/ShowSaveSettingsCommand。按当前上下文刷新参数和 ID
+AE,AnimationReTarget,UpdateAnimationCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationRetarget_Editor · panel/UpdateAnimationCommand。按当前上下文刷新参数和 ID
+事件,AnimationReTarget,BatchButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AnimationReTarget,BrowseButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AnimationReTarget,CancelButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AnimationReTarget,CloseButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AnimationReTarget,OkButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AnimationReTarget,SaveButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,AssetEditor,BrowseCommand,发现同名入口,ae_native_commands → ae_native_call · host-SettingsWindow · view/{modelId}/BrowseCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,CancelCommand,已实测控件,ae_native_call · child/changes/CancelCommand。已取消隔离插件移除计划
+AE,AssetEditor,ClearAssetEditorFolderCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/ClearAssetEditorFolderCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,ClearCommand,已实测控件,ae_native_call · child/storage/{itemId}/ClearCommand。空测试目录清理回调已运行
+AE,AssetEditor,ClearConsoleCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/ClearConsoleCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,ClearRecentPackFilesCommand,已实测功能,ae_project_action · clearRecent
+AE,AssetEditor,CloseAllToolsCommand,已实测功能,ae_native_call · main/CloseAllToolsCommand · parameter = {tabId}
+AE,AssetEditor,CloseOtherToolsCommand,已实测功能,ae_native_call · main/CloseOtherToolsCommand · parameter = {tabId}
+AE,AssetEditor,CloseToolCommand,已实测功能,ae_native_call · main/CloseToolCommand · parameter = {tabId}
+AE,AssetEditor,CloseToolsToLeftCommand,已实测功能,ae_native_call · main/CloseToolsToLeftCommand · parameter = {tabId}
+AE,AssetEditor,CloseToolsToRightCommand,已实测功能,ae_native_call · main/CloseToolsToRightCommand · parameter = {tabId}
+AE,AssetEditor,CloseWindowActionCommand,发现同名入口,ae_native_commands → ae_native_call · host-AudioProjectConverterWindow · view/{modelId}/CloseWindowActionCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,ClosingCommand,发现同名入口,ae_native_commands → ae_native_call · host · main/ClosingCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,Command,通用绑定名称,通用绑定或框架标识，缺少独立业务语义
+AE,AssetEditor,CreateNewPackCommand,已实测功能,ae_create_pack
+AE,AssetEditor,CreateNewProjectCommand,已实测功能,ae_project_action · create
+AE,AssetEditor,DownloadRmeCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/DownloadRmeCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,ImportPackAsAsProjectCommand,已实测功能,ae_project_action · importPack
+AE,AssetEditor,ImportPackAsProjectCommand,已实测功能,ae_project_action · importPack
+AE,AssetEditor,ImportReferencePackCommand,已实测功能,ae_project_action · reference
+AE,AssetEditor,InstallCommand,另有专用工具,ae_plugin_market · install。仅对应业务操作，未验证原控件
+AE,AssetEditor,InstallFromFileCommand,另有专用工具,ae_plugin_market · installZip。仅对应业务操作，未验证原控件
+AE,AssetEditor,OpenAboutCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/OpenAboutCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenAboutWindowCommand,已实测窗口开关,ae_native_commands → ae_native_call · host · service/AssetEditor.UiCommands.OpenAboutWindowCommand/0。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenAnimatedPropTutorialCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/OpenAnimatedPropTutorialCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenAnimationBasicsTutorialCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/OpenAnimationBasicsTutorialCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenApplicationFolderCommand,发现同名入口,ae_native_commands → ae_native_call · host-SettingsWindow · view/{modelId}/OpenApplicationFolderCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenAssetEdBasic0TutorialCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/OpenAssetEdBasic0TutorialCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenAssetEdBasic1TutorialCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/OpenAssetEdBasic1TutorialCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenAssetEditorFolderCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/OpenAssetEditorFolderCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenCommand,已接入外部入口,ae_native_call · child/storage/{itemId}/OpenCommand。未打开系统目录
+AE,AssetEditor,OpenDiscordCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/OpenDiscordCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenEditorCommand,另有专用工具,ae_open_editor · editorId。仅对应业务操作，未验证原控件
+AE,AssetEditor,OpenFolderCommand,已接入外部入口,ae_native_call · child/plugin/{itemId}/OpenFolderCommand。未启动资源管理器
+AE,AssetEditor,OpenGamePackCommand,已实测功能,ae_project_action · openGame
+AE,AssetEditor,OpenGamePacksCommand,已实测功能,ae_project_action · openGame
+AE,AssetEditor,OpenHelpCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/OpenHelpCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenHelpPageCommand,已接入外部入口,ae_native_call · child/plugin/{itemId}/OpenHelpPageCommand。未启动外部帮助程序
+AE,AssetEditor,OpenKostalynTutorialCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/OpenKostalynTutorialCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenLicenseCommand,发现同名入口,ae_native_commands → ae_native_call · host-AboutWindow · view/{modelId}/OpenLicenseCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenModdingWikiCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/OpenModdingWikiCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenPackForEditingCommand,已实测功能,ae_project_action · openPack
+AE,AssetEditor,OpenPatreonCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/OpenPatreonCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenProjectCommand,已实测功能,ae_open_project · path
+AE,AssetEditor,OpenProjectFolderCommand,已实测功能,ae_open_project · path
+AE,AssetEditor,OpenRecolouringModelsTutorialCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/OpenRecolouringModelsTutorialCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenRepoCommand,已接入外部入口,ae_native_call · child/browser/OpenRepoCommand。传入市场条目生成计划，未启动浏览器
+AE,AssetEditor,OpenRepositoryCommand,发现同名入口,ae_native_commands → ae_native_call · host-AboutWindow · view/{modelId}/OpenRepositoryCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenSettingsDialogCommand,已实测窗口开关,ae_native_commands → ae_native_call · host · service/AssetEditor.UiCommands.OpenSettingsDialogCommand/0。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenSettingsWindowCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/OpenSettingsWindowCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenSkragTutorialCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/OpenSkragTutorialCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenThirdPartyNoticesCommand,发现同名入口,ae_native_commands → ae_native_call · host-AboutWindow · view/{modelId}/OpenThirdPartyNoticesCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenTzarGuardTutorialCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/OpenTzarGuardTutorialCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenUpdaterWindowCommand,发现同名入口,ae_native_commands → ae_native_call · host · service/AssetEditor.UiCommands.OpenUpdaterWindowCommand/0。按当前上下文刷新参数和 ID
+AE,AssetEditor,OpenWebpageCommand,固定外链,ae_native_commands 搜索 MenuBar/Open…TutorialCommand。仅使用 AE 已定义的目标，未跳转外部程序
+AE,AssetEditor,PrintScopeCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/PrintScopeCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,PrintScopesCommand,发现同名入口,ae_native_commands → ae_native_call · host · service/AssetEditor.UiCommands.PrintScopesCommand/0。按当前上下文刷新参数和 ID
+AE,AssetEditor,PrintTrackedGraphicsResourcesCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/PrintTrackedGraphicsResourcesCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,RefreshCommand,已实测控件,ae_native_call · child/browser/RefreshCommand。刷新后回读 5 项
+AE,AssetEditor,RemoveCommand,另有专用工具,ae_plugin_market · remove。仅对应业务操作，未验证原控件
+AE,AssetEditor,RemoveSelectedCommand,已实测控件,ae_native_call · child/installed/RemoveSelectedCommand。隔离 Better UI 副本进入待移除列表
+AE,AssetEditor,SaveActivePackCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/SaveActivePackCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,SaveCommand,发现同名入口,ae_native_commands → ae_native_call · host-SettingsWindow · view/{modelId}/SaveCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,SkipVersionCommand,已实测控件,ae_native_call · view/{modelId}/SkipVersionCommand。测试候选版本，个人设置禁写
+AE,AssetEditor,Source,通用绑定名称,通用绑定或框架标识，缺少独立业务语义
+AE,AssetEditor,TogglePackFileExplorerCommand,发现同名入口,ae_native_commands → ae_native_call · host · main/TogglePackFileExplorerCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,TouchedFileRecorderExtractCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/TouchedFileRecorderExtractCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,TouchedFileRecorderPrintCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/TouchedFileRecorderPrintCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,TouchedFileRecorderStartCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/TouchedFileRecorderStartCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,TouchedFileRecorderStopCommand,发现同名入口,ae_native_commands → ae_native_call · host · MenuBar/TouchedFileRecorderStopCommand。按当前上下文刷新参数和 ID
+AE,AssetEditor,UpdateCommand,另有专用工具,ae_plugin_market · update。仅对应业务操作，未验证原控件
+事件,AssetEditor,AutoMinimize_Event,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AssetEditor,Button_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AssetEditor,CloseWindow_Event,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AssetEditor,ExitMenuItem_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AssetEditor,Help_Event,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AssetEditor,Minimize_Event,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AssetEditor,OnCloseButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AssetEditor,OnMaximizeRestoreButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AssetEditor,OnMinimizeButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AssetEditor,Reset_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,Audio,ExportCAVp8AsIvfCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/19/ExportCAVp8AsIvfCommand。按当前上下文刷新参数和 ID
+AE,Audio,ExportCAVp8AsWebMCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/18/ExportCAVp8AsWebMCommand。按当前上下文刷新参数和 ID
+AE,Audio,GenerateDialogueEventAndEventNamePrinterReportCommand,发现同名入口,ae_native_commands → ae_native_call · host · menu/Reports/2/MenuBar.Reports.DialogueEventNames。按当前上下文刷新参数和 ID
+AE,Audio,GenerateDialogueEventInfoPrinterReportCommand,发现同名入口,ae_native_commands → ae_native_call · host · menu/Reports/1/MenuBar.Reports.DialogueEventsStateGroups。按当前上下文刷新参数和 ID
+AE,Audio,PauseCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · view/{modelId}/PauseCommand。按当前上下文刷新参数和 ID
+AE,Audio,PlayCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · view/{modelId}/PlayCommand。按当前上下文刷新参数和 ID
+AE,Audio,PlayPauseCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · view/{modelId}/PlayPauseCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,AddActionEventCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · audio/ActionEventType/Add。按当前上下文刷新参数和 ID
+AE,AudioEditor,AddDialogueEventByPasteCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · audio/DialogueEvent/AddByPaste。按当前上下文刷新参数和 ID
+AE,AudioEditor,AddDialogueEventCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · audio/DialogueEvent/Add。按当前上下文刷新参数和 ID
+AE,AudioEditor,AddRowsToViewerCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · service/Editors.Audio.AudioEditor.Commands.AudioProjectEditor.AddRowsToViewerCommand/0。按当前上下文刷新参数和 ID
+AE,AudioEditor,AddStateCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · audio/StateGroup/Add。按当前上下文刷新参数和 ID
+AE,AudioEditor,AddToAudioFilesCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · view/{modelId}/AddToAudioFilesCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,ClearTextCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · view/{modelId}/ClearTextCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,CloseWindowActionCommand,发现同名入口,ae_native_commands → ae_native_call · host-AudioProjectConverterWindow · view/{modelId}/CloseWindowActionCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,CollapseOrExpandTreeCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · view/{modelId}/CollapseOrExpandTreeCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,CompileAudioProjectCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · panel/CompileAudioProjectCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,CopyRowsCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · view/{modelId}/CopyRowsCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,Create,工厂方法,IAudioProjectMutationUICommandFactory.Create 由 ae_native_call 的 audio/ 路由调用，需传入活动音频行
+AE,AudioEditor,CreateAudioProjectCommand,发现同名入口,ae_native_commands → ae_native_call · host-NewAudioProjectWindow · view/{modelId}/CreateAudioProjectCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,EditRowCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · view/{modelId}/EditRowCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,EditViewerRowsCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · service/Editors.Audio.AudioEditor.Commands.AudioProjectViewer.EditViewerRowsCommand/0。按当前上下文刷新参数和 ID
+AE,AudioEditor,GenerateMergedDialogueEventSoundBankCommand,发现同名入口,ae_native_commands → ae_native_call · host-DialogueEventMergerWindow · view/{modelId}/GenerateMergedDialogueEventSoundBankCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,ImportWavFilesCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · view/{modelId}/ImportWavFilesCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,LoadAudioProjectCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · panel/LoadAudioProjectCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,MergeAudioProjectsCommand,发现同名入口,ae_native_commands → ae_native_call · host-AudioProjectMergerWindow · view/{modelId}/MergeAudioProjectsCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,NewAudioProjectCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · panel/NewAudioProjectCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,OpenAudioProjectConverterCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · panel/OpenAudioProjectConverterCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,OpenAudioProjectConverterWindowCommand,已实测窗口开关,ae_native_commands → ae_native_call · Audio_Editor · service/Editors.Audio.AudioEditor.Commands.Dialogs.OpenAudioProjectConverterWindowCommand/0。按当前上下文刷新参数和 ID
+AE,AudioEditor,OpenAudioProjectMergerCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · panel/OpenAudioProjectMergerCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,OpenAudioProjectMergerWindowCommand,已实测窗口开关,ae_native_commands → ae_native_call · Audio_Editor · service/Editors.Audio.AudioEditor.Commands.Dialogs.OpenAudioProjectMergerWindowCommand/0。按当前上下文刷新参数和 ID
+AE,AudioEditor,OpenDialogueEventMergerCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · panel/OpenDialogueEventMergerCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,OpenDialogueEventMergerWindowCommand,已实测窗口开关,ae_native_commands → ae_native_call · Audio_Editor · service/Editors.Audio.AudioEditor.Commands.Dialogs.OpenDialogueEventMergerWindowCommand/0。按当前上下文刷新参数和 ID
+AE,AudioEditor,OpenMovieFileSelectionWindowCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · service/Editors.Audio.AudioEditor.Commands.Dialogs.OpenMovieFileSelectionWindowCommand/0。按当前上下文刷新参数和 ID
+AE,AudioEditor,OpenNewAudioProjectWindowCommand,已实测窗口开关,ae_native_commands → ae_native_call · Audio_Editor · service/Editors.Audio.AudioEditor.Commands.Dialogs.OpenNewAudioProjectWindowCommand/0。按当前上下文刷新参数和 ID
+AE,AudioEditor,PasteRowsCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · view/{modelId}/PasteRowsCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,PasteViewerRowsCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · service/Editors.Audio.AudioEditor.Commands.AudioProjectViewer.PasteViewerRowsCommand/0。按当前上下文刷新参数和 ID
+AE,AudioEditor,PlayWavCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · view/{modelId}/PlayWavCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,ProcessAudioProjectConversionCommand,发现同名入口,ae_native_commands → ae_native_call · host-AudioProjectConverterWindow · view/{modelId}/ProcessAudioProjectConversionCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,RedoCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · panel/RedoCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,RefreshSourceIdsCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · panel/RefreshSourceIdsCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,RemoveActionEventCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · audio/ActionEventType/Remove。按当前上下文刷新参数和 ID
+AE,AudioEditor,RemoveDialogueEventCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · audio/DialogueEvent/Remove。按当前上下文刷新参数和 ID
+AE,AudioEditor,RemoveRowCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · view/{modelId}/RemoveRowCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,RemoveSelectedAudioFilesCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · view/{modelId}/RemoveSelectedAudioFilesCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,RemoveStateCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · audio/StateGroup/Remove。按当前上下文刷新参数和 ID
+AE,AudioEditor,RemoveViewerRowsCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · service/Editors.Audio.AudioEditor.Commands.AudioProjectViewer.RemoveViewerRowsCommand/0。按当前上下文刷新参数和 ID
+AE,AudioEditor,ResetFiltersCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · view/{modelId}/ResetFiltersCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,ResetSearchQueryCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · view/{modelId}/ResetSearchQueryCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,ResetSettingsCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · view/{modelId}/ResetSettingsCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,SaveAudioProjectCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · panel/SaveAudioProjectCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,SetAudioFilesCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · service/Editors.Audio.AudioEditor.Commands.AudioFilesExplorer.SetAudioFilesCommand/0。按当前上下文刷新参数和 ID
+AE,AudioEditor,SetBaseAudioProjectPathCommand,发现同名入口,ae_native_commands → ae_native_call · host-AudioProjectMergerWindow · view/{modelId}/SetBaseAudioProjectPathCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,SetBnksDirectoryPathCommand,发现同名入口,ae_native_commands → ae_native_call · host-AudioProjectConverterWindow · view/{modelId}/SetBnksDirectoryPathCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,SetMergingAudioProjectPathCommand,发现同名入口,ae_native_commands → ae_native_call · host-AudioProjectMergerWindow · view/{modelId}/SetMergingAudioProjectPathCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,SetNewFileLocationCommand,发现同名入口,ae_native_commands → ae_native_call · host-NewAudioProjectWindow · view/{modelId}/SetNewFileLocationCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,SetOutputDirectoryPathCommand,发现同名入口,ae_native_commands → ae_native_call · host-AudioProjectConverterWindow · view/{modelId}/SetOutputDirectoryPathCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,SetRecommendedVOSettingsCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · view/{modelId}/SetRecommendedVOSettingsCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,SetSoundbanksInfoXmlPathCommand,发现同名入口,ae_native_commands → ae_native_call · host-AudioProjectConverterWindow · view/{modelId}/SetSoundbanksInfoXmlPathCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,SetWemsDirectoryPathCommand,发现同名入口,ae_native_commands → ae_native_call · host-AudioProjectConverterWindow · view/{modelId}/SetWemsDirectoryPathCommand。按当前上下文刷新参数和 ID
+AE,AudioEditor,UndoCommand,发现同名入口,ae_native_commands → ae_native_call · Audio_Editor · panel/UndoCommand。按当前上下文刷新参数和 ID
+事件,AudioEditor,ClearButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AudioEditor,OnAudioFilesListViewMouseDoubleClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AudioEditor,OnAudioFilesListViewSelectionChanged,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AudioEditor,OnClearButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AudioEditor,OnDataGridSelectionChanged,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AudioEditor,OnListViewDrop,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AudioEditor,OnMouseDoubleClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,AudioEditor,OnWatermarkComboBoxSelectionChanged,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,AudioExplorer,ExportSelectedAsWavCommand,发现同名入口,ae_native_commands → ae_native_call · AudioExplorer_Editor · panel/ExportSelectedAsWavCommand。按当前上下文刷新参数和 ID
+AE,AudioExplorer,ExportSelectedAsWemCommand,发现同名入口,ae_native_commands → ae_native_call · AudioExplorer_Editor · panel/ExportSelectedAsWemCommand。按当前上下文刷新参数和 ID
+AE,AudioExplorer,LoadAudioRepositoryForSelectedLanguagesCommand,发现同名入口,ae_native_commands → ae_native_call · AudioExplorer_Editor · panel/LoadAudioRepositoryForSelectedLanguagesCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,AddCscCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/AddCscCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,AddDecalCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/AddDecalCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,AddLightProbeCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/AddLightProbeCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,AddPointLightCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/AddPointLightCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,AddPolyMeshCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/AddPolyMeshCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,AddPropCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/AddPropCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,AddSoundCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/AddSoundCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,AddSpotLightCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/AddSpotLightCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,AddTerrainHoleCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/AddTerrainHoleCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,AddVfxCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/AddVfxCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,DeleteSelectedCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/DeleteSelectedCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,ExportBmdAsTerryProjectCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/20/ExportBmdAsTerryProjectCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,ExportCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/ExportCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,GizmoOffCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/GizmoOffCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,GizmoRotateCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/GizmoRotateCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,GizmoScaleCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/GizmoScaleCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,GizmoTranslateCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/GizmoTranslateCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,NavigateToReferencedFileCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/NavigateToReferencedFileCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,NewCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/NewCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,OpenCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/OpenCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,RedoCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/RedoCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,RefreshCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/RefreshCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,SaveCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/SaveCommand。按当前上下文刷新参数和 ID
+AE,BmdEditor,UndoCommand,发现同名入口,ae_native_commands → ae_native_call · BMD_Editor · panel/UndoCommand。按当前上下文刷新参数和 ID
+事件,BmdEditor,AuxField_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,BmdEditor,AuxField_SelectionChanged,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,CampaignAnimationSetEditor,AddActionCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/AddActionCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,AddDockCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/AddDockCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,AddIdleCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/AddIdleCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,AddLocomotionCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/AddLocomotionCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,AddPersistentMetaDataCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/AddPersistentMetaDataCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,AddPortholeCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/AddPortholeCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,AddPoseCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/AddPoseCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,AddSelectionCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/AddSelectionCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,AddStatusCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · panel/AddStatusCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,AddTransitionCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/AddTransitionCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,AddUnknownCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/AddUnknownCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,FreezeAnimRootInAnimationCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · panel/FreezeAnimRootInAnimationCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,FreezeRootBoneCommand,已实测功能,ae_native_call · campaign/freeze
+AE,CampaignAnimationSetEditor,GenerateFromBattleSetCommand,已实测功能,ae_native_call · campaign/generate
+AE,CampaignAnimationSetEditor,OpenCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · panel/OpenCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,RedoCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · panel/RedoCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,RemoveActionCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/RemoveActionCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,RemoveDockCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/RemoveDockCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,RemoveIdleCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/RemoveIdleCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,RemoveLocomotionCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/RemoveLocomotionCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,RemovePersistentMetaDataCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/RemovePersistentMetaDataCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,RemovePortholeCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/RemovePortholeCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,RemovePoseCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/RemovePoseCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,RemoveSelectionCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/RemoveSelectionCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,RemoveStatusCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · panel/RemoveStatusCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,RemoveTransitionCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/RemoveTransitionCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,RemoveUnknownCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · path /Statuses/0 · panel/RemoveUnknownCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,SaveAsClickedCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · panel/SaveAsClickedCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,SaveClickedCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · panel/SaveClickedCommand。按当前上下文刷新参数和 ID
+AE,CampaignAnimationSetEditor,UndoCommand,发现同名入口,ae_native_commands → ae_native_call · XML_CampaginBin_Edtior · panel/UndoCommand。按当前上下文刷新参数和 ID
+事件,CampaignAnimationSetEditor,FileListBox_MouseDoubleClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,CampaignAnimationSetEditor,FragmentListBox_MouseDoubleClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,CampaignAnimationSetEditor,Ok_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,CscEditor,AddAnimationCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/AddAnimationCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,AddCameraCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/AddCameraCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,AddCompositeSceneCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/AddCompositeSceneCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,AddLocatorCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/AddLocatorCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,AddModelCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/AddModelCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,AddPointLightCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/AddPointLightCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,AddPrefabCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/AddPrefabCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,AddSfxCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/AddSfxCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,AddSpotLightCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/AddSpotLightCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,AddVariantModelCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/AddVariantModelCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,AddVfxCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/AddVfxCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,DeleteSelectedCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/DeleteSelectedCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,DetachSelectedCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/DetachSelectedCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,ElementTimelineClickCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/ElementTimelineClickCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,FocusSelectedCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/FocusSelectedCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,GizmoOffCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/GizmoOffCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,GizmoRotateCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/GizmoRotateCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,GizmoScaleCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/GizmoScaleCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,GizmoTranslateCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/GizmoTranslateCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,LookThroughCameraCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/LookThroughCameraCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,NewCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/NewCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,OpenCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/OpenCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,PlayPauseCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/PlayPauseCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,RedoCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/RedoCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,ResetViewCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/ResetViewCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,SaveCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/SaveCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,StopCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/StopCommand。按当前上下文刷新参数和 ID
+AE,CscEditor,UndoCommand,发现同名入口,ae_native_commands → ae_native_call · Csc_Editor · panel/UndoCommand。按当前上下文刷新参数和 ID
+事件,CscEditor,ComponentTree_Drop,界面事件,ae_editor_control /@Reparent
+事件,CscEditor,CurveVisibility_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,CscEditor,Redo_Click,界面事件,ae_editor_control /RedoCommand
+事件,CscEditor,Undo_Click,界面事件,ae_editor_control /UndoCommand
+AE,GameWorld,BoneSelectionCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · service/GameWorld.Core.Commands.Bone.BoneSelectionCommand/0。按当前上下文刷新参数和 ID
+AE,GameWorld,FaceSelectionCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · service/GameWorld.Core.Commands.Face.FaceSelectionCommand/0。按当前上下文刷新参数和 ID
+AE,GameWorld,ObjectSelectionCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/0。按当前上下文刷新参数和 ID
+AE,GameWorld,ObjectSelectionModeCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/0。按当前上下文刷新参数和 ID
+AE,GameWorld,TransformBoneCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · service/GameWorld.Core.Commands.Bone.TransformBoneCommand/0。按当前上下文刷新参数和 ID
+AE,GameWorld,TransformVertexCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · service/GameWorld.Core.Commands.Vertex.TransformVertexCommand/0。按当前上下文刷新参数和 ID
+AE,GameWorld,VertexSelectionCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · service/GameWorld.Core.Commands.Vertex.VertexSelectionCommand/0。按当前上下文刷新参数和 ID
+AE,ImportExport,SelectAllAnimationsCommand,发现同名入口,ae_native_commands → ae_native_call · host-ExportWindow · view/{modelId}/SelectAllAnimationsCommand。按当前上下文刷新参数和 ID
+AE,ImportExport,SelectNoneAnimationsCommand,发现同名入口,ae_native_commands → ae_native_call · host-ExportWindow · view/{modelId}/SelectNoneAnimationsCommand。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,ApplyDuration,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@ApplyDuration。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,ApplyInterpolationOnCurrentFrame,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@ApplyInterpolationOnCurrentFrame。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,CopyCurrentPose,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@CopyCurrentPose。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,CopyPoseInRangeToClipboard,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@CopyPoseInRangeToClipboard。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,DeleteFrameBoneCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · service/Editors.KeyframeEditor.Commands.DeleteFrameBoneCommand/0。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,DuplicateFrame,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@DuplicateFrame。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,DuplicateFrameBoneCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · service/Editors.KeyframeEditor.Commands.DuplicateFrameBoneCommand/0。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,EnterMoveMode,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@EnterMoveMode。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,EnterRotateMode,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@EnterRotateMode。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,EnterSelectMode,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@EnterSelectMode。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,InterpolateFramesBoneCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · service/Editors.KeyframeEditor.Commands.InterpolateFramesBoneCommand/0。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,InterpolateFramesSelectedBonesBoneCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · service/Editors.KeyframeEditor.Commands.InterpolateFramesSelectedBonesBoneCommand/0。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,PasteIntoCurrentFrame,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@PasteIntoCurrentFrame。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,PasteIntoInRangeSelectedCurrentNodeFromClipboard,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@PasteIntoInRangeSelectedCurrentNodeFromClipboard。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,PasteIntoSelectedBonesInRangeTransformFromClipboardBoneCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · service/Editors.KeyframeEditor.Commands.PasteIntoSelectedBonesInRangeTransformFromClipboardBoneCommand/0。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,PasteIntoSelectedBonesTransformBoneCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · service/Editors.KeyframeEditor.Commands.PasteIntoSelectedBonesTransformBoneCommand/0。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,PasteIntoSelectedBonesTransformFromClipboardBoneCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · service/Editors.KeyframeEditor.Commands.PasteIntoSelectedBonesTransformFromClipboardBoneCommand/0。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,PasteIntoSelectedCurrentNode,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@PasteIntoSelectedCurrentNode。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,PastePoseInRangeFromClipboard,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@PastePoseInRangeFromClipboard。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,PastePreviousEditedNodesIntoCurrentPose,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@PastePreviousEditedNodesIntoCurrentPose。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,PasteWholeInRangeTransformFromClipboardBoneCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · service/Editors.KeyframeEditor.Commands.PasteWholeInRangeTransformFromClipboardBoneCommand/0。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,PasteWholeTransformBoneCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · service/Editors.KeyframeEditor.Commands.PasteWholeTransformBoneCommand/0。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,PasteWholeTransformFromClipboardBoneCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · service/Editors.KeyframeEditor.Commands.PasteWholeTransformFromClipboardBoneCommand/0。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,RemoveFrame,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@RemoveFrame。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,ResetDuration,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@ResetDuration。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,ResetInterpolationSlider,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@ResetInterpolationSlider。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,ResetPose,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@ResetPose。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,ResetTransformBoneCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · service/Editors.KeyframeEditor.Commands.ResetTransformBoneCommand/0。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,Save,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@Save。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,SaveAs,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@SaveAs。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,SelectFrameAInterpolation,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@SelectFrameAInterpolation。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,SelectFrameBInterpolation,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@SelectFrameBInterpolation。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,SelectPreviousBones,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@SelectPreviousBones。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,SetFrameLengthFromClipboard,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@SetFrameLengthFromClipboard。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,SetFrameLengthMax,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@SetFrameLengthMax。按当前上下文刷新参数和 ID
+AE,KeyframeEditor,UndoPose,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/@UndoPose。按当前上下文刷新参数和 ID
+事件,KeyframeEditor,FrameNrCantBeEmpty,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,Kitbashing,AddFromSelectionCommand,已实测控件,ae_native_call · child/wrap/AddFromSelectionCommand。源网格数变为 1
+AE,Kitbashing,AddObjectsToGroupCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.Commands.AddObjectsToGroupCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,AddSelectionToAffectMeshCollectionCommand,发现同名入口,ae_native_commands → ae_native_call · host-PinToolWindow · view/{modelId}/AddSelectionToAffectMeshCollectionCommand。按当前上下文刷新参数和 ID
+AE,Kitbashing,ApplyCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · path /MenuBar/TransformTool · panel/ApplyCommand。按当前上下文刷新参数和 ID
+AE,Kitbashing,AssignMaterialFromOtherMeshCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.Commands.AssignMaterialFromOtherMeshCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,AssignMaterialFromOtherMeshUiCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.AssignMaterialFromOtherMeshUiCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,BaseImportReferenceCommand,抽象基类,基类不能单独实例化。已发现的具体命令见 ae_native_commands · ImportGeneralReferenceCommand、ImportKarlHammerReferenceCommand
+AE,Kitbashing,BrowseForReferenceCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.BrowseForReferenceCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,ClearAffectedMeshCollectionCommand,发现同名入口,ae_native_commands → ae_native_call · host-PinToolWindow · view/{modelId}/ClearAffectedMeshCollectionCommand。按当前上下文刷新参数和 ID
+AE,Kitbashing,ClearSourceMeshesCommand,已实测控件,ae_native_call · child/wrap/ClearSourceMeshesCommand。源网格数变为 0
+AE,Kitbashing,CombineMeshCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.Commands.CombineMeshCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,Command,通用绑定名称,通用命令名，无独立参数契约
+AE,Kitbashing,ConstructBoxUiCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.ConstructBoxUiCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,ConstructPlaneUiCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.ConstructPlaneUiCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,ConstructPrimitiveCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.Commands.ConstructPrimitiveCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,ConstructSphereUiCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.ConstructSphereUiCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,ConvertFaceToVertexCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.ConvertFaceToVertexCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,ConvertFacesToVertexSelectionCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.Commands.ConvertFacesToVertexSelectionCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,CopyPivotToAllMeshesCommand,已实测控件,ae_native_call · mesh/CopyPivotToAllMeshesCommand。几何面板执行返回，未逐个核对枢轴
+AE,Kitbashing,CopyTexturesToOutputPack,已实测控件,ae_native_call · mainNode/@CopyTexturesToOutputPack。临时包载入 4 个文件
+AE,Kitbashing,CopyTexturesToPackCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.CopyTexturesToPackCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,CreateAnimatedMeshPoseCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.Commands.CreateAnimatedMeshPoseCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,CreateStaticMeshCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.CreateStaticMeshCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,DeleteFaceCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.Commands.DeleteFaceCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,DeleteLodsCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.DeleteLodsCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,DeleteObjectCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.DeleteObjectCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,DeleteObjectsCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.Commands.DeleteObjectsCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,DivideObjectIntoSubmeshesCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.Commands.DivideObjectIntoSubmeshesCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,DivideSubMeshCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.DivideSubMeshCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,DuplicateFacesCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.Commands.DuplicateFacesCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,DuplicateObjectCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.Commands.DuplicateObjectCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,ExpandFaceSelectionCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.ExpandFaceSelectionCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,FaceSelectionModeCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.FaceSelectionModeCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,FirstFrameCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · path /Animation · panel/FirstFrameCommand。按当前上下文刷新参数和 ID
+AE,Kitbashing,FocusCameraCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.FocusCameraCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,GroupItemsCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.GroupItemsCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,GroupObjectsCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.Commands.GroupObjectsCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,HandleBrowseLocationCommand,发现同名入口,ae_native_commands → ae_native_call · host-SaveDialogWindow · view/{modelId}/HandleBrowseLocationCommand。按当前上下文刷新参数和 ID
+AE,Kitbashing,HandleBrowseTextureCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · view/{modelId}/HandleBrowseTextureCommand。按当前上下文刷新参数和 ID
+AE,Kitbashing,HandleClearTextureCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · view/{modelId}/HandleClearTextureCommand。按当前上下文刷新参数和 ID
+AE,Kitbashing,HandlePreviewTextureCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · view/{modelId}/HandlePreviewTextureCommand。按当前上下文刷新参数和 ID
+AE,Kitbashing,ImportGeneralReferenceCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.ImportGeneralReferenceCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,ImportKarlHammerReferenceCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.ImportKarlHammerReferenceCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,ImportReferenceMeshCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.ImportReferenceMeshCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,ImportSettingsCommand,发现同名入口,ae_native_commands → ae_native_call · host-PhotoStudioWindow · view/{modelId}/ImportSettingsCommand。按当前上下文刷新参数和 ID
+AE,Kitbashing,LastFrameCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · path /Animation · panel/LastFrameCommand。按当前上下文刷新参数和 ID
+AE,Kitbashing,MergeObjectsCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.MergeObjectsCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,MoveGizmoModeCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.MoveGizmoModeCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,NextFrameCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · path /Animation · panel/NextFrameCommand。按当前上下文刷新参数和 ID
+AE,Kitbashing,ObjectSelectionModeCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.ObjectSelectionModeCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,OpenMeshFitterToolCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.ChildEditors.MeshFitter.OpenMeshFitterToolCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,OpenModelCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.OpenModelCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,OpenPhotoStudioCommand,已实测窗口开关,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.ChildEditors.PhotoStudio.OpenPhotoStudioCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,OpenPinToolCommand,已实测窗口开关,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.ChildEditors.PinTool.UiCommands.OpenPinToolCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,OpenRenderSettingsWindowCommand,已实测窗口开关,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.OpenRenderSettingsWindowCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,OpenReriggingToolCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.ChildEditors.ReRiggingTool.OpenReriggingToolCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,OpenVertexDebuggerCommand,已实测窗口开关,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.ChildEditors.VertexDebugger.OpenVertexDebuggerCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,PausePlayCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · path /Animation · panel/PausePlayCommand。按当前上下文刷新参数和 ID
+AE,Kitbashing,PinMeshToVertexCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.ChildEditors.PinTool.Commands.PinMeshToVertexCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,PrivFrameCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · path /Animation · panel/PrivFrameCommand。按当前上下文刷新参数和 ID
+AE,Kitbashing,QuickExportPosedMeshCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.QuickExportPosedMeshCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,ReduceMeshCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.Commands.ReduceMeshCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,RefreshCameraValuesCommand,发现同名入口,ae_native_commands → ae_native_call · host-PhotoStudioWindow · view/{modelId}/RefreshCameraValuesCommand。按当前上下文刷新参数和 ID
+AE,Kitbashing,RemapBoneIndexesCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.ChildEditors.ReRiggingTool.RemapBoneIndexesCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,ResetAttachmentPointListCommand,已实测控件,ae_native_call · mainNode/ResetAttachmentPointListCommand。主节点执行返回，未逐个核对挂点
+AE,Kitbashing,ResetCameraCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.ResetCameraCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,RevertLodSettingsToDefaultsCommand,发现同名入口,ae_native_commands → ae_native_call · host-SaveDialogWindow · view/{modelId}/RevertLodSettingsToDefaultsCommand。按当前上下文刷新参数和 ID
+AE,Kitbashing,RotateGizmoModeCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.RotateGizmoModeCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,SaveAsCommand,已实测窗口开关,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.ChildEditors.SaveDialog.SaveAsCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,SaveCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.ChildEditors.SaveDialog.SaveCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,SaveSettingsCommand,发现同名入口,ae_native_commands → ae_native_call · host-PhotoStudioWindow · view/{modelId}/SaveSettingsCommand。按当前上下文刷新参数和 ID
+AE,Kitbashing,ScaleGizmoDownCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.ScaleGizmoDownCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,ScaleGizmoModeCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.ScaleGizmoModeCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,ScaleGizmoUpCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.ScaleGizmoUpCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,SelectGizmoModeCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.SelectGizmoModeCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,SelectionCommand,另有专用工具,ae_kitbash_selection · tabId。仅对应业务操作，未验证原控件
+AE,Kitbashing,SetDefaultMatrixIndexCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · path /SceneNodeEditor/CurrentEditor/Material · panel/SetDefaultMatrixIndexCommand。按当前上下文刷新参数和 ID
+AE,Kitbashing,SetDefaultParentMatrixIndexCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · path /SceneNodeEditor/CurrentEditor/Material · panel/SetDefaultParentMatrixIndexCommand。按当前上下文刷新参数和 ID
+AE,Kitbashing,SetPivotPointCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.Commands.SetPivotPointCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,SetSelectionCommand,已实测控件,ae_native_call · child/pin/SetSelectionCommand。回读顶点 0
+AE,Kitbashing,SetSelectionModeCommand,抽象基类,基类不能单独实例化。已发现的具体命令见 ae_native_commands · FaceSelectionModeCommand、VertexSelectionModeCommand、ObjectSelectionModeCommand
+AE,Kitbashing,SkinWrapRiggingCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.ChildEditors.PinTool.Commands.SkinWrapRiggingCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,SortMeshesCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.SortMeshesCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,TakeScreenshotCommand,发现同名入口,ae_native_commands → ae_native_call · host-PhotoStudioWindow · view/{modelId}/TakeScreenshotCommand。按当前上下文刷新参数和 ID
+AE,Kitbashing,ToggleViewSelectedCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.ToggleViewSelectedCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,TransformCommand,另有专用工具,ae_kitbash_transform · tabId。仅对应业务操作，未验证原控件
+AE,Kitbashing,UnGroupObjectsCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.Commands.UnGroupObjectsCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,UndoCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.UndoCommand/0。按当前上下文刷新参数和 ID
+AE,Kitbashing,VertexSelectionModeCommand,发现同名入口,ae_native_commands → ae_native_call · Kitbash_Editor · service/Editors.KitbasherEditor.UiCommands.VertexSelectionModeCommand/0。按当前上下文刷新参数和 ID
+事件,Kitbashing,Button_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,Kitbashing,CancelButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,Kitbashing,CancelButton_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,Kitbashing,OkButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,Kitbashing,OnApplyClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,Kitbashing,SaveButton_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,MetaDataEditor,BrowseAuraVfxCommand,发现同名入口,ae_native_commands → ae_native_call · SuperView_Editor · panel/BrowseAuraVfxCommand。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,BrowseWeaponVfxCommand,发现同名入口,ae_native_commands → ae_native_call · SuperView_Editor · panel/BrowseWeaponVfxCommand。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,ClearAuraVfxCommand,发现同名入口,ae_native_commands → ae_native_call · SuperView_Editor · panel/ClearAuraVfxCommand。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,ClearWeaponVfxCommand,发现同名入口,ae_native_commands → ae_native_call · SuperView_Editor · panel/ClearWeaponVfxCommand。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,CopyActionCommand,发现同名入口,ae_native_commands → ae_native_call · Meta_Editor · panel/CopyActionCommand。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,CopyPastCommand,发现同名入口,ae_native_commands → ae_native_call · Meta_Editor · service/Editors.AnimationMeta.MetaEditor.Commands.CopyPastCommand/0。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,CreateAnimationMetaFile,发现同名入口,ae_native_commands → ae_native_call · SuperView_Editor · panel/@CreateAnimationMetaFile。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,CreatePersistentMetaFile,发现同名入口,ae_native_commands → ae_native_call · SuperView_Editor · panel/@CreatePersistentMetaFile。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,DeleteActionCommand,发现同名入口,ae_native_commands → ae_native_call · Meta_Editor · panel/DeleteActionCommand。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,DeleteEntryCommand,发现同名入口,ae_native_commands → ae_native_call · Meta_Editor · service/Editors.AnimationMeta.MetaEditor.Commands.DeleteEntryCommand/0。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,FocusSelectedTagCommand,发现同名入口,ae_native_commands → ae_native_call · SuperView_Editor · panel/FocusSelectedTagCommand。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,MoveDownActionCommand,发现同名入口,ae_native_commands → ae_native_call · Meta_Editor · panel/MoveDownActionCommand。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,MoveEntryCommand,发现同名入口,ae_native_commands → ae_native_call · Meta_Editor · service/Editors.AnimationMeta.MetaEditor.Commands.MoveEntryCommand/0。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,MoveUpActionCommand,发现同名入口,ae_native_commands → ae_native_call · Meta_Editor · panel/MoveUpActionCommand。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,NewActionCommand,发现同名入口,ae_native_commands → ae_native_call · Meta_Editor · panel/NewActionCommand。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,NewEntryCommand,发现同名入口,ae_native_commands → ae_native_call · Meta_Editor · service/Editors.AnimationMeta.MetaEditor.Commands.NewEntryCommand/0。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,OpenActionCommand,发现同名入口,ae_native_commands → ae_native_call · Meta_Editor · panel/OpenActionCommand。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,OpenMetaFileCommand,发现同名入口,ae_native_commands → ae_native_call · Meta_Editor · service/Editors.AnimationMeta.MetaEditor.Commands.OpenMetaFileCommand/0。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,PasteActionCommand,发现同名入口,ae_native_commands → ae_native_call · Meta_Editor · panel/PasteActionCommand。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,RedoCommand,发现同名入口,ae_native_commands → ae_native_call · Meta_Editor · panel/RedoCommand。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,RedoEditIn3DCommand,发现同名入口,ae_native_commands → ae_native_call · SuperView_Editor · panel/RedoEditIn3DCommand。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,RefreshAction,发现同名入口,ae_native_commands → ae_native_call · SuperView_Editor · panel/@RefreshAction。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,SaveActionCommand,发现同名入口,ae_native_commands → ae_native_call · Meta_Editor · panel/SaveActionCommand。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,SaveCommand,发现同名入口,ae_native_commands → ae_native_call · Meta_Editor · service/Editors.AnimationMeta.MetaEditor.Commands.SaveCommand/0。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,UndoCommand,发现同名入口,ae_native_commands → ae_native_call · Meta_Editor · panel/UndoCommand。按当前上下文刷新参数和 ID
+AE,MetaDataEditor,UndoEditIn3DCommand,发现同名入口,ae_native_commands → ae_native_call · SuperView_Editor · panel/UndoEditIn3DCommand。按当前上下文刷新参数和 ID
+事件,MetaDataEditor,ListView_MouseDoubleClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,MusicDatEditor,FindInAudioExplorerCommand,发现同名入口,ae_native_commands → ae_native_call · MusicDat_Editor · panel/FindInAudioExplorerCommand。按当前上下文刷新参数和 ID
+AE,MusicDatEditor,OpenCommand,发现同名入口,ae_native_commands → ae_native_call · MusicDat_Editor · panel/OpenCommand。按当前上下文刷新参数和 ID
+AE,MusicProjectEditor,AddAudioCommand,发现同名入口,ae_native_commands → ae_native_call · MusicProject_Editor · panel/AddAudioCommand。按当前上下文刷新参数和 ID
+AE,MusicProjectEditor,AddBranchCommand,发现同名入口,ae_native_commands → ae_native_call · MusicProject_Editor · panel/AddBranchCommand。按当前上下文刷新参数和 ID
+AE,MusicProjectEditor,AddCultureCommand,发现同名入口,ae_native_commands → ae_native_call · MusicProject_Editor · panel/AddCultureCommand。按当前上下文刷新参数和 ID
+AE,MusicProjectEditor,BuildCommand,发现同名入口,ae_native_commands → ae_native_call · MusicProject_Editor · panel/BuildCommand。按当前上下文刷新参数和 ID
+AE,MusicProjectEditor,EditCultureCommand,发现同名入口,ae_native_commands → ae_native_call · MusicProject_Editor · panel/EditCultureCommand。按当前上下文刷新参数和 ID
+AE,MusicProjectEditor,NewCommand,发现同名入口,ae_native_commands → ae_native_call · MusicProject_Editor · panel/NewCommand。按当前上下文刷新参数和 ID
+AE,MusicProjectEditor,OpenCommand,发现同名入口,ae_native_commands → ae_native_call · MusicProject_Editor · panel/OpenCommand。按当前上下文刷新参数和 ID
+AE,MusicProjectEditor,RedoCommand,发现同名入口,ae_native_commands → ae_native_call · MusicProject_Editor · panel/RedoCommand。按当前上下文刷新参数和 ID
+AE,MusicProjectEditor,RemoveAudioCommand,发现同名入口,ae_native_commands → ae_native_call · MusicProject_Editor · panel/RemoveAudioCommand。按当前上下文刷新参数和 ID
+AE,MusicProjectEditor,RemoveBranchCommand,发现同名入口,ae_native_commands → ae_native_call · MusicProject_Editor · panel/RemoveBranchCommand。按当前上下文刷新参数和 ID
+AE,MusicProjectEditor,RemoveCultureCommand,发现同名入口,ae_native_commands → ae_native_call · MusicProject_Editor · panel/RemoveCultureCommand。按当前上下文刷新参数和 ID
+AE,MusicProjectEditor,SaveProjectCommand,发现同名入口,ae_native_commands → ae_native_call · MusicProject_Editor · panel/SaveProjectCommand。按当前上下文刷新参数和 ID
+AE,MusicProjectEditor,UndoCommand,发现同名入口,ae_native_commands → ae_native_call · MusicProject_Editor · panel/UndoCommand。按当前上下文刷新参数和 ID
+事件,MusicProjectEditor,OnAddClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,MusicProjectEditor,OnCancelClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,Reports,BmdReportCommand,发现同名入口,ae_native_commands → ae_native_call · host · menu/Reports/4/MenuBar.Reports.Bmd。按当前上下文刷新参数和 ID
+AE,Reports,DeepSearchCommand,发现同名入口,ae_native_commands → ae_native_call · host · menu/Reports/10/MenuBar.Reports.Search。按当前上下文刷新参数和 ID
+AE,Reports,FileListReportCommand,发现同名入口,ae_native_commands → ae_native_call · host · menu/Reports/6/MenuBar.Reports.FileList。按当前上下文刷新参数和 ID
+AE,Reports,GenerateDatDumperReportCommand,发现同名入口,ae_native_commands → ae_native_call · host · menu/Reports/8/MenuBar.Reports.DatDump。按当前上下文刷新参数和 ID
+AE,Reports,GenerateGamePacksReportCommand,发现同名入口,ae_native_commands → ae_native_call · host · menu/Reports/9/MenuBar.Reports.GamePacks。按当前上下文刷新参数和 ID
+AE,Reports,GenerateMetaDataReportCommand,发现同名入口,ae_native_commands → ae_native_call · host · menu/Reports/5/MenuBar.Reports.MetaData。按当前上下文刷新参数和 ID
+AE,Reports,MaterialReportCommand,发现同名入口,ae_native_commands → ae_native_call · host · menu/Reports/7/MenuBar.Reports.Materials。按当前上下文刷新参数和 ID
+AE,Reports,Rmv2ReportCommand,发现同名入口,ae_native_commands → ae_native_call · host · menu/Reports/3/MenuBar.Reports.Rmv2。按当前上下文刷新参数和 ID
+AE,Reports,RmvToTextCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/21/RmvToTextCommand。按当前上下文刷新参数和 ID
+AE,RiderAnimationEditor,BatchProcessUsingFragmentsAction,发现同名入口,ae_native_commands → ae_native_call · MountTool_Editor · panel/@BatchProcessUsingFragmentsAction。按当前上下文刷新参数和 ID
+AE,RiderAnimationEditor,BrowseAttachSkeleton,发现同名入口,ae_native_commands → ae_native_call · MountTool_Editor · path /AttachPoint · panel/@BrowseAttachSkeleton。按当前上下文刷新参数和 ID
+AE,RiderAnimationEditor,ConvertRiderToAttached,发现同名入口,ae_native_commands → ae_native_call · MountTool_Editor · path /AttachedRiders · panel/@ConvertRiderToAttached。按当前上下文刷新参数和 ID
+AE,RiderAnimationEditor,ConvertRiderToSynchronized,发现同名入口,ae_native_commands → ae_native_call · MountTool_Editor · path /AttachedRiders · panel/@ConvertRiderToSynchronized。按当前上下文刷新参数和 ID
+AE,RiderAnimationEditor,ConvertSetToAttached,发现同名入口,ae_native_commands → ae_native_call · MountTool_Editor · path /AttachedRiders · panel/@ConvertSetToAttached。按当前上下文刷新参数和 ID
+AE,RiderAnimationEditor,ConvertSetToSynchronized,发现同名入口,ae_native_commands → ae_native_call · MountTool_Editor · path /AttachedRiders · panel/@ConvertSetToSynchronized。按当前上下文刷新参数和 ID
+AE,RiderAnimationEditor,CopyAnimation,发现同名入口,ae_native_commands → ae_native_call · MountTool_Editor · panel/@CopyAnimation。按当前上下文刷新参数和 ID
+AE,RiderAnimationEditor,CreateMountAnimationAction,发现同名入口,ae_native_commands → ae_native_call · MountTool_Editor · panel/@CreateMountAnimationAction。按当前上下文刷新参数和 ID
+AE,RiderAnimationEditor,RefitSet,发现同名入口,ae_native_commands → ae_native_call · MountTool_Editor · path /AttachedMountChange · panel/@RefitSet。按当前上下文刷新参数和 ID
+AE,RiderAnimationEditor,ResetTool,发现同名入口,ae_native_commands → ae_native_call · MountTool_Editor · panel/@ResetTool。按当前上下文刷新参数和 ID
+AE,RiderAnimationEditor,SaveConvertedAnimation,发现同名入口,ae_native_commands → ae_native_call · MountTool_Editor · path /AttachedRiders · panel/@SaveConvertedAnimation。按当前上下文刷新参数和 ID
+AE,RiderAnimationEditor,SaveCurrentAnimationAction,发现同名入口,ae_native_commands → ae_native_call · MountTool_Editor · panel/@SaveCurrentAnimationAction。按当前上下文刷新参数和 ID
+AE,RiderAnimationEditor,SaveSlot,发现同名入口,ae_native_commands → ae_native_call · MountTool_Editor · path /AttachedMountChange · panel/@SaveSlot。按当前上下文刷新参数和 ID
+AE,RiderAnimationEditor,SetMountVertex,发现同名入口,ae_native_commands → ae_native_call · MountTool_Editor · panel/@SetMountVertex。按当前上下文刷新参数和 ID
+AE,Shared,AdvancedExportCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/17/AdvancedExportCommand。按当前上下文刷新参数和 ID
+AE,Shared,AdvancedImportCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/9/AdvancedImportCommand。按当前上下文刷新参数和 ID
+AE,Shared,AutoMapSelfAndChildrenByHierarchy,发现同名入口,ae_native_commands → ae_native_call · host-BoneMappingWindow · view/{modelId}/@AutoMapSelfAndChildrenByHierarchy。按当前上下文刷新参数和 ID
+AE,Shared,AutoMapSelfAndChildrenByName,发现同名入口,ae_native_commands → ae_native_call · host-BoneMappingWindow · view/{modelId}/@AutoMapSelfAndChildrenByName。按当前上下文刷新参数和 ID
+AE,Shared,BrowseAnimation,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · view/{modelId}/@BrowseAnimation。按当前上下文刷新参数和 ID
+AE,Shared,BrowseMesh,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · view/{modelId}/@BrowseMesh。按当前上下文刷新参数和 ID
+AE,Shared,BrowseMetaFile,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · view/{modelId}/@BrowseMetaFile。按当前上下文刷新参数和 ID
+AE,Shared,BrowsePathCommandCommand,发现同名入口,ae_native_commands → ae_native_call · host-ExportWindow · view/{modelId}/BrowsePathCommandCommand。按当前上下文刷新参数和 ID
+AE,Shared,BrowsePersistMetaFile,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · view/{modelId}/@BrowsePersistMetaFile。按当前上下文刷新参数和 ID
+AE,Shared,CancelImportCommand,已实测控件,ae_native_call · view/{modelId}/CancelImportCommand。已启动导入，取消前后目标包均为 4 个文件
+AE,Shared,ClearBindingSelf,发现同名入口,ae_native_commands → ae_native_call · host-BoneMappingWindow · view/{modelId}/@ClearBindingSelf。按当前上下文刷新参数和 ID
+AE,Shared,ClearBindingSelfAndChildren,发现同名入口,ae_native_commands → ae_native_call · host-BoneMappingWindow · view/{modelId}/@ClearBindingSelfAndChildren。按当前上下文刷新参数和 ID
+AE,Shared,ClearMeshBonesFilterCommand,发现同名入口,ae_native_commands → ae_native_call · host-BoneMappingWindow · view/{modelId}/ClearMeshBonesFilterCommand。按当前上下文刷新参数和 ID
+AE,Shared,ClearMetaFile,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · view/{modelId}/@ClearMetaFile。按当前上下文刷新参数和 ID
+AE,Shared,ClearParentModelBonesFilterCommand,发现同名入口,ae_native_commands → ae_native_call · host-BoneMappingWindow · view/{modelId}/ClearParentModelBonesFilterCommand。按当前上下文刷新参数和 ID
+AE,Shared,ClearPersistMetaFile,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · view/{modelId}/@ClearPersistMetaFile。按当前上下文刷新参数和 ID
+AE,Shared,CopyMappingToAllChildren,发现同名入口,ae_native_commands → ae_native_call · host-BoneMappingWindow · view/{modelId}/@CopyMappingToAllChildren。按当前上下文刷新参数和 ID
+AE,Shared,CopyScaleToChildren,已实测控件,ae_native_call · view/{modelId}/@CopyScaleToChildren。已选骨骼，未逐个验证子骨骼缩放
+AE,Shared,DisplayExportFileToolCommand,已实测窗口开关,ae_native_commands → ae_native_call · XML_Anim_Editor · service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0。按当前上下文刷新参数和 ID
+AE,Shared,DisplayImportFileToolCommand,发现同名入口,ae_native_commands → ae_native_call · XML_Anim_Editor · service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0。按当前上下文刷新参数和 ID
+AE,Shared,FocusCameraCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/FocusCameraCommand。按当前上下文刷新参数和 ID
+AE,Shared,OpenCommand,发现同名入口,ae_native_commands → ae_native_call · XML_Anim_Editor · panel/OpenCommand。按当前上下文刷新参数和 ID
+AE,Shared,RedoCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/RedoCommand。按当前上下文刷新参数和 ID
+AE,Shared,ResetCameraCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/ResetCameraCommand。按当前上下文刷新参数和 ID
+AE,Shared,ResetOffsetTransforms,已实测控件,ae_native_call · view/{modelId}/@ResetOffsetTransforms。已选骨骼，命令返回
+AE,Shared,SaveCommand,发现同名入口,ae_native_commands → ae_native_call · XML_Anim_Editor · panel/SaveCommand。按当前上下文刷新参数和 ID
+AE,Shared,SetAnimationFirstFrame,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · view/{modelId}/@SetAnimationFirstFrame。按当前上下文刷新参数和 ID
+AE,Shared,SetAnimationLastFrame,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · view/{modelId}/@SetAnimationLastFrame。按当前上下文刷新参数和 ID
+AE,Shared,SetAnimationNextFrame,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · view/{modelId}/@SetAnimationNextFrame。按当前上下文刷新参数和 ID
+AE,Shared,SetAnimationPrivFrame,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · view/{modelId}/@SetAnimationPrivFrame。按当前上下文刷新参数和 ID
+AE,Shared,TimelineItemClickCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · view/{modelId}/TimelineItemClickCommand。按当前上下文刷新参数和 ID
+AE,Shared,ToggleAnimationPausePlay,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · view/{modelId}/@ToggleAnimationPausePlay。按当前上下文刷新参数和 ID
+AE,Shared,UndoCommand,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · panel/UndoCommand。按当前上下文刷新参数和 ID
+AE,Shared,ViewFragment,发现同名入口,ae_native_commands → ae_native_call · AnimationKeyFrame_Editor · view/{modelId}/@ViewFragment。按当前上下文刷新参数和 ID
+事件,Shared,ExportButton_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,Shared,HighlightingComboBox_SelectionChanged,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,Shared,ImportButton_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,SharedCore,OpenEditorCommand,另有专用工具,ae_open_editor · editorId。仅对应业务操作，未验证原控件
+AE,SharedUI,ChangeOutputLocationCommand,已实测功能,ae_project_action · configure
+AE,SharedUI,ClearTextCommand,发现同名入口,ae_native_commands → ae_native_call · host · FileTree/ClearTextCommand。按当前上下文刷新参数和 ID
+AE,SharedUI,ClosePackContainerFileCommand,已实测功能,ae_pack_action · unload
+AE,SharedUI,CollapseNodeCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/23/CollapseNodeCommand。按当前上下文刷新参数和 ID
+AE,SharedUI,Command,通用绑定名称,通用控件或框架事件，缺少独立业务命令
+AE,SharedUI,CopyNodePathCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/14/CopyNodePathCommand。按当前上下文刷新参数和 ID
+AE,SharedUI,CopyToEditablePackCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/6/CopyToEditablePackCommand。按当前上下文刷新参数和 ID
+AE,SharedUI,CreateFolderCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/10/CreateFolderCommand。按当前上下文刷新参数和 ID
+AE,SharedUI,DeleteNodeCommand,已实测功能,ae_pack_action · remove / removeFolder
+AE,SharedUI,DeselectAll,已实测控件,ae_native_call · selection/DeselectAll。选中数为 0
+AE,SharedUI,DoubleClickCommand,发现同名入口,ae_native_commands → ae_native_call · host · FileTree/DoubleClickCommand。按当前上下文刷新参数和 ID
+AE,SharedUI,DuplicateFileCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/11/DuplicateFileCommand。按当前上下文刷新参数和 ID
+AE,SharedUI,ExpandNodeCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/22/ExpandNodeCommand。按当前上下文刷新参数和 ID
+AE,SharedUI,ExportToDirectoryCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/16/ExportToDirectoryCommand。按当前上下文刷新参数和 ID
+AE,SharedUI,HandleColourChangedCommand,发现同名入口,ae_native_commands → ae_native_call · host-PhotoStudioWindow · view/{modelId}/HandleColourChangedCommand。按当前上下文刷新参数和 ID
+AE,SharedUI,ImportDirectoryCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/8/ImportDirectoryCommand。按当前上下文刷新参数和 ID
+AE,SharedUI,ImportFileCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/7/ImportFileCommand。按当前上下文刷新参数和 ID
+AE,SharedUI,ItemClickCommand,已实测控件,ae_native_call · timeline/{timelineId}/click。已执行带时间轴项目 ID 的点击命令
+AE,SharedUI,NewFileFromTemplateCommand,依赖模板注册,ae_native_commands 查 template/。本次未枚举到已注册模板
+AE,SharedUI,OnHandleColourChangedCommand,生成的命令名,RelayCommand 生成名为 HandleColourChangedCommand，在 RenderSettingsWindow 中发现并预览
+AE,SharedUI,OpenNodeInCommand,另有专用工具,ae_open_asset · packId / path / editorId。仅对应业务操作，未验证原控件
+AE,SharedUI,OpenNodeInHxDCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/25/OpenNodeInHxDCommand。按当前上下文刷新参数和 ID
+AE,SharedUI,OpenNodeInNotepadCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/26/OpenNodeInNotepadCommand。按当前上下文刷新参数和 ID
+AE,SharedUI,OpenPackInFileExplorerCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/24/OpenPackInFileExplorerCommand。按当前上下文刷新参数和 ID
+AE,SharedUI,ReloadPackFromDiskCommand,已实测功能,ae_pack_action · reload
+AE,SharedUI,RenameNodeCommand,已实测功能,ae_pack_action · rename / renameFolder
+AE,SharedUI,SaveAsPackFileContainerCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/3/SaveAsPackFileContainerCommand。按当前上下文刷新参数和 ID
+AE,SharedUI,SavePackFileContainerCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/2/SavePackFileContainerCommand。按当前上下文刷新参数和 ID
+AE,SharedUI,SelectAll,已实测控件,ae_native_call · selection/SelectAll。2 项均选中
+AE,SharedUI,SetAsEditablePackCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/1/SetAsEditablePackCommand。按当前上下文刷新参数和 ID
+AE,SharedUI,ToggleIgnoredForSerializationCommand,发现同名入口,ae_native_commands → ae_native_call · host · tree/MainApplication/15/ToggleIgnoredForSerializationCommand。按当前上下文刷新参数和 ID
+事件,SharedUI,BrowseOutputFolder_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,BrowseProjectFolder_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,Button_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,CancelButton_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,Cancel_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,ClearButtonClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,CloseButtonPressed,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,CopyButtonPressed,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,ForceCloseButtonPressed,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,ItemsListView_MouseDoubleClick,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,Key_Down,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,OkButton_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,Ok_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+事件,SharedUI,SaveReport_Click,界面事件,不注入 WPF 事件，检查对应文档工具和面板路径
+AE,SkeletonEditor,BakeSkeletonAction,发现同名入口,ae_native_commands → ae_native_call · VisualSkeletonEditor · panel/@BakeSkeletonAction。按当前上下文刷新参数和 ID
+AE,SkeletonEditor,CopyBoneAction,发现同名入口,ae_native_commands → ae_native_call · VisualSkeletonEditor · panel/@CopyBoneAction。按当前上下文刷新参数和 ID
+AE,SkeletonEditor,CreateBoneAction,发现同名入口,ae_native_commands → ae_native_call · VisualSkeletonEditor · panel/@CreateBoneAction。按当前上下文刷新参数和 ID
+AE,SkeletonEditor,DeleteBoneAction,发现同名入口,ae_native_commands → ae_native_call · VisualSkeletonEditor · panel/@DeleteBoneAction。按当前上下文刷新参数和 ID
+AE,SkeletonEditor,DuplicateBoneAction,发现同名入口,ae_native_commands → ae_native_call · VisualSkeletonEditor · panel/@DuplicateBoneAction。按当前上下文刷新参数和 ID
+AE,SkeletonEditor,FocusSelectedBoneAction,发现同名入口,ae_native_commands → ae_native_call · VisualSkeletonEditor · panel/@FocusSelectedBoneAction。按当前上下文刷新参数和 ID
+AE,SkeletonEditor,LoadRefMeshAction,发现同名入口,ae_native_commands → ae_native_call · VisualSkeletonEditor · panel/@LoadRefMeshAction。按当前上下文刷新参数和 ID
+AE,SkeletonEditor,LoadSkeletonAction,发现同名入口,ae_native_commands → ae_native_call · VisualSkeletonEditor · panel/@LoadSkeletonAction。按当前上下文刷新参数和 ID
+AE,SkeletonEditor,PasteBoneAction,发现同名入口,ae_native_commands → ae_native_call · VisualSkeletonEditor · panel/@PasteBoneAction。按当前上下文刷新参数和 ID
+AE,SkeletonEditor,RedoAction,发现同名入口,ae_native_commands → ae_native_call · VisualSkeletonEditor · panel/@RedoAction。按当前上下文刷新参数和 ID
+AE,SkeletonEditor,RedoCommand,发现同名入口,ae_native_commands → ae_native_call · VisualSkeletonEditor · panel/RedoCommand。按当前上下文刷新参数和 ID
+AE,SkeletonEditor,SaveSkeletonAction,发现同名入口,ae_native_commands → ae_native_call · VisualSkeletonEditor · panel/@SaveSkeletonAction。按当前上下文刷新参数和 ID
+AE,SkeletonEditor,UndoAction,发现同名入口,ae_native_commands → ae_native_call · VisualSkeletonEditor · panel/@UndoAction。按当前上下文刷新参数和 ID
+AE,SkeletonEditor,UndoCommand,发现同名入口,ae_native_commands → ae_native_call · VisualSkeletonEditor · panel/UndoCommand。按当前上下文刷新参数和 ID
+AE,TextureEditor,OpenCommand,发现同名入口,ae_native_commands → ae_native_call · Texture_Editor · panel/OpenCommand。按当前上下文刷新参数和 ID
+AE,TextureEditor,ShowTextureDetailsInfo,发现同名入口,ae_native_commands → ae_native_call · Texture_Editor · path /ViewModel · panel/@ShowTextureDetailsInfo。按当前上下文刷新参数和 ID
+AE,TwuiEditor,ApplyHierarchyFilterCommand,未注册的编辑器,ae_data_inspect、ae_data_edit。正式宿主未注册调试控件，可处理 .twui.xml 文档
+AE,TwuiEditor,ToggleSelectedCommand,未注册的编辑器,ae_data_inspect、ae_data_edit。正式宿主未注册调试控件，可处理 .twui.xml 文档
+AE,VfxEditor,AddChannelCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · path /Rows/13/Curve · panel/AddChannelCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,AddKeyCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · path /Rows/13/Curve · panel/AddKeyCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,AddModifierCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/AddModifierCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,AddOverrideCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/AddOverrideCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,AddPropertyCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/AddPropertyCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,AddReferenceCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/AddReferenceCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,AllOverridesOffCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/AllOverridesOffCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,AllOverridesOnCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/AllOverridesOnCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,BrowseFileCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/BrowseFileCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,ClearModelCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/ClearModelCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,CopyUltraBlockCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/CopyUltraBlockCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,DeleteKeyCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · path /Rows/13/Curve · panel/DeleteKeyCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,DuplicateEmitterCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/DuplicateEmitterCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,LoadModelCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/LoadModelCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,NewEmitterCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/NewEmitterCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,NewFileCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/NewFileCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,OpenFileCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/OpenFileCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,OpenPathCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/OpenPathCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,OpenRenderSettingsCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/OpenRenderSettingsCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,RedoCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/RedoCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,RemoveChannelCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · path /Rows/13/Curve · panel/RemoveChannelCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,RemoveEmitterCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/RemoveEmitterCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,RemoveModifierCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/RemoveModifierCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,RemoveOverrideCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/RemoveOverrideCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,RemovePropertyCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/RemovePropertyCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,RemoveReferenceCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/RemoveReferenceCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,RenameEmitterCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/RenameEmitterCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,SaveFileAsCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/SaveFileAsCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,SaveFileCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/SaveFileCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,TakeScreenshotCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/TakeScreenshotCommand。按当前上下文刷新参数和 ID
+AE,VfxEditor,UndoCommand,发现同名入口,ae_native_commands → ae_native_call · Vfx_Editor · panel/UndoCommand。按当前上下文刷新参数和 ID
+插件,BlenderControls,OpenBlenderControlsSettingsCommand,发现同名入口,ae_native_commands → ae_native_call · host · menu/View/0/Plugins.blender-controls.Open。按当前上下文刷新参数和 ID
+插件,BlenderControls,OpenBlenderShortcutsCommand,发现同名入口,ae_native_commands → ae_native_call · host · menu/View/1/Plugins.blender-controls.OpenHelp。按当前上下文刷新参数和 ID
+插件,GitManager,CommitCommand,本地 Git 接口,ae_git_action · 已核对本地 41 项。弹窗行为不作等价承诺
+插件,GitManager,ConflictDiffCommand,本地 Git 接口,ae_git_action · 已核对本地 41 项。弹窗行为不作等价承诺
+插件,GitManager,DiffCommand,本地 Git 接口,ae_git_action · 已核对本地 41 项。弹窗行为不作等价承诺
+插件,GitManager,HistoryCommand,本地 Git 接口,ae_git_action · 已核对本地 41 项。弹窗行为不作等价承诺
+插件,GitManager,InitializeCommand,本地 Git 接口,ae_git_action · 已核对本地 41 项。弹窗行为不作等价承诺
+插件,GitManager,InstallCommand,插件界面或安装向导,Git 安装、向导或面板翻页，不接管系统环境
+插件,GitManager,ManageCommand,插件界面或安装向导,Git 安装、向导或面板翻页，不接管系统环境
+插件,GitManager,NextCommand,插件界面或安装向导,Git 安装、向导或面板翻页，不接管系统环境
+插件,GitManager,PreviousCommand,插件界面或安装向导,Git 安装、向导或面板翻页，不接管系统环境
+插件,GitManager,RefreshCommand,本地 Git 接口,ae_git_action · 已核对本地 41 项。弹窗行为不作等价承诺
+插件,GitManager,SetupCommand,插件界面或安装向导,Git 安装、向导或面板翻页，不接管系统环境
+插件,GitManager,StageVisibleCommand,本地 Git 接口,ae_git_action · 已核对本地 41 项。弹窗行为不作等价承诺
+插件,GitManager,UnstageCommand,本地 Git 接口,ae_git_action · 已核对本地 41 项。弹窗行为不作等价承诺

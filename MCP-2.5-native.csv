@@ -1,0 +1,899 @@
+﻿上下文,命令名称,类型,调用 ID 或动态格式,模型类型,参数,需要交互授权,打开窗口类型,预览结果,宿主确认请求次数,专项执行状态,专项观察或限制
+AnimationBatchExporter_Editor,Drop,editor,editor/reorder,Editors.AnimationFragmentEditor.AnimationBatchExporter.AnimationBatchExportViewModel,"target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+AnimationBatchExporter_Editor,Redo,history,history/redo,,,False,,previewed,,,
+AnimationBatchExporter_Editor,Undo,history,history/undo,,,False,,previewed,,,
+AnimationBatchExporter_Editor,Process,method,panel/@Process,Editors.AnimationFragmentEditor.AnimationBatchExporter.AnimationBatchExportViewModel,,True,,previewed,,,
+AnimationBatchExporter_Editor,CreateEmptyWarhammer3AnimSetFileCommand,service,service/Editors.AnimationFragmentEditor.AnimationPack.Commands.CreateEmptyWarhammer3AnimSetFileCommand/0,,editor Editors.AnimationFragmentEditor.AnimationPack.AnimPackViewModel,True,TextInputWindow,requiresInput,,已提交窗口,TextInputWindow，提交后核对列表项数
+AnimationBatchExporter_Editor,CreateExampleAnimationDbCommand,service,service/Editors.AnimationFragmentEditor.AnimationPack.Commands.CreateExampleAnimationDbCommand/0,,,True,,previewed,,,
+AnimationBatchExporter_Editor,ExportAnimationSlotCommand,service,service/Editors.AnimationFragmentEditor.AnimationPack.Commands.ExportAnimationSlotCommand/0,,,True,,previewed,,,
+AnimationBatchExporter_Editor,RemoveSelectedFileCommand,service,service/Editors.AnimationFragmentEditor.AnimationPack.Commands.RemoveSelectedFileCommand/0,,editor Editors.AnimationFragmentEditor.AnimationPack.AnimPackViewModel,True,,requiresInput,,已执行,命令正常返回
+AnimationBatchExporter_Editor,RenameSelectedFileCommand,service,service/Editors.AnimationFragmentEditor.AnimationPack.Commands.RenameSelectedFileCommand/0,,editor Editors.AnimationFragmentEditor.AnimationPack.AnimPackViewModel,True,TextInputWindow,requiresInput,,已提交窗口,TextInputWindow，提交后核对列表项数
+AnimationBatchExporter_Editor,GenerateMetaJsonDataReportCommand,service,service/Editors.AnimationFragmentEditor.Reports.GenerateMetaJsonDataReportCommand/0,,,True,,previewed,,,
+AnimationBatchExporter_Editor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+AnimationBatchExporter_Editor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+AnimationKeyFrame_Editor,Drop,editor,editor/reorder,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,"target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+AnimationKeyFrame_Editor,Redo,history,history/redo,,,False,,previewed,,,
+AnimationKeyFrame_Editor,Undo,history,history/undo,,,False,,previewed,,,
+AnimationKeyFrame_Editor,ApplyDuration,method,panel/@ApplyDuration,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,ApplyInterpolationOnCurrentFrame,method,panel/@ApplyInterpolationOnCurrentFrame,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,CopyCurrentPose,method,panel/@CopyCurrentPose,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,CopyPoseInRangeToClipboard,method,panel/@CopyPoseInRangeToClipboard,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,DuplicateFrame,method,panel/@DuplicateFrame,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,EnterMoveMode,method,panel/@EnterMoveMode,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,EnterRotateMode,method,panel/@EnterRotateMode,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,EnterSelectMode,method,panel/@EnterSelectMode,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,PasteIntoCurrentFrame,method,panel/@PasteIntoCurrentFrame,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,PasteIntoInRangeSelectedCurrentNodeFromClipboard,method,panel/@PasteIntoInRangeSelectedCurrentNodeFromClipboard,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,PasteIntoSelectedCurrentNode,method,panel/@PasteIntoSelectedCurrentNode,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,PastePoseInRangeFromClipboard,method,panel/@PastePoseInRangeFromClipboard,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,PastePreviousEditedNodesIntoCurrentPose,method,panel/@PastePreviousEditedNodesIntoCurrentPose,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,Pause,method,panel/@Pause,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,RemoveFrame,method,panel/@RemoveFrame,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,ResetDuration,method,panel/@ResetDuration,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,ResetInterpolationSlider,method,panel/@ResetInterpolationSlider,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,ResetPose,method,panel/@ResetPose,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,Save,method,panel/@Save,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,SaveAs,method,panel/@SaveAs,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,SelectFrameAInterpolation,method,panel/@SelectFrameAInterpolation,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,SelectFrameBInterpolation,method,panel/@SelectFrameBInterpolation,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,SelectPreviousBones,method,panel/@SelectPreviousBones,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,SetFrameLengthFromClipboard,method,panel/@SetFrameLengthFromClipboard,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,SetFrameLengthMax,method,panel/@SetFrameLengthMax,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,UndoPose,method,panel/@UndoPose,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,FocusCameraCommand,binding,panel/FocusCameraCommand,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,parameter? System.Object,True,,previewed,,,
+AnimationKeyFrame_Editor,RedoCommand,binding,panel/RedoCommand,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,parameter? System.Object,True,,previewed,,,
+AnimationKeyFrame_Editor,ResetCameraCommand,binding,panel/ResetCameraCommand,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,parameter? System.Object,True,,previewed,,,
+AnimationKeyFrame_Editor,UndoCommand,binding,panel/UndoCommand,Editors.KeyframeEditor.AnimationKeyframeEditorViewModel,parameter? System.Object,True,,previewed,,,
+AnimationKeyFrame_Editor,DeleteFrameBoneCommand,service,service/Editors.KeyframeEditor.Commands.DeleteFrameBoneCommand/0,,"animation GameWorld.Core.Animation.AnimationClip, frameToInsert System.Int32",True,,typedPreview,,已执行,已撤销，撤销前后帧数 104/105
+AnimationKeyFrame_Editor,DuplicateFrameBoneCommand,service,service/Editors.KeyframeEditor.Commands.DuplicateFrameBoneCommand/0,,"animation GameWorld.Core.Animation.AnimationClip, frameToInsert System.Int32",True,,typedPreview,,已执行,已撤销，撤销前后帧数 106/105
+AnimationKeyFrame_Editor,InterpolateFramesBoneCommand,service,service/Editors.KeyframeEditor.Commands.InterpolateFramesBoneCommand/0,,"animation GameWorld.Core.Animation.AnimationClip, frameNrToInterpolate System.Int32, frameANr System.Int32, frameBNr System.Int32, skeleton GameWorld.Core.Animation.GameSkeleton, interpolationValue System.Single, interpolatePosition? System.Boolean, interpolateRotation? System.Boolean, interpolateScale? System.Boolean",True,,typedPreview,,已执行,已撤销，撤销前后帧数 105/105
+AnimationKeyFrame_Editor,InterpolateFramesSelectedBonesBoneCommand,service,service/Editors.KeyframeEditor.Commands.InterpolateFramesSelectedBonesBoneCommand/0,,"animation GameWorld.Core.Animation.AnimationClip, frameNrToInterpolate System.Int32, frameANr System.Int32, frameBNr System.Int32, skeleton GameWorld.Core.Animation.GameSkeleton, interpolationValue System.Single, selectedBones System.Collections.Generic.List`1[System.Int32], interpolatePosition? System.Boolean, interpolateRotation? System.Boolean, interpolateScale? System.Boolean",True,,typedPreview,,已执行,已撤销，撤销前后帧数 105/105
+AnimationKeyFrame_Editor,PasteIntoSelectedBonesInRangeTransformFromClipboardBoneCommand,service,service/Editors.KeyframeEditor.Commands.PasteIntoSelectedBonesInRangeTransformFromClipboardBoneCommand/0,,"intoSkeleton GameWorld.Core.Animation.GameSkeleton, copyFromFrameInClipboard GameWorld.Core.Commands.Bone.Clipboard.BoneTransformClipboardData, animation GameWorld.Core.Animation.AnimationClip, pasteInTargetAnimationAtFrame? System.Int32, copyFramesLength? System.Int32, selectedBones? System.Collections.Generic.List`1[System.Int32], pastePosition? System.Boolean, pasteRotation? System.Boolean, pasteScale? System.Boolean",True,,requiresInput,,已执行,已撤销，撤销前后帧数 105/105
+AnimationKeyFrame_Editor,PasteIntoSelectedBonesTransformBoneCommand,service,service/Editors.KeyframeEditor.Commands.PasteIntoSelectedBonesTransformBoneCommand/0,,"copyFromFrame GameWorld.Core.Animation.AnimationClip+KeyFrame, animation GameWorld.Core.Animation.AnimationClip, startingFrame System.Int32, selectedBones? System.Collections.Generic.List`1[System.Int32], pastePosition? System.Boolean, pasteRotation? System.Boolean, pasteScale? System.Boolean",True,,typedPreview,,已执行,已撤销，撤销前后帧数 105/105
+AnimationKeyFrame_Editor,PasteIntoSelectedBonesTransformFromClipboardBoneCommand,service,service/Editors.KeyframeEditor.Commands.PasteIntoSelectedBonesTransformFromClipboardBoneCommand/0,,"intoSkeleton GameWorld.Core.Animation.GameSkeleton, copyFromFrameInClipboard GameWorld.Core.Commands.Bone.Clipboard.BoneTransformClipboardData, animation GameWorld.Core.Animation.AnimationClip, selectedBones? System.Collections.Generic.List`1[System.Int32], pastePosition? System.Boolean, pasteRotation? System.Boolean, pasteScale? System.Boolean",True,,requiresInput,,已执行,已撤销，撤销前后帧数 105/105
+AnimationKeyFrame_Editor,PasteWholeInRangeTransformFromClipboardBoneCommand,service,service/Editors.KeyframeEditor.Commands.PasteWholeInRangeTransformFromClipboardBoneCommand/0,,"intoSkeleton GameWorld.Core.Animation.GameSkeleton, copyFromFrameInClipboard GameWorld.Core.Commands.Bone.Clipboard.BoneTransformClipboardData, animation GameWorld.Core.Animation.AnimationClip, pasteInTargetAnimationAtFrame? System.Int32, copyFramesLength? System.Int32, pastePosition? System.Boolean, pasteRotation? System.Boolean, pasteScale? System.Boolean",True,,requiresInput,,已执行,已撤销，撤销前后帧数 105/105
+AnimationKeyFrame_Editor,PasteWholeTransformBoneCommand,service,service/Editors.KeyframeEditor.Commands.PasteWholeTransformBoneCommand/0,,"copyFromFrame GameWorld.Core.Animation.AnimationClip+KeyFrame, animation GameWorld.Core.Animation.AnimationClip, startingFrame System.Int32, pastePosition? System.Boolean, pasteRotation? System.Boolean, pasteScale? System.Boolean",True,,typedPreview,,已执行,已撤销，撤销前后帧数 105/105
+AnimationKeyFrame_Editor,PasteWholeTransformFromClipboardBoneCommand,service,service/Editors.KeyframeEditor.Commands.PasteWholeTransformFromClipboardBoneCommand/0,,"intoSkeleton GameWorld.Core.Animation.GameSkeleton, copyFromFrameInClipboard GameWorld.Core.Commands.Bone.Clipboard.BoneTransformClipboardData, animation GameWorld.Core.Animation.AnimationClip, pastePosition? System.Boolean, pasteRotation? System.Boolean, pasteScale? System.Boolean",True,,requiresInput,,已执行,已撤销，撤销前后帧数 105/105
+AnimationKeyFrame_Editor,ResetTransformBoneCommand,service,service/Editors.KeyframeEditor.Commands.ResetTransformBoneCommand/0,,"currentAnimation GameWorld.Core.Animation.AnimationClip, originalAnimation GameWorld.Core.Animation.AnimationClip, currentFrame System.Int32",True,,typedPreview,,已执行,已撤销，撤销前后帧数 105/105
+AnimationKeyFrame_Editor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+AnimationKeyFrame_Editor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+AnimationKeyFrame_Editor,BoneSelectionCommand,service,service/GameWorld.Core.Commands.Bone.BoneSelectionCommand/0,,"selectedBones System.Collections.Generic.List`1[System.Int32], isAdd System.Boolean, isRemove System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Bone 1
+AnimationKeyFrame_Editor,TransformBoneCommand,service,service/GameWorld.Core.Commands.Bone.TransformBoneCommand/0,,"selectedBones System.Collections.Generic.List`1[System.Int32], state GameWorld.Core.Components.Selection.BoneSelectionState",True,,requiresInput,,已执行,已入栈，模式和选中数 Bone 1，未模拟手柄拖动
+AnimationKeyFrame_Editor,FaceSelectionCommand,service,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/0,,"selectedFace System.Int32, isAdd? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Face 1
+AnimationKeyFrame_Editor,FaceSelectionCommand,service,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/1,,"selectedFaces System.Collections.Generic.List`1[System.Int32], isAdd? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Face 2
+AnimationKeyFrame_Editor,ObjectSelectionCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/0,,"item GameWorld.Core.SceneNodes.ISelectable, isModification? System.Boolean, removeSelection? System.Boolean",True,,requiresInput,,已执行,已入栈，模式和选中数 Object 1
+AnimationKeyFrame_Editor,ObjectSelectionCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/1,,"items System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.ISelectable], isModification? System.Boolean, removeSelection? System.Boolean",True,,requiresInput,,已执行,已入栈，模式和选中数 Object 1
+AnimationKeyFrame_Editor,ObjectSelectionModeCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/0,,newMode GameWorld.Core.Components.Selection.GeometrySelectionMode,True,,typedPreview,,已执行,已入栈，模式和选中数 Object 0
+AnimationKeyFrame_Editor,ObjectSelectionModeCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/1,,"selectedItem GameWorld.Core.SceneNodes.ISelectable, newMode GameWorld.Core.Components.Selection.GeometrySelectionMode",True,,requiresInput,,已执行,已入栈，模式和选中数 Bone 0
+AnimationKeyFrame_Editor,TransformVertexCommand,service,service/GameWorld.Core.Commands.Vertex.TransformVertexCommand/0,,"geometryList System.Collections.Generic.List`1[GameWorld.Core.Rendering.Geometry.MeshObject], pivotPoint Microsoft.Xna.Framework.Vector3",True,,requiresInput,,已执行,AE 撤销栈已记录单位变换，未拖动手柄
+AnimationKeyFrame_Editor,VertexSelectionCommand,service,service/GameWorld.Core.Commands.Vertex.VertexSelectionCommand/0,,"selectedVertices System.Collections.Generic.List`1[System.Int32], isAdd System.Boolean, isRemove System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Vertex 2
+AnimationKeyFrame_Editor,BrowseAnimation,method,view/{modelId}/@BrowseAnimation,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,BrowseMesh,method,view/{modelId}/@BrowseMesh,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,BrowseMetaFile,method,view/{modelId}/@BrowseMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,BrowsePersistMetaFile,method,view/{modelId}/@BrowsePersistMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,ClearMetaFile,method,view/{modelId}/@ClearMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,ClearPersistMetaFile,method,view/{modelId}/@ClearPersistMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,ViewFragment,method,view/{modelId}/@ViewFragment,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,SetAnimationFirstFrame,method,view/{modelId}/@SetAnimationFirstFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,SetAnimationLastFrame,method,view/{modelId}/@SetAnimationLastFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,SetAnimationNextFrame,method,view/{modelId}/@SetAnimationNextFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,SetAnimationPrivFrame,method,view/{modelId}/@SetAnimationPrivFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,ToggleAnimationPausePlay,method,view/{modelId}/@ToggleAnimationPausePlay,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+AnimationKeyFrame_Editor,TimelineItemClickCommand,binding,view/{modelId}/TimelineItemClickCommand,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,parameter? System.Object,True,,previewed,,,
+AnimationPack_Editor,ReloadFile,editor,editor/reload,Editors.AnimationFragmentEditor.AnimationPack.AnimPackViewModel,file Shared.Core.PackFiles.Models.PackFile,False,,typedPreview,,已执行,命令正常返回
+AnimationPack_Editor,Drop,editor,editor/reorder,Editors.AnimationFragmentEditor.AnimationPack.AnimPackViewModel,"target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+AnimationPack_Editor,Redo,history,history/redo,,,False,,previewed,,,
+AnimationPack_Editor,Undo,history,history/undo,,,False,,previewed,,,
+AnimationPack_Editor,CopyFullPathActionCommand,binding,panel/CopyFullPathActionCommand,Editors.AnimationFragmentEditor.AnimationPack.AnimPackViewModel,parameter? System.Object,True,,previewed,,,
+AnimationPack_Editor,CreateEmptyWarhammer3AnimSetFileActionCommand,binding,panel/CreateEmptyWarhammer3AnimSetFileActionCommand,Editors.AnimationFragmentEditor.AnimationPack.AnimPackViewModel,parameter? System.Object,True,,previewed,,,
+AnimationPack_Editor,ExportAnimationSlotsWh2ActionCommand,binding,panel/ExportAnimationSlotsWh2ActionCommand,Editors.AnimationFragmentEditor.AnimationPack.AnimPackViewModel,parameter? System.Object,True,,previewed,,,
+AnimationPack_Editor,ExportAnimationSlotsWh3ActionCommand,binding,panel/ExportAnimationSlotsWh3ActionCommand,Editors.AnimationFragmentEditor.AnimationPack.AnimPackViewModel,parameter? System.Object,True,,previewed,,,
+AnimationPack_Editor,OpenActionCommand,binding,panel/OpenActionCommand,Editors.AnimationFragmentEditor.AnimationPack.AnimPackViewModel,parameter? System.Object,True,,previewed,,,
+AnimationPack_Editor,RedoCommand,binding,panel/RedoCommand,Editors.AnimationFragmentEditor.AnimationPack.AnimPackViewModel,parameter? System.Object,True,,previewed,,,
+AnimationPack_Editor,RemoveActionCommand,binding,panel/RemoveActionCommand,Editors.AnimationFragmentEditor.AnimationPack.AnimPackViewModel,parameter? System.Object,True,,previewed,,,
+AnimationPack_Editor,RenameActionCommand,binding,panel/RenameActionCommand,Editors.AnimationFragmentEditor.AnimationPack.AnimPackViewModel,parameter? System.Object,True,,previewed,,,
+AnimationPack_Editor,SaveActionCommand,binding,panel/SaveActionCommand,Editors.AnimationFragmentEditor.AnimationPack.AnimPackViewModel,parameter? System.Object,True,,previewed,,,
+AnimationPack_Editor,UndoCommand,binding,panel/UndoCommand,Editors.AnimationFragmentEditor.AnimationPack.AnimPackViewModel,parameter? System.Object,True,,previewed,,,
+AnimationPack_Editor,CreateEmptyWarhammer3AnimSetFileCommand,service,service/Editors.AnimationFragmentEditor.AnimationPack.Commands.CreateEmptyWarhammer3AnimSetFileCommand/0,,editor Editors.AnimationFragmentEditor.AnimationPack.AnimPackViewModel,True,TextInputWindow,requiresInput,,已提交窗口,TextInputWindow，提交后核对列表项数
+AnimationPack_Editor,CreateExampleAnimationDbCommand,service,service/Editors.AnimationFragmentEditor.AnimationPack.Commands.CreateExampleAnimationDbCommand/0,,,True,,previewed,,,
+AnimationPack_Editor,ExportAnimationSlotCommand,service,service/Editors.AnimationFragmentEditor.AnimationPack.Commands.ExportAnimationSlotCommand/0,,,True,,previewed,,,
+AnimationPack_Editor,RemoveSelectedFileCommand,service,service/Editors.AnimationFragmentEditor.AnimationPack.Commands.RemoveSelectedFileCommand/0,,editor Editors.AnimationFragmentEditor.AnimationPack.AnimPackViewModel,True,,requiresInput,,已执行,命令正常返回
+AnimationPack_Editor,RenameSelectedFileCommand,service,service/Editors.AnimationFragmentEditor.AnimationPack.Commands.RenameSelectedFileCommand/0,,editor Editors.AnimationFragmentEditor.AnimationPack.AnimPackViewModel,True,TextInputWindow,requiresInput,,已提交窗口,TextInputWindow，提交后核对列表项数
+AnimationPack_Editor,GenerateMetaJsonDataReportCommand,service,service/Editors.AnimationFragmentEditor.Reports.GenerateMetaJsonDataReportCommand/0,,,True,,previewed,,,
+AnimationPack_Editor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+AnimationPack_Editor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+AnimationRetarget_Editor-BoneManager,ClearRelativeBoneCommand,binding,panel/ClearRelativeBoneCommand,Editors.AnimatioReTarget.Editor.BoneHandling.BoneManager,parameter? System.Object,True,,previewed,,,
+AnimationRetarget_Editor-BoneManager,ResetSelectedBoneCommand,binding,panel/ResetSelectedBoneCommand,Editors.AnimatioReTarget.Editor.BoneHandling.BoneManager,parameter? System.Object,True,,previewed,,,
+AnimationRetarget_Editor-BoneManager,ShowBoneMappingWindowCommand,binding,panel/ShowBoneMappingWindowCommand,Editors.AnimatioReTarget.Editor.BoneHandling.BoneManager,parameter? System.Object,True,BoneMappingWindow,previewed,,,
+AnimationRetarget_Editor-SaveManager,ShowSaveSettingsCommand,binding,panel/ShowSaveSettingsCommand,Editors.AnimatioReTarget.Editor.Saving.SaveManager,parameter? System.Object,True,SaveWindow,previewed,,,
+AnimationRetarget_Editor,Drop,editor,editor/reorder,Editors.AnimatioReTarget.Editor.AnimationRetargetEditor,"target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+AnimationRetarget_Editor,Redo,history,history/redo,,,False,,previewed,,,
+AnimationRetarget_Editor,Undo,history,history/undo,,,False,,previewed,,,
+AnimationRetarget_Editor,FocusCameraCommand,binding,panel/FocusCameraCommand,Editors.AnimatioReTarget.Editor.AnimationRetargetEditor,parameter? System.Object,True,,previewed,,,
+AnimationRetarget_Editor,RedoCommand,binding,panel/RedoCommand,Editors.AnimatioReTarget.Editor.AnimationRetargetEditor,parameter? System.Object,True,,previewed,,,
+AnimationRetarget_Editor,ResetCameraCommand,binding,panel/ResetCameraCommand,Editors.AnimatioReTarget.Editor.AnimationRetargetEditor,parameter? System.Object,True,,previewed,,,
+AnimationRetarget_Editor,UndoCommand,binding,panel/UndoCommand,Editors.AnimatioReTarget.Editor.AnimationRetargetEditor,parameter? System.Object,True,,previewed,,,
+AnimationRetarget_Editor,UpdateAnimationCommand,binding,panel/UpdateAnimationCommand,Editors.AnimatioReTarget.Editor.AnimationRetargetEditor,parameter? System.Object,True,,previewed,,,
+AnimationRetarget_Editor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+AnimationRetarget_Editor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+AnimationRetarget_Editor,BoneSelectionCommand,service,service/GameWorld.Core.Commands.Bone.BoneSelectionCommand/0,,"selectedBones System.Collections.Generic.List`1[System.Int32], isAdd System.Boolean, isRemove System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Bone 1
+AnimationRetarget_Editor,TransformBoneCommand,service,service/GameWorld.Core.Commands.Bone.TransformBoneCommand/0,,"selectedBones System.Collections.Generic.List`1[System.Int32], state GameWorld.Core.Components.Selection.BoneSelectionState",True,,requiresInput,,已执行,已入栈，模式和选中数 Bone 1，未模拟手柄拖动
+AnimationRetarget_Editor,FaceSelectionCommand,service,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/0,,"selectedFace System.Int32, isAdd? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Face 1
+AnimationRetarget_Editor,FaceSelectionCommand,service,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/1,,"selectedFaces System.Collections.Generic.List`1[System.Int32], isAdd? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Face 2
+AnimationRetarget_Editor,ObjectSelectionCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/0,,"item GameWorld.Core.SceneNodes.ISelectable, isModification? System.Boolean, removeSelection? System.Boolean",True,,requiresInput,,已执行,已入栈，模式和选中数 Object 1
+AnimationRetarget_Editor,ObjectSelectionCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/1,,"items System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.ISelectable], isModification? System.Boolean, removeSelection? System.Boolean",True,,requiresInput,,已执行,已入栈，模式和选中数 Object 1
+AnimationRetarget_Editor,ObjectSelectionModeCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/0,,newMode GameWorld.Core.Components.Selection.GeometrySelectionMode,True,,typedPreview,,已执行,已入栈，模式和选中数 Object 0
+AnimationRetarget_Editor,ObjectSelectionModeCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/1,,"selectedItem GameWorld.Core.SceneNodes.ISelectable, newMode GameWorld.Core.Components.Selection.GeometrySelectionMode",True,,requiresInput,,已执行,已入栈，模式和选中数 Bone 0
+AnimationRetarget_Editor,TransformVertexCommand,service,service/GameWorld.Core.Commands.Vertex.TransformVertexCommand/0,,"geometryList System.Collections.Generic.List`1[GameWorld.Core.Rendering.Geometry.MeshObject], pivotPoint Microsoft.Xna.Framework.Vector3",True,,requiresInput,,已执行,AE 撤销栈已记录单位变换，未拖动手柄
+AnimationRetarget_Editor,VertexSelectionCommand,service,service/GameWorld.Core.Commands.Vertex.VertexSelectionCommand/0,,"selectedVertices System.Collections.Generic.List`1[System.Int32], isAdd System.Boolean, isRemove System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Vertex 2
+AnimationRetarget_Editor,SetAnimationFirstFrame,method,view/{modelId}/@SetAnimationFirstFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,SetAnimationLastFrame,method,view/{modelId}/@SetAnimationLastFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,SetAnimationNextFrame,method,view/{modelId}/@SetAnimationNextFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,SetAnimationPrivFrame,method,view/{modelId}/@SetAnimationPrivFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,ToggleAnimationPausePlay,method,view/{modelId}/@ToggleAnimationPausePlay,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,TimelineItemClickCommand,binding,view/{modelId}/TimelineItemClickCommand,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,parameter? System.Object,True,,previewed,,,
+AnimationRetarget_Editor,BrowseAnimation,method,view/{modelId}/@BrowseAnimation,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,BrowseMesh,method,view/{modelId}/@BrowseMesh,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,BrowseMetaFile,method,view/{modelId}/@BrowseMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,BrowsePersistMetaFile,method,view/{modelId}/@BrowsePersistMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,ClearMetaFile,method,view/{modelId}/@ClearMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,ClearPersistMetaFile,method,view/{modelId}/@ClearPersistMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,ViewFragment,method,view/{modelId}/@ViewFragment,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,BrowseAnimation,method,view/{modelId}/@BrowseAnimation,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,BrowseMesh,method,view/{modelId}/@BrowseMesh,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,BrowseMetaFile,method,view/{modelId}/@BrowseMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,BrowsePersistMetaFile,method,view/{modelId}/@BrowsePersistMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,ClearMetaFile,method,view/{modelId}/@ClearMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,ClearPersistMetaFile,method,view/{modelId}/@ClearPersistMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,ViewFragment,method,view/{modelId}/@ViewFragment,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,BrowseAnimation,method,view/{modelId}/@BrowseAnimation,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,BrowseMesh,method,view/{modelId}/@BrowseMesh,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,BrowseMetaFile,method,view/{modelId}/@BrowseMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,BrowsePersistMetaFile,method,view/{modelId}/@BrowsePersistMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,ClearMetaFile,method,view/{modelId}/@ClearMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,ClearPersistMetaFile,method,view/{modelId}/@ClearPersistMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+AnimationRetarget_Editor,ViewFragment,method,view/{modelId}/@ViewFragment,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+Audio_Editor,AddActionEventCommand,audioMutation,audio/ActionEventType/Add,,row System.Data.DataRow,True,,requiresInput,,已执行,已核对项目中的文件、状态、事件或对话路径数量
+Audio_Editor,RemoveActionEventCommand,audioMutation,audio/ActionEventType/Remove,,row System.Data.DataRow,True,,requiresInput,,已执行,已核对项目中的文件、状态、事件或对话路径数量
+Audio_Editor,AddDialogueEventCommand,audioMutation,audio/DialogueEvent/Add,,row System.Data.DataRow,True,,requiresInput,,已执行,已核对项目中的文件、状态、事件或对话路径数量
+Audio_Editor,AddDialogueEventByPasteCommand,audioMutation,audio/DialogueEvent/AddByPaste,,row System.Data.DataRow,True,,requiresInput,,已执行,已核对项目中的文件、状态、事件或对话路径数量
+Audio_Editor,RemoveDialogueEventCommand,audioMutation,audio/DialogueEvent/Remove,,row System.Data.DataRow,True,,requiresInput,,已执行,已核对项目中的文件、状态、事件或对话路径数量
+Audio_Editor,AddStateCommand,audioMutation,audio/StateGroup/Add,,row System.Data.DataRow,True,,requiresInput,,已执行,已核对项目中的文件、状态、事件或对话路径数量
+Audio_Editor,RemoveStateCommand,audioMutation,audio/StateGroup/Remove,,row System.Data.DataRow,True,,requiresInput,,已执行,已核对项目中的文件、状态、事件或对话路径数量
+Audio_Editor,ReloadFile,editor,editor/reload,Editors.Audio.AudioEditor.Presentation.AudioEditorViewModel,file Shared.Core.PackFiles.Models.PackFile,False,,typedPreview,,已执行,命令正常返回
+Audio_Editor,Drop,editor,editor/reorder,Editors.Audio.AudioEditor.Presentation.AudioEditorViewModel,"target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对项目中的文件、状态、事件或对话路径数量
+Audio_Editor,Redo,history,history/redo,,,False,,previewed,,,
+Audio_Editor,Undo,history,history/undo,,,False,,previewed,,,
+Audio_Editor,CompileAudioProjectCommand,binding,panel/CompileAudioProjectCommand,Editors.Audio.AudioEditor.Presentation.AudioEditorViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,LoadAudioProjectCommand,binding,panel/LoadAudioProjectCommand,Editors.Audio.AudioEditor.Presentation.AudioEditorViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,NewAudioProjectCommand,binding,panel/NewAudioProjectCommand,Editors.Audio.AudioEditor.Presentation.AudioEditorViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,OpenAudioProjectConverterCommand,binding,panel/OpenAudioProjectConverterCommand,Editors.Audio.AudioEditor.Presentation.AudioEditorViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,OpenAudioProjectMergerCommand,binding,panel/OpenAudioProjectMergerCommand,Editors.Audio.AudioEditor.Presentation.AudioEditorViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,OpenDialogueEventMergerCommand,binding,panel/OpenDialogueEventMergerCommand,Editors.Audio.AudioEditor.Presentation.AudioEditorViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,RedoCommand,binding,panel/RedoCommand,Editors.Audio.AudioEditor.Presentation.AudioEditorViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,RefreshSourceIdsCommand,binding,panel/RefreshSourceIdsCommand,Editors.Audio.AudioEditor.Presentation.AudioEditorViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,SaveAudioProjectCommand,binding,panel/SaveAudioProjectCommand,Editors.Audio.AudioEditor.Presentation.AudioEditorViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,UndoCommand,binding,panel/UndoCommand,Editors.Audio.AudioEditor.Presentation.AudioEditorViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,SetAudioFilesCommand,service,service/Editors.Audio.AudioEditor.Commands.AudioFilesExplorer.SetAudioFilesCommand/0,,"selectedAudioFiles System.Collections.Generic.List`1[Editors.Audio.AudioEditor.Presentation.Shared.Models.AudioFilesTreeNode], addToExistingAudioFiles System.Boolean",True,,requiresInput,,已执行,已核对项目中的文件、状态、事件或对话路径数量
+Audio_Editor,AddRowsToViewerCommand,service,service/Editors.Audio.AudioEditor.Commands.AudioProjectEditor.AddRowsToViewerCommand/0,,rows System.Collections.Generic.List`1[System.Data.DataRow],True,,requiresInput,,已执行,已核对项目中的文件、状态、事件或对话路径数量
+Audio_Editor,EditViewerRowsCommand,service,service/Editors.Audio.AudioEditor.Commands.AudioProjectViewer.EditViewerRowsCommand/0,,rows System.Collections.Generic.List`1[System.Data.DataRow],True,,requiresInput,,已执行,已核对项目中的文件、状态、事件或对话路径数量
+Audio_Editor,PasteViewerRowsCommand,service,service/Editors.Audio.AudioEditor.Commands.AudioProjectViewer.PasteViewerRowsCommand/0,,copiedRows System.Collections.Generic.List`1[System.Data.DataRow],True,,requiresInput,,已执行,已核对项目中的文件、状态、事件或对话路径数量
+Audio_Editor,RemoveViewerRowsCommand,service,service/Editors.Audio.AudioEditor.Commands.AudioProjectViewer.RemoveViewerRowsCommand/0,,rows System.Collections.Generic.List`1[System.Data.DataRow],True,,requiresInput,,已执行,已核对项目中的文件、状态、事件或对话路径数量
+Audio_Editor,OpenAudioProjectConverterWindowCommand,service,service/Editors.Audio.AudioEditor.Commands.Dialogs.OpenAudioProjectConverterWindowCommand/0,,,True,AudioProjectConverterWindow,previewed,,,
+Audio_Editor,OpenAudioProjectMergerWindowCommand,service,service/Editors.Audio.AudioEditor.Commands.Dialogs.OpenAudioProjectMergerWindowCommand/0,,,True,AudioProjectMergerWindow,previewed,,,
+Audio_Editor,OpenDialogueEventMergerWindowCommand,service,service/Editors.Audio.AudioEditor.Commands.Dialogs.OpenDialogueEventMergerWindowCommand/0,,,True,DialogueEventMergerWindow,previewed,,,
+Audio_Editor,OpenMovieFileSelectionWindowCommand,service,service/Editors.Audio.AudioEditor.Commands.Dialogs.OpenMovieFileSelectionWindowCommand/0,,,True,,previewed,,,
+Audio_Editor,OpenNewAudioProjectWindowCommand,service,service/Editors.Audio.AudioEditor.Commands.Dialogs.OpenNewAudioProjectWindowCommand/0,,,True,NewAudioProjectWindow,previewed,,,
+Audio_Editor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,已核对项目中的文件、状态、事件或对话路径数量
+Audio_Editor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,已核对项目中的文件、状态、事件或对话路径数量
+Audio_Editor,PlayWavCommand,binding,view/{modelId}/PlayWavCommand,Editors.Audio.AudioEditor.Presentation.Settings.SettingsViewModel,parameter? Editors.Audio.Shared.AudioProject.Models.AudioFile,True,,previewed,,,
+Audio_Editor,RemoveSelectedAudioFilesCommand,binding,view/{modelId}/RemoveSelectedAudioFilesCommand,Editors.Audio.AudioEditor.Presentation.Settings.SettingsViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,ResetSettingsCommand,binding,view/{modelId}/ResetSettingsCommand,Editors.Audio.AudioEditor.Presentation.Settings.SettingsViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,SetRecommendedVOSettingsCommand,binding,view/{modelId}/SetRecommendedVOSettingsCommand,Editors.Audio.AudioEditor.Presentation.Settings.SettingsViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,AddRowsToViewerCommand,binding,view/{modelId}/AddRowsToViewerCommand,Editors.Audio.AudioEditor.Presentation.AudioProjectEditor.AudioProjectEditorViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,AddToAudioFilesCommand,binding,view/{modelId}/AddToAudioFilesCommand,Editors.Audio.AudioEditor.Presentation.AudioFilesExplorer.AudioFilesExplorerViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,ClearTextCommand,binding,view/{modelId}/ClearTextCommand,Editors.Audio.AudioEditor.Presentation.AudioFilesExplorer.AudioFilesExplorerViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,CollapseOrExpandTreeCommand,binding,view/{modelId}/CollapseOrExpandTreeCommand,Editors.Audio.AudioEditor.Presentation.AudioFilesExplorer.AudioFilesExplorerViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,ImportWavFilesCommand,binding,view/{modelId}/ImportWavFilesCommand,Editors.Audio.AudioEditor.Presentation.AudioFilesExplorer.AudioFilesExplorerViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,PlayWavCommand,binding,view/{modelId}/PlayWavCommand,Editors.Audio.AudioEditor.Presentation.AudioFilesExplorer.AudioFilesExplorerViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,SetAudioFilesCommand,binding,view/{modelId}/SetAudioFilesCommand,Editors.Audio.AudioEditor.Presentation.AudioFilesExplorer.AudioFilesExplorerViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,CopyRowsCommand,binding,view/{modelId}/CopyRowsCommand,Editors.Audio.AudioEditor.Presentation.AudioProjectViewer.AudioProjectViewerViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,EditRowCommand,binding,view/{modelId}/EditRowCommand,Editors.Audio.AudioEditor.Presentation.AudioProjectViewer.AudioProjectViewerViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,PasteRowsCommand,binding,view/{modelId}/PasteRowsCommand,Editors.Audio.AudioEditor.Presentation.AudioProjectViewer.AudioProjectViewerViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,RemoveRowCommand,binding,view/{modelId}/RemoveRowCommand,Editors.Audio.AudioEditor.Presentation.AudioProjectViewer.AudioProjectViewerViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,CollapseOrExpandTreeCommand,binding,view/{modelId}/CollapseOrExpandTreeCommand,Editors.Audio.AudioEditor.Presentation.AudioProjectExplorer.AudioProjectExplorerViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,ResetFiltersCommand,binding,view/{modelId}/ResetFiltersCommand,Editors.Audio.AudioEditor.Presentation.AudioProjectExplorer.AudioProjectExplorerViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,ResetSearchQueryCommand,binding,view/{modelId}/ResetSearchQueryCommand,Editors.Audio.AudioEditor.Presentation.AudioProjectExplorer.AudioProjectExplorerViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,PauseCommand,binding,view/{modelId}/PauseCommand,Editors.Audio.WaveformVisualiser.Presentation.WaveformVisualiserViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,PlayCommand,binding,view/{modelId}/PlayCommand,Editors.Audio.WaveformVisualiser.Presentation.WaveformVisualiserViewModel,parameter? System.Object,True,,previewed,,,
+Audio_Editor,PlayPauseCommand,binding,view/{modelId}/PlayPauseCommand,Editors.Audio.WaveformVisualiser.Presentation.WaveformVisualiserViewModel,parameter? System.Object,True,,previewed,,,
+AudioExplorer_Editor,Drop,editor,editor/reorder,Editors.Audio.AudioExplorer.AudioExplorerViewModel,"target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+AudioExplorer_Editor,Redo,history,history/redo,,,False,,previewed,,,
+AudioExplorer_Editor,Undo,history,history/undo,,,False,,previewed,,,
+AudioExplorer_Editor,ExportSelectedAsWavCommand,binding,panel/ExportSelectedAsWavCommand,Editors.Audio.AudioExplorer.AudioExplorerViewModel,parameter? System.Object,True,,previewed,,,
+AudioExplorer_Editor,ExportSelectedAsWemCommand,binding,panel/ExportSelectedAsWemCommand,Editors.Audio.AudioExplorer.AudioExplorerViewModel,parameter? System.Object,True,,previewed,,,
+AudioExplorer_Editor,LoadAudioRepositoryForSelectedLanguagesCommand,binding,panel/LoadAudioRepositoryForSelectedLanguagesCommand,Editors.Audio.AudioExplorer.AudioExplorerViewModel,parameter? System.Object,True,,previewed,,,
+AudioExplorer_Editor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+AudioExplorer_Editor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+AudioExplorer_Editor,PauseCommand,binding,view/{modelId}/PauseCommand,Editors.Audio.WaveformVisualiser.Presentation.WaveformVisualiserViewModel,parameter? System.Object,True,,previewed,,,
+AudioExplorer_Editor,PlayCommand,binding,view/{modelId}/PlayCommand,Editors.Audio.WaveformVisualiser.Presentation.WaveformVisualiserViewModel,parameter? System.Object,True,,previewed,,,
+AudioExplorer_Editor,PlayPauseCommand,binding,view/{modelId}/PlayPauseCommand,Editors.Audio.WaveformVisualiser.Presentation.WaveformVisualiserViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,ReloadFile,editor,editor/reload,Editors.BmdEditor.ViewModels.BmdEditorViewModel,file Shared.Core.PackFiles.Models.PackFile,False,,typedPreview,,已执行,命令正常返回
+BMD_Editor,Drop,editor,editor/reorder,Editors.BmdEditor.ViewModels.BmdEditorViewModel,"target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+BMD_Editor,Redo,history,history/redo,,,False,,previewed,,,
+BMD_Editor,Undo,history,history/undo,,,False,,previewed,,,
+BMD_Editor,AddCscCommand,binding,panel/AddCscCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,AddDecalCommand,binding,panel/AddDecalCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,AddLightProbeCommand,binding,panel/AddLightProbeCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,AddPointLightCommand,binding,panel/AddPointLightCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,AddPolyMeshCommand,binding,panel/AddPolyMeshCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,AddPropCommand,binding,panel/AddPropCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,AddSoundCommand,binding,panel/AddSoundCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,AddSpotLightCommand,binding,panel/AddSpotLightCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,AddTerrainHoleCommand,binding,panel/AddTerrainHoleCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,AddVfxCommand,binding,panel/AddVfxCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,DeleteSelectedCommand,binding,panel/DeleteSelectedCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,ExportCommand,binding,panel/ExportCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,GizmoOffCommand,binding,panel/GizmoOffCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,GizmoRotateCommand,binding,panel/GizmoRotateCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,GizmoScaleCommand,binding,panel/GizmoScaleCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,GizmoTranslateCommand,binding,panel/GizmoTranslateCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,NavigateToReferencedFileCommand,binding,panel/NavigateToReferencedFileCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,NewCommand,binding,panel/NewCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,OpenCommand,binding,panel/OpenCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,RedoCommand,binding,panel/RedoCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,RefreshCommand,binding,panel/RefreshCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,SaveCommand,binding,panel/SaveCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,UndoCommand,binding,panel/UndoCommand,Editors.BmdEditor.ViewModels.BmdEditorViewModel,parameter? System.Object,True,,previewed,,,
+BMD_Editor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+BMD_Editor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+BMD_Editor,BoneSelectionCommand,service,service/GameWorld.Core.Commands.Bone.BoneSelectionCommand/0,,"selectedBones System.Collections.Generic.List`1[System.Int32], isAdd System.Boolean, isRemove System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Bone 1
+BMD_Editor,TransformBoneCommand,service,service/GameWorld.Core.Commands.Bone.TransformBoneCommand/0,,"selectedBones System.Collections.Generic.List`1[System.Int32], state GameWorld.Core.Components.Selection.BoneSelectionState",True,,requiresInput,,已执行,已入栈，模式和选中数 Bone 1，未模拟手柄拖动
+BMD_Editor,FaceSelectionCommand,service,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/0,,"selectedFace System.Int32, isAdd? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Face 1
+BMD_Editor,FaceSelectionCommand,service,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/1,,"selectedFaces System.Collections.Generic.List`1[System.Int32], isAdd? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Face 2
+BMD_Editor,ObjectSelectionCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/0,,"item GameWorld.Core.SceneNodes.ISelectable, isModification? System.Boolean, removeSelection? System.Boolean",True,,requiresInput,,已执行,已入栈，模式和选中数 Object 1
+BMD_Editor,ObjectSelectionCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/1,,"items System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.ISelectable], isModification? System.Boolean, removeSelection? System.Boolean",True,,requiresInput,,已执行,已入栈，模式和选中数 Object 1
+BMD_Editor,ObjectSelectionModeCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/0,,newMode GameWorld.Core.Components.Selection.GeometrySelectionMode,True,,typedPreview,,已执行,已入栈，模式和选中数 Object 0
+BMD_Editor,ObjectSelectionModeCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/1,,"selectedItem GameWorld.Core.SceneNodes.ISelectable, newMode GameWorld.Core.Components.Selection.GeometrySelectionMode",True,,requiresInput,,已执行,已入栈，模式和选中数 Bone 0
+BMD_Editor,TransformVertexCommand,service,service/GameWorld.Core.Commands.Vertex.TransformVertexCommand/0,,"geometryList System.Collections.Generic.List`1[GameWorld.Core.Rendering.Geometry.MeshObject], pivotPoint Microsoft.Xna.Framework.Vector3",True,,requiresInput,,已执行,AE 撤销栈已记录单位变换，未拖动手柄
+BMD_Editor,VertexSelectionCommand,service,service/GameWorld.Core.Commands.Vertex.VertexSelectionCommand/0,,"selectedVertices System.Collections.Generic.List`1[System.Int32], isAdd System.Boolean, isRemove System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Vertex 2
+Csc_Editor,ReloadFile,editor,editor/reload,Editors.CscEditor.ViewModels.CscEditorViewModel,file Shared.Core.PackFiles.Models.PackFile,False,,typedPreview,,已执行,命令正常返回
+Csc_Editor,Drop,editor,editor/reorder,Editors.CscEditor.ViewModels.CscEditorViewModel,"target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+Csc_Editor,Redo,history,history/redo,,,False,,previewed,,,
+Csc_Editor,Undo,history,history/undo,,,False,,previewed,,,
+Csc_Editor,AddAnimationCommand,binding,panel/AddAnimationCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,AddCameraCommand,binding,panel/AddCameraCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,AddCompositeSceneCommand,binding,panel/AddCompositeSceneCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,AddLocatorCommand,binding,panel/AddLocatorCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,AddModelCommand,binding,panel/AddModelCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,AddPointLightCommand,binding,panel/AddPointLightCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,AddPrefabCommand,binding,panel/AddPrefabCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,AddSfxCommand,binding,panel/AddSfxCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,AddSpotLightCommand,binding,panel/AddSpotLightCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,AddVariantModelCommand,binding,panel/AddVariantModelCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,AddVfxCommand,binding,panel/AddVfxCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,DeleteSelectedCommand,binding,panel/DeleteSelectedCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,DetachSelectedCommand,binding,panel/DetachSelectedCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,ElementTimelineClickCommand,binding,panel/ElementTimelineClickCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,FocusSelectedCommand,binding,panel/FocusSelectedCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,GizmoOffCommand,binding,panel/GizmoOffCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,GizmoRotateCommand,binding,panel/GizmoRotateCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,GizmoScaleCommand,binding,panel/GizmoScaleCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,GizmoTranslateCommand,binding,panel/GizmoTranslateCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,LookThroughCameraCommand,binding,panel/LookThroughCameraCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,NewCommand,binding,panel/NewCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,OpenCommand,binding,panel/OpenCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,PlayPauseCommand,binding,panel/PlayPauseCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,RedoCommand,binding,panel/RedoCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,ResetViewCommand,binding,panel/ResetViewCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,SaveCommand,binding,panel/SaveCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,StopCommand,binding,panel/StopCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,UndoCommand,binding,panel/UndoCommand,Editors.CscEditor.ViewModels.CscEditorViewModel,parameter? System.Object,True,,previewed,,,
+Csc_Editor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+Csc_Editor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+Csc_Editor,BoneSelectionCommand,service,service/GameWorld.Core.Commands.Bone.BoneSelectionCommand/0,,"selectedBones System.Collections.Generic.List`1[System.Int32], isAdd System.Boolean, isRemove System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Bone 1
+Csc_Editor,TransformBoneCommand,service,service/GameWorld.Core.Commands.Bone.TransformBoneCommand/0,,"selectedBones System.Collections.Generic.List`1[System.Int32], state GameWorld.Core.Components.Selection.BoneSelectionState",True,,requiresInput,,已执行,已入栈，模式和选中数 Bone 1，未模拟手柄拖动
+Csc_Editor,FaceSelectionCommand,service,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/0,,"selectedFace System.Int32, isAdd? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Face 1
+Csc_Editor,FaceSelectionCommand,service,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/1,,"selectedFaces System.Collections.Generic.List`1[System.Int32], isAdd? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Face 2
+Csc_Editor,ObjectSelectionCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/0,,"item GameWorld.Core.SceneNodes.ISelectable, isModification? System.Boolean, removeSelection? System.Boolean",True,,requiresInput,,已执行,已入栈，CSC 自动清除非场景元素的对象选择
+Csc_Editor,ObjectSelectionCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/1,,"items System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.ISelectable], isModification? System.Boolean, removeSelection? System.Boolean",True,,requiresInput,,已执行,已入栈，CSC 自动清除非场景元素的对象选择
+Csc_Editor,ObjectSelectionModeCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/0,,newMode GameWorld.Core.Components.Selection.GeometrySelectionMode,True,,typedPreview,,已执行,已入栈，模式和选中数 Object 0
+Csc_Editor,ObjectSelectionModeCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/1,,"selectedItem GameWorld.Core.SceneNodes.ISelectable, newMode GameWorld.Core.Components.Selection.GeometrySelectionMode",True,,requiresInput,,已执行,已入栈，模式和选中数 Bone 0
+Csc_Editor,TransformVertexCommand,service,service/GameWorld.Core.Commands.Vertex.TransformVertexCommand/0,,"geometryList System.Collections.Generic.List`1[GameWorld.Core.Rendering.Geometry.MeshObject], pivotPoint Microsoft.Xna.Framework.Vector3",True,,requiresInput,,已执行,AE 撤销栈已记录单位变换，未拖动手柄
+Csc_Editor,VertexSelectionCommand,service,service/GameWorld.Core.Commands.Vertex.VertexSelectionCommand/0,,"selectedVertices System.Collections.Generic.List`1[System.Int32], isAdd System.Boolean, isRemove System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Vertex 2
+Csc_Editor,ItemClickCommand,binding,timeline/{timelineId}/click,Shared.Ui.Common.Timeline.TimelineControl,item System.String,True,,typedPreview,,已执行,传入当前时间轴项目执行选择命令
+host-AboutWindow,OpenLicenseCommand,binding,view/{modelId}/OpenLicenseCommand,AssetEditor.ViewModels.AboutViewModel,parameter? System.Object,True,,previewed,0,,
+host-AboutWindow,OpenRepositoryCommand,binding,view/{modelId}/OpenRepositoryCommand,AssetEditor.ViewModels.AboutViewModel,parameter? System.Object,True,,previewed,0,,
+host-AboutWindow,OpenThirdPartyNoticesCommand,binding,view/{modelId}/OpenThirdPartyNoticesCommand,AssetEditor.ViewModels.AboutViewModel,parameter? System.Object,True,,previewed,0,,
+host-AudioProjectConverterWindow,CloseWindowActionCommand,binding,view/{modelId}/CloseWindowActionCommand,Editors.Audio.AudioProjectConverter.AudioProjectConverterViewModel,parameter? System.Object,True,,previewed,0,,
+host-AudioProjectConverterWindow,ProcessAudioProjectConversionCommand,binding,view/{modelId}/ProcessAudioProjectConversionCommand,Editors.Audio.AudioProjectConverter.AudioProjectConverterViewModel,parameter? System.Object,True,,previewed,0,,
+host-AudioProjectConverterWindow,SetBnksDirectoryPathCommand,binding,view/{modelId}/SetBnksDirectoryPathCommand,Editors.Audio.AudioProjectConverter.AudioProjectConverterViewModel,parameter? System.Object,True,,previewed,0,,
+host-AudioProjectConverterWindow,SetOutputDirectoryPathCommand,binding,view/{modelId}/SetOutputDirectoryPathCommand,Editors.Audio.AudioProjectConverter.AudioProjectConverterViewModel,parameter? System.Object,True,,previewed,0,,
+host-AudioProjectConverterWindow,SetSoundbanksInfoXmlPathCommand,binding,view/{modelId}/SetSoundbanksInfoXmlPathCommand,Editors.Audio.AudioProjectConverter.AudioProjectConverterViewModel,parameter? System.Object,True,,previewed,0,,
+host-AudioProjectConverterWindow,SetWemsDirectoryPathCommand,binding,view/{modelId}/SetWemsDirectoryPathCommand,Editors.Audio.AudioProjectConverter.AudioProjectConverterViewModel,parameter? System.Object,True,,previewed,0,,
+host-AudioProjectMergerWindow,CloseWindowActionCommand,binding,view/{modelId}/CloseWindowActionCommand,Editors.Audio.AudioProjectMerger.AudioProjectMergerViewModel,parameter? System.Object,True,,previewed,0,,
+host-AudioProjectMergerWindow,MergeAudioProjectsCommand,binding,view/{modelId}/MergeAudioProjectsCommand,Editors.Audio.AudioProjectMerger.AudioProjectMergerViewModel,parameter? System.Object,True,,previewed,0,,
+host-AudioProjectMergerWindow,SetBaseAudioProjectPathCommand,binding,view/{modelId}/SetBaseAudioProjectPathCommand,Editors.Audio.AudioProjectMerger.AudioProjectMergerViewModel,parameter? System.Object,True,,previewed,0,,
+host-AudioProjectMergerWindow,SetMergingAudioProjectPathCommand,binding,view/{modelId}/SetMergingAudioProjectPathCommand,Editors.Audio.AudioProjectMerger.AudioProjectMergerViewModel,parameter? System.Object,True,,previewed,0,,
+host-AudioProjectMergerWindow,SetOutputDirectoryPathCommand,binding,view/{modelId}/SetOutputDirectoryPathCommand,Editors.Audio.AudioProjectMerger.AudioProjectMergerViewModel,parameter? System.Object,True,,previewed,0,,
+host-BoneMappingWindow,AutoMapSelfAndChildrenByHierarchy,method,view/{modelId}/@AutoMapSelfAndChildrenByHierarchy,Editors.Shared.Core.Editors.BoneMapping.BoneMappingViewModel,,True,,previewed,0,,
+host-BoneMappingWindow,AutoMapSelfAndChildrenByName,method,view/{modelId}/@AutoMapSelfAndChildrenByName,Editors.Shared.Core.Editors.BoneMapping.BoneMappingViewModel,,True,,previewed,0,,
+host-BoneMappingWindow,ClearBindingSelf,method,view/{modelId}/@ClearBindingSelf,Editors.Shared.Core.Editors.BoneMapping.BoneMappingViewModel,,True,,previewed,0,,
+host-BoneMappingWindow,ClearBindingSelfAndChildren,method,view/{modelId}/@ClearBindingSelfAndChildren,Editors.Shared.Core.Editors.BoneMapping.BoneMappingViewModel,,True,,previewed,0,,
+host-BoneMappingWindow,CopyMappingToAllChildren,method,view/{modelId}/@CopyMappingToAllChildren,Editors.Shared.Core.Editors.BoneMapping.BoneMappingViewModel,,True,,previewed,0,,
+host-BoneMappingWindow,ClearMeshBonesFilterCommand,binding,view/{modelId}/ClearMeshBonesFilterCommand,Editors.Shared.Core.Editors.BoneMapping.BoneMappingViewModel,parameter? System.Object,True,,previewed,0,,
+host-BoneMappingWindow,ClearParentModelBonesFilterCommand,binding,view/{modelId}/ClearParentModelBonesFilterCommand,Editors.Shared.Core.Editors.BoneMapping.BoneMappingViewModel,parameter? System.Object,True,,previewed,0,,
+host-DialogueEventMergerWindow,CloseWindowActionCommand,binding,view/{modelId}/CloseWindowActionCommand,Editors.Audio.DialogueEventMerger.DialogueEventMergerViewModel,parameter? System.Object,True,,previewed,0,,
+host-DialogueEventMergerWindow,GenerateMergedDialogueEventSoundBankCommand,binding,view/{modelId}/GenerateMergedDialogueEventSoundBankCommand,Editors.Audio.DialogueEventMerger.DialogueEventMergerViewModel,parameter? System.Object,True,,previewed,0,,
+host-ExportWindow,BrowsePathCommandCommand,binding,view/{modelId}/BrowsePathCommandCommand,Editors.Shared.Core.ImportExport.Exporting.ExporterCoreViewModel,parameter? System.Object,True,,previewed,0,,
+host-ExportWindow,SelectAllAnimationsCommand,binding,view/{modelId}/SelectAllAnimationsCommand,Editors.GltfImportExport.Exporting.Presentation.RmvToGltf.RmvToGltfExporterViewModel,parameter? System.Object,True,,previewed,0,,
+host-ExportWindow,SelectNoneAnimationsCommand,binding,view/{modelId}/SelectNoneAnimationsCommand,Editors.GltfImportExport.Exporting.Presentation.RmvToGltf.RmvToGltfExporterViewModel,parameter? System.Object,True,,previewed,0,,
+host-NewAudioProjectWindow,CloseWindowActionCommand,binding,view/{modelId}/CloseWindowActionCommand,Editors.Audio.AudioEditor.Presentation.NewAudioProject.NewAudioProjectViewModel,parameter? System.Object,True,,previewed,0,,
+host-NewAudioProjectWindow,CreateAudioProjectCommand,binding,view/{modelId}/CreateAudioProjectCommand,Editors.Audio.AudioEditor.Presentation.NewAudioProject.NewAudioProjectViewModel,parameter? System.Object,True,,previewed,0,,
+host-NewAudioProjectWindow,SetNewFileLocationCommand,binding,view/{modelId}/SetNewFileLocationCommand,Editors.Audio.AudioEditor.Presentation.NewAudioProject.NewAudioProjectViewModel,parameter? System.Object,True,,previewed,0,,
+host-PhotoStudioWindow,HandleColourChangedCommand,binding,view/{modelId}/HandleColourChangedCommand,Shared.Ui.BaseDialogs.ColourPickerButton.ColourPickerViewModel,parameter? System.Object,True,,previewed,0,,
+host-PhotoStudioWindow,ImportSettingsCommand,binding,view/{modelId}/ImportSettingsCommand,Editors.KitbasherEditor.ChildEditors.PhotoStudio.PhotoStudioViewModel,parameter? System.Object,True,,previewed,0,,
+host-PhotoStudioWindow,RefreshCameraValuesCommand,binding,view/{modelId}/RefreshCameraValuesCommand,Editors.KitbasherEditor.ChildEditors.PhotoStudio.PhotoStudioViewModel,parameter? System.Object,True,,previewed,0,,
+host-PhotoStudioWindow,SaveSettingsCommand,binding,view/{modelId}/SaveSettingsCommand,Editors.KitbasherEditor.ChildEditors.PhotoStudio.PhotoStudioViewModel,parameter? System.Object,True,,previewed,0,,
+host-PhotoStudioWindow,TakeScreenshotCommand,binding,view/{modelId}/TakeScreenshotCommand,Editors.KitbasherEditor.ChildEditors.PhotoStudio.PhotoStudioViewModel,parameter? System.Object,True,,previewed,0,,
+host-PinToolWindow,AddSelectionToAffectMeshCollectionCommand,binding,view/{modelId}/AddSelectionToAffectMeshCollectionCommand,Editors.KitbasherEditor.ChildEditors.PinTool.PinToolViewModel,parameter? System.Object,True,,previewed,0,,
+host-PinToolWindow,ClearAffectedMeshCollectionCommand,binding,view/{modelId}/ClearAffectedMeshCollectionCommand,Editors.KitbasherEditor.ChildEditors.PinTool.PinToolViewModel,parameter? System.Object,True,,previewed,0,,
+host-RenderSettingsWindow,HandleColourChangedCommand,binding,view/{modelId}/HandleColourChangedCommand,Shared.Ui.BaseDialogs.ColourPickerButton.ColourPickerViewModel,parameter? System.Object,True,,previewed,0,,
+host-RenderSettingsWindow,HandleColourChangedCommand,binding,view/{modelId}/HandleColourChangedCommand,Shared.Ui.BaseDialogs.ColourPickerButton.ColourPickerViewModel,parameter? System.Object,True,,previewed,0,,
+host-RenderSettingsWindow,HandleColourChangedCommand,binding,view/{modelId}/HandleColourChangedCommand,Shared.Ui.BaseDialogs.ColourPickerButton.ColourPickerViewModel,parameter? System.Object,True,,previewed,0,,
+host-RenderSettingsWindow,HandleColourChangedCommand,binding,view/{modelId}/HandleColourChangedCommand,Shared.Ui.BaseDialogs.ColourPickerButton.ColourPickerViewModel,parameter? System.Object,True,,previewed,0,,
+host-RenderSettingsWindow,HandleColourChangedCommand,binding,view/{modelId}/HandleColourChangedCommand,Shared.Ui.BaseDialogs.ColourPickerButton.ColourPickerViewModel,parameter? System.Object,True,,previewed,0,,
+host-SaveDialogWindow,HandleBrowseLocationCommand,binding,view/{modelId}/HandleBrowseLocationCommand,Editors.KitbasherEditor.ChildEditors.SaveDialog.SaveDialogViewModel,parameter? System.Object,True,,previewed,0,,
+host-SaveDialogWindow,RevertLodSettingsToDefaultsCommand,binding,view/{modelId}/RevertLodSettingsToDefaultsCommand,Editors.KitbasherEditor.ChildEditors.SaveDialog.SaveDialogViewModel,parameter? System.Object,True,,previewed,0,,
+host-SettingsWindow,BrowseCommand,binding,view/{modelId}/BrowseCommand,AssetEditor.ViewModels.GamePathItem,parameter? System.Object,True,,previewed,0,,
+host-SettingsWindow,BrowseCommand,binding,view/{modelId}/BrowseCommand,AssetEditor.ViewModels.GamePathItem,parameter? System.Object,True,,previewed,0,,
+host-SettingsWindow,ClearRecentPackFilesCommand,binding,view/{modelId}/ClearRecentPackFilesCommand,AssetEditor.ViewModels.SettingsViewModel,parameter? System.Object,True,,previewed,0,,
+host-SettingsWindow,OpenApplicationFolderCommand,binding,view/{modelId}/OpenApplicationFolderCommand,AssetEditor.ViewModels.SettingsViewModel,parameter? System.Object,True,,previewed,0,,
+host-SettingsWindow,SaveCommand,binding,view/{modelId}/SaveCommand,AssetEditor.ViewModels.SettingsViewModel,parameter? System.Object,True,,previewed,0,,
+host-SettingsWindow,BrowseCommand,binding,view/{modelId}/BrowseCommand,AssetEditor.ViewModels.GamePathItem,parameter? System.Object,True,,previewed,0,,
+host-SettingsWindow,BrowseCommand,binding,view/{modelId}/BrowseCommand,AssetEditor.ViewModels.GamePathItem,parameter? System.Object,True,,previewed,0,,
+host-SettingsWindow,BrowseCommand,binding,view/{modelId}/BrowseCommand,AssetEditor.ViewModels.GamePathItem,parameter? System.Object,True,,previewed,0,,
+host-SettingsWindow,BrowseCommand,binding,view/{modelId}/BrowseCommand,AssetEditor.ViewModels.GamePathItem,parameter? System.Object,True,,previewed,0,,
+host-SettingsWindow,BrowseCommand,binding,view/{modelId}/BrowseCommand,AssetEditor.ViewModels.GamePathItem,parameter? System.Object,True,,previewed,0,,
+host-SettingsWindow,BrowseCommand,binding,view/{modelId}/BrowseCommand,AssetEditor.ViewModels.GamePathItem,parameter? System.Object,True,,previewed,0,,
+host-SettingsWindow,BrowseCommand,binding,view/{modelId}/BrowseCommand,AssetEditor.ViewModels.GamePathItem,parameter? System.Object,True,,previewed,0,,
+host-SettingsWindow,BrowseCommand,binding,view/{modelId}/BrowseCommand,AssetEditor.ViewModels.GamePathItem,parameter? System.Object,True,,previewed,0,,
+host,ClearTextCommand,binding,FileTree/ClearTextCommand,Shared.Ui.BaseDialogs.PackFileTree.PackFileBrowserViewModel,parameter? System.Object,True,,previewed,0,,
+host,DoubleClickCommand,binding,FileTree/DoubleClickCommand,Shared.Ui.BaseDialogs.PackFileTree.PackFileBrowserViewModel,parameter? Shared.Ui.BaseDialogs.PackFileTree.TreeNode,True,,previewed,0,,
+host,ClearAssetEditorFolderCommand,binding,MenuBar/ClearAssetEditorFolderCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,ClearConsoleCommand,binding,MenuBar/ClearConsoleCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,CreateNewPackCommand,binding,MenuBar/CreateNewPackCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,CreateNewProjectCommand,binding,MenuBar/CreateNewProjectCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,DownloadRmeCommand,binding,MenuBar/DownloadRmeCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,ImportPackAsProjectCommand,binding,MenuBar/ImportPackAsProjectCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,ImportReferencePackCommand,binding,MenuBar/ImportReferencePackCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,OpenAboutCommand,binding,MenuBar/OpenAboutCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,OpenAnimatedPropTutorialCommand,binding,MenuBar/OpenAnimatedPropTutorialCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,OpenAnimationBasicsTutorialCommand,binding,MenuBar/OpenAnimationBasicsTutorialCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,OpenAssetEdBasic0TutorialCommand,binding,MenuBar/OpenAssetEdBasic0TutorialCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,OpenAssetEdBasic1TutorialCommand,binding,MenuBar/OpenAssetEdBasic1TutorialCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,OpenAssetEditorFolderCommand,binding,MenuBar/OpenAssetEditorFolderCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,OpenDiscordCommand,binding,MenuBar/OpenDiscordCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,OpenGamePacksCommand,binding,MenuBar/OpenGamePacksCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? Shared.Core.Games.Game,True,,previewed,0,,
+host,OpenHelpCommand,binding,MenuBar/OpenHelpCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,OpenKostalynTutorialCommand,binding,MenuBar/OpenKostalynTutorialCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,OpenModdingWikiCommand,binding,MenuBar/OpenModdingWikiCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,OpenPackForEditingCommand,binding,MenuBar/OpenPackForEditingCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,OpenPatreonCommand,binding,MenuBar/OpenPatreonCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,OpenProjectFolderCommand,binding,MenuBar/OpenProjectFolderCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,OpenRecolouringModelsTutorialCommand,binding,MenuBar/OpenRecolouringModelsTutorialCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,OpenSettingsWindowCommand,binding,MenuBar/OpenSettingsWindowCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,OpenSkragTutorialCommand,binding,MenuBar/OpenSkragTutorialCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,OpenTzarGuardTutorialCommand,binding,MenuBar/OpenTzarGuardTutorialCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,PrintScopeCommand,binding,MenuBar/PrintScopeCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,False,,previewed,0,,
+host,PrintTrackedGraphicsResourcesCommand,binding,MenuBar/PrintTrackedGraphicsResourcesCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,SaveActivePackCommand,binding,MenuBar/SaveActivePackCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,True,,previewed,0,,
+host,TouchedFileRecorderExtractCommand,recorder,MenuBar/TouchedFileRecorderExtractCommand,,fileName System.String,False,,typedPreview,1,已执行,已检查返回数据或生成文件
+host,TouchedFileRecorderPrintCommand,binding,MenuBar/TouchedFileRecorderPrintCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,False,,previewed,1,,
+host,TouchedFileRecorderStartCommand,binding,MenuBar/TouchedFileRecorderStartCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,False,,previewed,1,,
+host,TouchedFileRecorderStopCommand,binding,MenuBar/TouchedFileRecorderStopCommand,AssetEditor.ViewModels.MenuBarViewModel,parameter? System.Object,False,,previewed,1,,
+host,GetGenericAnimationSets,campaign,campaign/fragments,,"source Shared.Core.PackFiles.Models.PackFile, query? System.String, offset? System.Int32",False,,requiresInput,5,已执行,已检查返回数据或生成文件
+host,FreezeRootBoneCommand,campaign,campaign/freeze,,"source Shared.Core.PackFiles.Models.PackFile, sourceSha256 System.String, targetPackId System.String, targetPath System.String",False,,requiresInput,1,已执行,已检查返回数据或生成文件
+host,GenerateFromBattleSetCommand,campaign,campaign/generate,,"source Shared.Core.PackFiles.Models.PackFile, sourceSha256 System.String, targetPackId System.String, targetPath System.String, fragment System.String, freezeRider? System.Boolean, forceGround? System.Boolean",False,,requiresInput,1,已执行,已检查返回数据或生成文件
+host,CreateWindow,editor,editor/window,,"file Shared.Core.PackFiles.Models.PackFile, editorId? System.String",True,Window,typedPreview,0,已打开窗口,Window
+host,CloseAllToolsCommand,binding,main/CloseAllToolsCommand,AssetEditor.ViewModels.MainViewModel,parameter? Shared.Core.ToolCreation.IEditorInterface,True,,previewed,1,,
+host,CloseOtherToolsCommand,binding,main/CloseOtherToolsCommand,AssetEditor.ViewModels.MainViewModel,parameter? Shared.Core.ToolCreation.IEditorInterface,True,,previewed,1,,
+host,CloseToolCommand,binding,main/CloseToolCommand,AssetEditor.ViewModels.MainViewModel,parameter? Shared.Core.ToolCreation.IEditorInterface,True,,previewed,1,,
+host,CloseToolsToLeftCommand,binding,main/CloseToolsToLeftCommand,AssetEditor.ViewModels.MainViewModel,parameter? Shared.Core.ToolCreation.IEditorInterface,True,,previewed,1,,
+host,CloseToolsToRightCommand,binding,main/CloseToolsToRightCommand,AssetEditor.ViewModels.MainViewModel,parameter? Shared.Core.ToolCreation.IEditorInterface,True,,previewed,1,,
+host,ClosingCommand,binding,main/ClosingCommand,AssetEditor.ViewModels.MainViewModel,parameter? System.Object,True,,previewed,0,,
+host,TogglePackFileExplorerCommand,binding,main/TogglePackFileExplorerCommand,AssetEditor.ViewModels.MainViewModel,parameter? System.Object,False,,previewed,2,,
+host,CreateExampleAnimationDbCommand,menu,menu/File/0/MenuBar.File.NewAnimPackWh3,,,True,,previewed,0,,
+host,CreateExampleAnimationDbCommand,menu,menu/File/1/MenuBar.File.NewAnimPack3K,,,True,,previewed,0,,
+host,RefreshGit,menu,menu/Git/0/GitManager.RefreshAll,,,True,,previewed,0,,
+host,HistoryGit,menu,menu/Git/1/GitManager.History,,,True,,previewed,0,,
+host,ManageGit,menu,menu/Git/2/GitManager.Manage,,,True,,previewed,0,,
+host,GenerateMetaJsonDataReportCommand,menu,menu/Reports/0/MenuBar.Reports.MetaJsons,,,True,,previewed,0,,
+host,GenerateDialogueEventInfoPrinterReportCommand,menu,menu/Reports/1/MenuBar.Reports.DialogueEventsStateGroups,,,True,,previewed,0,,
+host,DeepSearchCommand,menu,menu/Reports/10/MenuBar.Reports.Search,,,True,,previewed,0,,
+host,GenerateDialogueEventAndEventNamePrinterReportCommand,menu,menu/Reports/2/MenuBar.Reports.DialogueEventNames,,,True,,previewed,0,,
+host,Rmv2ReportCommand,menu,menu/Reports/3/MenuBar.Reports.Rmv2,,,True,,previewed,0,,
+host,BmdReportCommand,menu,menu/Reports/4/MenuBar.Reports.Bmd,,,True,,previewed,0,,
+host,GenerateMetaDataReportCommand,menu,menu/Reports/5/MenuBar.Reports.MetaData,,,True,,previewed,0,,
+host,FileListReportCommand,menu,menu/Reports/6/MenuBar.Reports.FileList,,,True,,previewed,0,,
+host,MaterialReportCommand,menu,menu/Reports/7/MenuBar.Reports.Materials,,,True,,previewed,0,,
+host,GenerateDatDumperReportCommand,menu,menu/Reports/8/MenuBar.Reports.DatDump,,,True,,previewed,0,,
+host,GenerateGamePacksReportCommand,menu,menu/Reports/9/MenuBar.Reports.GamePacks,,,True,,previewed,0,,
+host,OpenBlenderControlsSettingsCommand,menu,menu/View/0/Plugins.blender-controls.Open,,,True,,previewed,0,,
+host,OpenBlenderShortcutsCommand,menu,menu/View/1/Plugins.blender-controls.OpenHelp,,,True,,previewed,0,,
+host,OpenSelectionList,window,selection/open,,items System.String[],True,SelectionListWindow,requiresInput,0,已打开窗口,全选和取消全选均回读结果
+host,CreateNewPackCommand,service,service/AssetEditor.UiCommands.CreateNewPackCommand/0,,,True,,previewed,0,,
+host,CreateNewProjectCommand,service,service/AssetEditor.UiCommands.CreateNewProjectCommand/0,,,True,NewPackFileWindow,previewed,1,,
+host,ImportPackAsAsProjectCommand,service,service/AssetEditor.UiCommands.ImportPackAsAsProjectCommand/0,,,True,,previewed,0,,
+host,ImportReferencePackCommand,service,service/AssetEditor.UiCommands.ImportReferencePackCommand/0,,,True,,previewed,0,,
+host,OpenAboutWindowCommand,service,service/AssetEditor.UiCommands.OpenAboutWindowCommand/0,,,True,AboutWindow,previewed,1,,
+host,OpenGamePackCommand,service,service/AssetEditor.UiCommands.OpenGamePackCommand/0,,game Shared.Core.Games.Game,True,,typedPreview,0,已执行,game loaded
+host,OpenPackForEditingCommand,service,service/AssetEditor.UiCommands.OpenPackForEditingCommand/0,,,True,,previewed,0,,
+host,OpenProjectCommand,service,service/AssetEditor.UiCommands.OpenProjectCommand/0,,,True,,previewed,0,,
+host,OpenSettingsDialogCommand,service,service/AssetEditor.UiCommands.OpenSettingsDialogCommand/0,,,True,SettingsWindow,previewed,1,,
+host,OpenUpdaterWindowCommand,service,service/AssetEditor.UiCommands.OpenUpdaterWindowCommand/0,,newerReleases System.Collections.Generic.List`1[Octokit.Release],True,UpdaterWindow,requiresInput,0,已打开窗口,UpdaterWindow
+host,PrintScopesCommand,service,service/AssetEditor.UiCommands.PrintScopesCommand/0,,,False,,previewed,1,,
+host,PrintTrackedGraphicsResourcesCommand,service,service/AssetEditor.UiCommands.PrintTrackedGraphicsResourcesCommand/0,,,True,,previewed,0,,
+host,GenerateDialogueEventAndEventNamePrinterReportCommand,service,service/Editors.Audio.Reports.GenerateDialogueEventAndEventNamePrinterReportCommand/0,,,True,,previewed,0,,
+host,GenerateDialogueEventInfoPrinterReportCommand,service,service/Editors.Audio.Reports.GenerateDialogueEventInfoPrinterReportCommand/0,,,True,,previewed,0,,
+host,GenerateMetaDataReportCommand,service,service/Editors.Reports.Animation.GenerateMetaDataReportCommand/0,,,True,,previewed,0,,
+host,GenerateDatDumperReportCommand,service,service/Editors.Reports.Audio.GenerateDatDumperReportCommand/0,,,True,,previewed,0,,
+host,BmdReportCommand,service,service/Editors.Reports.Bmd.BmdReportCommand/0,,,True,,previewed,0,,
+host,DeepSearchCommand,service,service/Editors.Reports.DeepSearch.DeepSearchCommand/0,,,True,,previewed,0,,
+host,FileListReportCommand,service,service/Editors.Reports.Files.FileListReportCommand/0,,,True,,previewed,0,,
+host,GenerateGamePacksReportCommand,service,service/Editors.Reports.Files.GenerateGamePacksReportCommand/0,,,True,,previewed,0,,
+host,MaterialReportCommand,service,service/Editors.Reports.Geometry.MaterialReportCommand/0,,,True,,previewed,0,,
+host,Rmv2ReportCommand,service,service/Editors.Reports.Geometry.Rmv2ReportCommand/0,,,True,,previewed,0,,
+host,ClosePackContainerFileCommand,tree,tree/MainApplication/0/ClosePackContainerFileCommand,,"packId System.String, path? System.String",True,,previewed,0,已执行,命令正常返回
+host,SetAsEditablePackCommand,tree,tree/MainApplication/1/SetAsEditablePackCommand,,"packId System.String, path? System.String",True,,previewed,0,已执行,命令正常返回
+host,CreateFolderCommand,tree,tree/MainApplication/10/CreateFolderCommand,,"packId System.String, path? System.String",True,,previewed,0,已执行,命令正常返回
+host,DuplicateFileCommand,tree,tree/MainApplication/11/DuplicateFileCommand,,"packId System.String, path? System.String",True,,previewed,0,已执行,命令正常返回
+host,RenameNodeCommand,tree,tree/MainApplication/12/RenameNodeCommand,,"packId System.String, path? System.String",True,,previewed,0,已执行,命令正常返回
+host,DeleteNodeCommand,tree,tree/MainApplication/13/DeleteNodeCommand,,"packId System.String, path? System.String",True,,previewed,0,已执行,命令正常返回
+host,CopyNodePathCommand,tree,tree/MainApplication/14/CopyNodePathCommand,,"packId System.String, path? System.String",True,,previewed,0,未执行,会改写系统剪贴板
+host,ToggleIgnoredForSerializationCommand,tree,tree/MainApplication/15/ToggleIgnoredForSerializationCommand,,"packId System.String, path? System.String",True,,previewed,0,已执行,命令正常返回
+host,ExportToDirectoryCommand,tree,tree/MainApplication/16/ExportToDirectoryCommand,,"packId System.String, path? System.String",True,,previewed,0,已执行,exported fixture file read back
+host,AdvancedExportCommand,tree,tree/MainApplication/17/AdvancedExportCommand,,"packId System.String, path? System.String",True,,previewed,0,已打开窗口,隔离窗口已取消，未执行文件转换
+host,ExportCAVp8AsWebMCommand,tree,tree/MainApplication/18/ExportCAVp8AsWebMCommand,,"packId System.String, path? System.String",True,,previewed,0,未执行,原生 WebM 需要电影事件和匹配的 WEM，单帧无声测试文件没有配套音频
+host,ExportCAVp8AsIvfCommand,tree,tree/MainApplication/19/ExportCAVp8AsIvfCommand,,"packId System.String, path? System.String",True,,previewed,0,已执行,命令正常返回
+host,SavePackFileContainerCommand,tree,tree/MainApplication/2/SavePackFileContainerCommand,,"packId System.String, path? System.String",True,,previewed,0,已执行,命令正常返回
+host,ExportBmdAsTerryProjectCommand,tree,tree/MainApplication/20/ExportBmdAsTerryProjectCommand,,"packId System.String, path? System.String",True,,previewed,0,已执行,命令正常返回
+host,RmvToTextCommand,tree,tree/MainApplication/21/RmvToTextCommand,,"packId System.String, path? System.String",True,,previewed,0,未执行,生成后会调用系统资源管理器定位报告
+host,ExpandNodeCommand,tree,tree/MainApplication/22/ExpandNodeCommand,,"packId System.String, path? System.String",False,,previewed,1,已执行,命令正常返回
+host,CollapseNodeCommand,tree,tree/MainApplication/23/CollapseNodeCommand,,"packId System.String, path? System.String",False,,previewed,1,已执行,命令正常返回
+host,OpenPackInFileExplorerCommand,tree,tree/MainApplication/24/OpenPackInFileExplorerCommand,,"packId System.String, path? System.String",True,,previewed,0,未执行,会启动系统资源管理器
+host,OpenNodeInHxDCommand,tree,tree/MainApplication/25/OpenNodeInHxDCommand,,"packId System.String, path? System.String",True,,previewed,0,未执行,会启动外部 HxD
+host,OpenNodeInNotepadCommand,tree,tree/MainApplication/26/OpenNodeInNotepadCommand,,"packId System.String, path? System.String",True,,previewed,0,未执行,会启动外部文本编辑器
+host,SaveAsPackFileContainerCommand,tree,tree/MainApplication/3/SaveAsPackFileContainerCommand,,"packId System.String, path? System.String",True,,previewed,0,已执行,命令正常返回
+host,ChangeOutputLocationCommand,tree,tree/MainApplication/4/ChangeOutputLocationCommand,,"packId System.String, path? System.String",True,,previewed,0,已执行,命令正常返回
+host,ReloadPackFromDiskCommand,tree,tree/MainApplication/5/ReloadPackFromDiskCommand,,"packId System.String, path? System.String",True,,previewed,0,已执行,命令正常返回
+host,CopyToEditablePackCommand,tree,tree/MainApplication/6/CopyToEditablePackCommand,,"packId System.String, path? System.String",True,,previewed,0,已执行,命令正常返回
+host,ImportFileCommand,tree,tree/MainApplication/7/ImportFileCommand,,"packId System.String, path? System.String",True,,previewed,0,已执行,命令正常返回
+host,ImportDirectoryCommand,tree,tree/MainApplication/8/ImportDirectoryCommand,,"packId System.String, path? System.String",True,,previewed,0,已执行,命令正常返回
+host,AdvancedImportCommand,tree,tree/MainApplication/9/AdvancedImportCommand,,"packId System.String, path? System.String",True,,previewed,0,已打开窗口,隔离窗口已取消，未执行文件转换
+host,ExpandNodeCommand,tree,tree/Simple/0/ExpandNodeCommand,,"packId System.String, path? System.String",False,,previewed,0,已执行,命令正常返回
+host,CollapseNodeCommand,tree,tree/Simple/1/CollapseNodeCommand,,"packId System.String, path? System.String",False,,previewed,0,已执行,命令正常返回
+host,CreateFolderCommand,tree,tree/Simple/2/CreateFolderCommand,,"packId System.String, path? System.String",True,,previewed,0,已执行,命令正常返回
+Kitbash_Editor-Animation,FirstFrameCommand,binding,panel/FirstFrameCommand,Editors.KitbasherEditor.Core.Animation.AnimationControllerViewModel,parameter? System.Object,True,,contextDependent,,,
+Kitbash_Editor-Animation,LastFrameCommand,binding,panel/LastFrameCommand,Editors.KitbasherEditor.Core.Animation.AnimationControllerViewModel,parameter? System.Object,True,,contextDependent,,,
+Kitbash_Editor-Animation,NextFrameCommand,binding,panel/NextFrameCommand,Editors.KitbasherEditor.Core.Animation.AnimationControllerViewModel,parameter? System.Object,True,,contextDependent,,,
+Kitbash_Editor-Animation,PausePlayCommand,binding,panel/PausePlayCommand,Editors.KitbasherEditor.Core.Animation.AnimationControllerViewModel,parameter? System.Object,True,,contextDependent,,,
+Kitbash_Editor-Animation,PrivFrameCommand,binding,panel/PrivFrameCommand,Editors.KitbasherEditor.Core.Animation.AnimationControllerViewModel,parameter? System.Object,True,,contextDependent,,,
+Kitbash_Editor-MenuBar-TransformTool,ApplyCommand,binding,panel/ApplyCommand,Editors.KitbasherEditor.Core.MenuBarViews.TransformToolViewModel,parameter? System.Object,True,,contextDependent,,,
+Kitbash_Editor-SceneNodeEditor-CurrentEditor-Material,SetDefaultMatrixIndexCommand,binding,panel/SetDefaultMatrixIndexCommand,Editors.KitbasherEditor.Core.SceneNodeEditor.Nodes.Mesh.Weighted.WeightedMaterialViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor-SceneNodeEditor-CurrentEditor-Material,SetDefaultParentMatrixIndexCommand,binding,panel/SetDefaultParentMatrixIndexCommand,Editors.KitbasherEditor.Core.SceneNodeEditor.Nodes.Mesh.Weighted.WeightedMaterialViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,CanImport,editor,editor/canImport,Editors.KitbasherEditor.Core.KitbasherViewModel,file Shared.Core.PackFiles.Models.PackFile,False,,typedPreview,,已执行,命令正常返回
+Kitbash_Editor,ReloadFile,editor,editor/reload,Editors.KitbasherEditor.Core.KitbasherViewModel,file Shared.Core.PackFiles.Models.PackFile,False,,typedPreview,,已执行,命令正常返回
+Kitbash_Editor,Drop,editor,editor/reorder,Editors.KitbasherEditor.Core.KitbasherViewModel,"target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+Kitbash_Editor,Redo,history,history/redo,,,False,,previewed,,,
+Kitbash_Editor,Undo,history,history/undo,,,False,,previewed,,,
+Kitbash_Editor,CopyPivotToAllMeshesCommand,binding,mesh/CopyPivotToAllMeshesCommand,Editors.KitbasherEditor.Core.SceneNodeEditor.Nodes.Mesh.Geometry.MeshViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,InspectSceneNode,method,scene/inspect,Editors.KitbasherEditor.Core.SceneNodeEditor.SceneNodeEditorViewModel,nodeId System.String,True,,typedPreview,,已执行,切换网格面板和主节点面板
+Kitbash_Editor,OpenMeshFitterToolCommand,service,service/Editors.KitbasherEditor.ChildEditors.MeshFitter.OpenMeshFitterToolCommand/0,,,True,MeshFitterWindow,previewed,,,
+Kitbash_Editor,OpenPhotoStudioCommand,service,service/Editors.KitbasherEditor.ChildEditors.PhotoStudio.OpenPhotoStudioCommand/0,,,True,PhotoStudioWindow,previewed,,,
+Kitbash_Editor,PinMeshToVertexCommand,service,service/Editors.KitbasherEditor.ChildEditors.PinTool.Commands.PinMeshToVertexCommand/0,,"meshesToPin System.Collections.Generic.IEnumerable`1[GameWorld.Core.SceneNodes.Rmv2MeshNode], source GameWorld.Core.SceneNodes.Rmv2MeshNode, vertexId System.Int32",True,,typedPreview,,已执行,AE 已记入撤销栈
+Kitbash_Editor,SkinWrapRiggingCommand,service,service/Editors.KitbasherEditor.ChildEditors.PinTool.Commands.SkinWrapRiggingCommand/0,,"giveAnimationTo System.Collections.Generic.IEnumerable`1[GameWorld.Core.SceneNodes.Rmv2MeshNode], takeAnimationFrom System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.Rmv2MeshNode]",True,,typedPreview,,已执行,AE 已记入撤销栈
+Kitbash_Editor,OpenPinToolCommand,service,service/Editors.KitbasherEditor.ChildEditors.PinTool.UiCommands.OpenPinToolCommand/0,,,True,PinToolWindow,previewed,,,
+Kitbash_Editor,OpenReriggingToolCommand,service,service/Editors.KitbasherEditor.ChildEditors.ReRiggingTool.OpenReriggingToolCommand/0,,,True,ReRiggingWindow,previewed,,,
+Kitbash_Editor,RemapBoneIndexesCommand,service,service/Editors.KitbasherEditor.ChildEditors.ReRiggingTool.RemapBoneIndexesCommand/0,,"meshNodeList System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.Rmv2MeshNode], mapping System.Collections.Generic.List`1[GameWorld.Core.Rendering.Geometry.IndexRemapping], newSkeletonName System.String",True,,requiresInput,,已执行,AE 已记入撤销栈
+Kitbash_Editor,SaveAsCommand,service,service/Editors.KitbasherEditor.ChildEditors.SaveDialog.SaveAsCommand/0,,,True,SaveDialogWindow,previewed,,,
+Kitbash_Editor,SaveCommand,service,service/Editors.KitbasherEditor.ChildEditors.SaveDialog.SaveCommand/0,,,True,,previewed,,,
+Kitbash_Editor,OpenVertexDebuggerCommand,service,service/Editors.KitbasherEditor.ChildEditors.VertexDebugger.OpenVertexDebuggerCommand/0,,,True,VertexDebuggerWindow,previewed,,,
+Kitbash_Editor,AddObjectsToGroupCommand,service,service/Editors.KitbasherEditor.Commands.AddObjectsToGroupCommand/0,,"groupToAddItemsTo GameWorld.Core.SceneNodes.GroupNode, itemsToAdd System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.ISelectable]",True,,requiresInput,,已执行,AE 已记入撤销栈
+Kitbash_Editor,AssignMaterialFromOtherMeshCommand,service,service/Editors.KitbasherEditor.Commands.AssignMaterialFromOtherMeshCommand/0,,"materialToAssign GameWorld.Core.Rendering.Materials.Shaders.CapabilityMaterial, meshesToAssignTo System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.Rmv2MeshNode]",True,,typedPreview,,已执行,AE 已记入撤销栈
+Kitbash_Editor,CombineMeshCommand,service,service/Editors.KitbasherEditor.Commands.CombineMeshCommand/0,,objectsToCombine System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.ISelectable],True,,typedPreview,,已执行,AE 已记入撤销栈
+Kitbash_Editor,ConstructPrimitiveCommand,service,service/Editors.KitbasherEditor.Commands.ConstructPrimitiveCommand/0,,primitiveType Editors.KitbasherEditor.Commands.PrimitiveType,True,,typedPreview,,已执行,AE 已记入撤销栈
+Kitbash_Editor,ConvertFacesToVertexSelectionCommand,service,service/Editors.KitbasherEditor.Commands.ConvertFacesToVertexSelectionCommand/0,,currentSelectionState GameWorld.Core.Components.Selection.FaceSelectionState,True,,requiresInput,,已执行,已入栈，模式和选中数 Vertex 3
+Kitbash_Editor,CreateAnimatedMeshPoseCommand,service,service/Editors.KitbasherEditor.Commands.CreateAnimatedMeshPoseCommand/0,,"meshNodes System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.Rmv2MeshNode], frame GameWorld.Core.Animation.AnimationFrame, convertToStaticFrame? System.Boolean",True,,requiresInput,,已执行,AE 已记入撤销栈
+Kitbash_Editor,DeleteFaceCommand,service,service/Editors.KitbasherEditor.Commands.DeleteFaceCommand/0,,"geoObject GameWorld.Core.Rendering.Geometry.MeshObject, facesToDelete System.Collections.Generic.List`1[System.Int32]",True,,typedPreview,,已执行,AE 已记入撤销栈
+Kitbash_Editor,DeleteObjectsCommand,service,service/Editors.KitbasherEditor.Commands.DeleteObjectsCommand/0,,itemToDelete GameWorld.Core.SceneNodes.ISceneNode,True,,typedPreview,,已执行,AE 已记入撤销栈
+Kitbash_Editor,DeleteObjectsCommand,service,service/Editors.KitbasherEditor.Commands.DeleteObjectsCommand/1,,itemsToDelete System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.ISelectable],True,,typedPreview,,已执行,AE 已记入撤销栈
+Kitbash_Editor,DivideObjectIntoSubmeshesCommand,service,service/Editors.KitbasherEditor.Commands.DivideObjectIntoSubmeshesCommand/0,,"objectToSplit GameWorld.Core.SceneNodes.IEditableGeometry, combineOverlappingVertexes System.Boolean",True,,requiresInput,,已执行,AE 已记入撤销栈
+Kitbash_Editor,DuplicateFacesCommand,service,service/Editors.KitbasherEditor.Commands.DuplicateFacesCommand/0,,"geoObject GameWorld.Core.SceneNodes.ISelectable, facesToDelete System.Collections.Generic.List`1[System.Int32], deleteOriginal System.Boolean",True,,typedPreview,,已执行,AE 已记入撤销栈
+Kitbash_Editor,DuplicateObjectCommand,service,service/Editors.KitbasherEditor.Commands.DuplicateObjectCommand/0,,objectsToCopy System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.ISceneNode],True,,typedPreview,,已执行,AE 已记入撤销栈
+Kitbash_Editor,GroupObjectsCommand,service,service/Editors.KitbasherEditor.Commands.GroupObjectsCommand/0,,"parent GameWorld.Core.SceneNodes.ISceneNode, itemsToGroup System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.ISelectable]",True,,typedPreview,,已执行,AE 已记入撤销栈
+Kitbash_Editor,ReduceMeshCommand,service,service/Editors.KitbasherEditor.Commands.ReduceMeshCommand/0,,"meshList System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.Rmv2MeshNode], factor System.Single",True,,typedPreview,,已执行,AE 已记入撤销栈
+Kitbash_Editor,SetPivotPointCommand,service,service/Editors.KitbasherEditor.Commands.SetPivotPointCommand/0,,"meshes System.Collections.Generic.IEnumerable`1[GameWorld.Core.SceneNodes.Rmv2MeshNode], newPivot Microsoft.Xna.Framework.Vector3",True,,typedPreview,,已执行,AE 已记入撤销栈
+Kitbash_Editor,UnGroupObjectsCommand,service,service/Editors.KitbasherEditor.Commands.UnGroupObjectsCommand/0,,"parent GameWorld.Core.SceneNodes.ISceneNode, itemsToUngroup System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.ISelectable], groupNode GameWorld.Core.SceneNodes.ISceneNode",True,,typedPreview,,已执行,AE 已记入撤销栈
+Kitbash_Editor,AssignMaterialFromOtherMeshUiCommand,service,service/Editors.KitbasherEditor.UiCommands.AssignMaterialFromOtherMeshUiCommand/0,,,True,,previewed,,,
+Kitbash_Editor,BrowseForReferenceCommand,service,service/Editors.KitbasherEditor.UiCommands.BrowseForReferenceCommand/0,,,True,,previewed,,,
+Kitbash_Editor,ConstructBoxUiCommand,service,service/Editors.KitbasherEditor.UiCommands.ConstructBoxUiCommand/0,,,True,,previewed,,,
+Kitbash_Editor,ConstructPlaneUiCommand,service,service/Editors.KitbasherEditor.UiCommands.ConstructPlaneUiCommand/0,,,True,,previewed,,,
+Kitbash_Editor,ConstructSphereUiCommand,service,service/Editors.KitbasherEditor.UiCommands.ConstructSphereUiCommand/0,,,True,,previewed,,,
+Kitbash_Editor,ConvertFaceToVertexCommand,service,service/Editors.KitbasherEditor.UiCommands.ConvertFaceToVertexCommand/0,,,True,,previewed,,,
+Kitbash_Editor,CopyTexturesToPackCommand,service,service/Editors.KitbasherEditor.UiCommands.CopyTexturesToPackCommand/0,,mainNode GameWorld.Core.SceneNodes.MainEditableNode,True,,requiresInput,,已执行,命令正常返回
+Kitbash_Editor,CreateStaticMeshCommand,service,service/Editors.KitbasherEditor.UiCommands.CreateStaticMeshCommand/0,,,True,,previewed,,,
+Kitbash_Editor,DeleteLodsCommand,service,service/Editors.KitbasherEditor.UiCommands.DeleteLodsCommand/0,,,True,,previewed,,,
+Kitbash_Editor,DeleteObjectCommand,service,service/Editors.KitbasherEditor.UiCommands.DeleteObjectCommand/0,,,True,,previewed,,,
+Kitbash_Editor,DivideSubMeshCommand,service,service/Editors.KitbasherEditor.UiCommands.DivideSubMeshCommand/0,,,True,,previewed,,,
+Kitbash_Editor,DuplicateObjectCommand,service,service/Editors.KitbasherEditor.UiCommands.DuplicateObjectCommand/0,,,True,,previewed,,,
+Kitbash_Editor,ExpandFaceSelectionCommand,service,service/Editors.KitbasherEditor.UiCommands.ExpandFaceSelectionCommand/0,,,True,,previewed,,,
+Kitbash_Editor,FaceSelectionModeCommand,service,service/Editors.KitbasherEditor.UiCommands.FaceSelectionModeCommand/0,,,True,,previewed,,,
+Kitbash_Editor,FocusCameraCommand,service,service/Editors.KitbasherEditor.UiCommands.FocusCameraCommand/0,,,True,,previewed,,,
+Kitbash_Editor,GroupItemsCommand,service,service/Editors.KitbasherEditor.UiCommands.GroupItemsCommand/0,,,True,,previewed,,,
+Kitbash_Editor,ImportGeneralReferenceCommand,service,service/Editors.KitbasherEditor.UiCommands.ImportGeneralReferenceCommand/0,,,True,,previewed,,,
+Kitbash_Editor,ImportKarlHammerReferenceCommand,service,service/Editors.KitbasherEditor.UiCommands.ImportKarlHammerReferenceCommand/0,,,True,,previewed,,,
+Kitbash_Editor,ImportReferenceMeshCommand,service,service/Editors.KitbasherEditor.UiCommands.ImportReferenceMeshCommand/0,,file Shared.Core.PackFiles.Models.PackFile,True,,typedPreview,,已执行,命令正常返回
+Kitbash_Editor,ImportReferenceMeshCommand,service,service/Editors.KitbasherEditor.UiCommands.ImportReferenceMeshCommand/1,,path System.String,True,,typedPreview,,已执行,命令正常返回
+Kitbash_Editor,MergeObjectsCommand,service,service/Editors.KitbasherEditor.UiCommands.MergeObjectsCommand/0,,,True,,previewed,,,
+Kitbash_Editor,MoveGizmoModeCommand,service,service/Editors.KitbasherEditor.UiCommands.MoveGizmoModeCommand/0,,,True,,previewed,,,
+Kitbash_Editor,ObjectSelectionModeCommand,service,service/Editors.KitbasherEditor.UiCommands.ObjectSelectionModeCommand/0,,,True,,previewed,,,
+Kitbash_Editor,OpenModelCommand,service,service/Editors.KitbasherEditor.UiCommands.OpenModelCommand/0,,,True,,previewed,,,
+Kitbash_Editor,OpenRenderSettingsWindowCommand,service,service/Editors.KitbasherEditor.UiCommands.OpenRenderSettingsWindowCommand/0,,,True,RenderSettingsWindow,previewed,,,
+Kitbash_Editor,QuickExportPosedMeshCommand,service,service/Editors.KitbasherEditor.UiCommands.QuickExportPosedMeshCommand/0,,,True,,previewed,,,
+Kitbash_Editor,ReduceMeshCommand,service,service/Editors.KitbasherEditor.UiCommands.ReduceMeshCommand/0,,,True,,previewed,,,
+Kitbash_Editor,ResetCameraCommand,service,service/Editors.KitbasherEditor.UiCommands.ResetCameraCommand/0,,,True,,previewed,,,
+Kitbash_Editor,RotateGizmoModeCommand,service,service/Editors.KitbasherEditor.UiCommands.RotateGizmoModeCommand/0,,,True,,previewed,,,
+Kitbash_Editor,ScaleGizmoDownCommand,service,service/Editors.KitbasherEditor.UiCommands.ScaleGizmoDownCommand/0,,,True,,previewed,,,
+Kitbash_Editor,ScaleGizmoModeCommand,service,service/Editors.KitbasherEditor.UiCommands.ScaleGizmoModeCommand/0,,,True,,previewed,,,
+Kitbash_Editor,ScaleGizmoUpCommand,service,service/Editors.KitbasherEditor.UiCommands.ScaleGizmoUpCommand/0,,,True,,previewed,,,
+Kitbash_Editor,SelectGizmoModeCommand,service,service/Editors.KitbasherEditor.UiCommands.SelectGizmoModeCommand/0,,,True,,previewed,,,
+Kitbash_Editor,SortMeshesCommand,service,service/Editors.KitbasherEditor.UiCommands.SortMeshesCommand/0,,,True,,previewed,,,
+Kitbash_Editor,ToggleViewSelectedCommand,service,service/Editors.KitbasherEditor.UiCommands.ToggleViewSelectedCommand/0,,,True,,previewed,,,
+Kitbash_Editor,UndoCommand,service,service/Editors.KitbasherEditor.UiCommands.UndoCommand/0,,,True,,previewed,,,
+Kitbash_Editor,VertexSelectionModeCommand,service,service/Editors.KitbasherEditor.UiCommands.VertexSelectionModeCommand/0,,,True,,previewed,,,
+Kitbash_Editor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+Kitbash_Editor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+Kitbash_Editor,BoneSelectionCommand,service,service/GameWorld.Core.Commands.Bone.BoneSelectionCommand/0,,"selectedBones System.Collections.Generic.List`1[System.Int32], isAdd System.Boolean, isRemove System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Bone 1
+Kitbash_Editor,TransformBoneCommand,service,service/GameWorld.Core.Commands.Bone.TransformBoneCommand/0,,"selectedBones System.Collections.Generic.List`1[System.Int32], state GameWorld.Core.Components.Selection.BoneSelectionState",True,,requiresInput,,已执行,已入栈，模式和选中数 Bone 1，未模拟手柄拖动
+Kitbash_Editor,FaceSelectionCommand,service,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/0,,"selectedFace System.Int32, isAdd? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Face 1
+Kitbash_Editor,FaceSelectionCommand,service,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/1,,"selectedFaces System.Collections.Generic.List`1[System.Int32], isAdd? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Face 2
+Kitbash_Editor,ObjectSelectionCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/0,,"item GameWorld.Core.SceneNodes.ISelectable, isModification? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Object 1
+Kitbash_Editor,ObjectSelectionCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/1,,"items System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.ISelectable], isModification? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Object 1
+Kitbash_Editor,ObjectSelectionModeCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/0,,newMode GameWorld.Core.Components.Selection.GeometrySelectionMode,True,,typedPreview,,已执行,已入栈，模式和选中数 Object 0
+Kitbash_Editor,ObjectSelectionModeCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/1,,"selectedItem GameWorld.Core.SceneNodes.ISelectable, newMode GameWorld.Core.Components.Selection.GeometrySelectionMode",True,,typedPreview,,已执行,已入栈，模式和选中数 Bone 0
+Kitbash_Editor,TransformVertexCommand,service,service/GameWorld.Core.Commands.Vertex.TransformVertexCommand/0,,"geometryList System.Collections.Generic.List`1[GameWorld.Core.Rendering.Geometry.MeshObject], pivotPoint Microsoft.Xna.Framework.Vector3",True,,typedPreview,,已执行,AE 撤销栈已记录单位变换，未拖动手柄
+Kitbash_Editor,VertexSelectionCommand,service,service/GameWorld.Core.Commands.Vertex.VertexSelectionCommand/0,,"selectedVertices System.Collections.Generic.List`1[System.Int32], isAdd System.Boolean, isRemove System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Vertex 2
+Kitbash_Editor,HandleBrowseTextureCommand,binding,view/{modelId}/HandleBrowseTextureCommand,Editors.KitbasherEditor.Core.SceneNodeEditor.Nodes.Mesh.Material.ShaderTexture.ShaderTextureViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,HandleClearTextureCommand,binding,view/{modelId}/HandleClearTextureCommand,Editors.KitbasherEditor.Core.SceneNodeEditor.Nodes.Mesh.Material.ShaderTexture.ShaderTextureViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,HandlePreviewTextureCommand,binding,view/{modelId}/HandlePreviewTextureCommand,Editors.KitbasherEditor.Core.SceneNodeEditor.Nodes.Mesh.Material.ShaderTexture.ShaderTextureViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,HandleBrowseTextureCommand,binding,view/{modelId}/HandleBrowseTextureCommand,Editors.KitbasherEditor.Core.SceneNodeEditor.Nodes.Mesh.Material.ShaderTexture.ShaderTextureViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,HandleClearTextureCommand,binding,view/{modelId}/HandleClearTextureCommand,Editors.KitbasherEditor.Core.SceneNodeEditor.Nodes.Mesh.Material.ShaderTexture.ShaderTextureViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,HandlePreviewTextureCommand,binding,view/{modelId}/HandlePreviewTextureCommand,Editors.KitbasherEditor.Core.SceneNodeEditor.Nodes.Mesh.Material.ShaderTexture.ShaderTextureViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,HandleBrowseTextureCommand,binding,view/{modelId}/HandleBrowseTextureCommand,Editors.KitbasherEditor.Core.SceneNodeEditor.Nodes.Mesh.Material.ShaderTexture.ShaderTextureViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,HandleClearTextureCommand,binding,view/{modelId}/HandleClearTextureCommand,Editors.KitbasherEditor.Core.SceneNodeEditor.Nodes.Mesh.Material.ShaderTexture.ShaderTextureViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,HandlePreviewTextureCommand,binding,view/{modelId}/HandlePreviewTextureCommand,Editors.KitbasherEditor.Core.SceneNodeEditor.Nodes.Mesh.Material.ShaderTexture.ShaderTextureViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,FirstFrameCommand,binding,view/{modelId}/FirstFrameCommand,Editors.KitbasherEditor.Core.Animation.AnimationControllerViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,LastFrameCommand,binding,view/{modelId}/LastFrameCommand,Editors.KitbasherEditor.Core.Animation.AnimationControllerViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,NextFrameCommand,binding,view/{modelId}/NextFrameCommand,Editors.KitbasherEditor.Core.Animation.AnimationControllerViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,PausePlayCommand,binding,view/{modelId}/PausePlayCommand,Editors.KitbasherEditor.Core.Animation.AnimationControllerViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,PrivFrameCommand,binding,view/{modelId}/PrivFrameCommand,Editors.KitbasherEditor.Core.Animation.AnimationControllerViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,HandleBrowseTextureCommand,binding,view/{modelId}/HandleBrowseTextureCommand,Editors.KitbasherEditor.Core.SceneNodeEditor.Nodes.Mesh.Material.ShaderTexture.ShaderTextureViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,HandleClearTextureCommand,binding,view/{modelId}/HandleClearTextureCommand,Editors.KitbasherEditor.Core.SceneNodeEditor.Nodes.Mesh.Material.ShaderTexture.ShaderTextureViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,HandlePreviewTextureCommand,binding,view/{modelId}/HandlePreviewTextureCommand,Editors.KitbasherEditor.Core.SceneNodeEditor.Nodes.Mesh.Material.ShaderTexture.ShaderTextureViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,HandleBrowseTextureCommand,binding,view/{modelId}/HandleBrowseTextureCommand,Editors.KitbasherEditor.Core.SceneNodeEditor.Nodes.Mesh.Material.ShaderTexture.ShaderTextureViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,HandleClearTextureCommand,binding,view/{modelId}/HandleClearTextureCommand,Editors.KitbasherEditor.Core.SceneNodeEditor.Nodes.Mesh.Material.ShaderTexture.ShaderTextureViewModel,parameter? System.Object,True,,previewed,,,
+Kitbash_Editor,HandlePreviewTextureCommand,binding,view/{modelId}/HandlePreviewTextureCommand,Editors.KitbasherEditor.Core.SceneNodeEditor.Nodes.Mesh.Material.ShaderTexture.ShaderTextureViewModel,parameter? System.Object,True,,previewed,,,
+Meta_Editor,ReloadFile,editor,editor/reload,Editors.AnimationMeta.Presentation.MetaDataEditorViewModel,file Shared.Core.PackFiles.Models.PackFile,False,,typedPreview,,已执行,命令正常返回
+Meta_Editor,Drop,editor,editor/reorder,Editors.AnimationMeta.Presentation.MetaDataEditorViewModel,"target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+Meta_Editor,Redo,history,history/redo,,,False,,previewed,,,
+Meta_Editor,Undo,history,history/undo,,,False,,previewed,,,
+Meta_Editor,CopyActionCommand,binding,panel/CopyActionCommand,Editors.AnimationMeta.Presentation.MetaDataEditorViewModel,parameter? System.Object,True,,previewed,,,
+Meta_Editor,DeleteActionCommand,binding,panel/DeleteActionCommand,Editors.AnimationMeta.Presentation.MetaDataEditorViewModel,parameter? System.Object,True,,previewed,,,
+Meta_Editor,MoveDownActionCommand,binding,panel/MoveDownActionCommand,Editors.AnimationMeta.Presentation.MetaDataEditorViewModel,parameter? System.Object,True,,previewed,,,
+Meta_Editor,MoveUpActionCommand,binding,panel/MoveUpActionCommand,Editors.AnimationMeta.Presentation.MetaDataEditorViewModel,parameter? System.Object,True,,previewed,,,
+Meta_Editor,NewActionCommand,binding,panel/NewActionCommand,Editors.AnimationMeta.Presentation.MetaDataEditorViewModel,parameter? System.Object,True,,previewed,,,
+Meta_Editor,OpenActionCommand,binding,panel/OpenActionCommand,Editors.AnimationMeta.Presentation.MetaDataEditorViewModel,parameter? System.Object,True,,previewed,,,
+Meta_Editor,PasteActionCommand,binding,panel/PasteActionCommand,Editors.AnimationMeta.Presentation.MetaDataEditorViewModel,parameter? System.Object,True,,previewed,,,
+Meta_Editor,RedoCommand,binding,panel/RedoCommand,Editors.AnimationMeta.Presentation.MetaDataEditorViewModel,parameter? System.Object,True,,previewed,,,
+Meta_Editor,SaveActionCommand,binding,panel/SaveActionCommand,Editors.AnimationMeta.Presentation.MetaDataEditorViewModel,parameter? System.Object,True,,previewed,,,
+Meta_Editor,UndoCommand,binding,panel/UndoCommand,Editors.AnimationMeta.Presentation.MetaDataEditorViewModel,parameter? System.Object,True,,previewed,,,
+Meta_Editor,CopyPastCommand,service,service/Editors.AnimationMeta.MetaEditor.Commands.CopyPastCommand/0,,,True,,previewed,,,
+Meta_Editor,DeleteEntryCommand,service,service/Editors.AnimationMeta.MetaEditor.Commands.DeleteEntryCommand/0,,controller Editors.AnimationMeta.Presentation.MetaDataEditorViewModel,True,,requiresInput,,已执行,命令正常返回
+Meta_Editor,MoveEntryCommand,service,service/Editors.AnimationMeta.MetaEditor.Commands.MoveEntryCommand/0,,,True,,previewed,,,
+Meta_Editor,NewEntryCommand,service,service/Editors.AnimationMeta.MetaEditor.Commands.NewEntryCommand/0,,controller Editors.AnimationMeta.Presentation.MetaDataEditorViewModel,True,NewMetaDataEntryWindow,requiresInput,,已提交窗口,NewMetaDataEntryWindow，提交后核对列表项数
+Meta_Editor,OpenMetaFileCommand,service,service/Editors.AnimationMeta.MetaEditor.Commands.OpenMetaFileCommand/0,,,True,,previewed,,,
+Meta_Editor,SaveCommand,service,service/Editors.AnimationMeta.MetaEditor.Commands.SaveCommand/0,,,True,,previewed,,,
+Meta_Editor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+Meta_Editor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+MountTool_Editor-AttachedMountChange,RefitSet,method,panel/@RefitSet,AnimationEditor.MountAnimationCreator.ViewModels.AttachedMountChangeViewModel,,True,,previewed,,,
+MountTool_Editor-AttachedMountChange,SaveSlot,method,panel/@SaveSlot,AnimationEditor.MountAnimationCreator.ViewModels.AttachedMountChangeViewModel,,True,,previewed,,,
+MountTool_Editor-AttachedRiders,ConvertRiderToAttached,method,panel/@ConvertRiderToAttached,AnimationEditor.MountAnimationCreator.ViewModels.AttachedRiderConversionViewModel,,True,,previewed,,,
+MountTool_Editor-AttachedRiders,ConvertRiderToSynchronized,method,panel/@ConvertRiderToSynchronized,AnimationEditor.MountAnimationCreator.ViewModels.AttachedRiderConversionViewModel,,True,,previewed,,,
+MountTool_Editor-AttachedRiders,ConvertSetToAttached,method,panel/@ConvertSetToAttached,AnimationEditor.MountAnimationCreator.ViewModels.AttachedRiderConversionViewModel,,True,,previewed,,,
+MountTool_Editor-AttachedRiders,ConvertSetToSynchronized,method,panel/@ConvertSetToSynchronized,AnimationEditor.MountAnimationCreator.ViewModels.AttachedRiderConversionViewModel,,True,,previewed,,,
+MountTool_Editor-AttachedRiders,SaveConvertedAnimation,method,panel/@SaveConvertedAnimation,AnimationEditor.MountAnimationCreator.ViewModels.AttachedRiderConversionViewModel,,True,,previewed,,,
+MountTool_Editor-AttachPoint,BrowseAttachSkeleton,method,panel/@BrowseAttachSkeleton,AnimationEditor.MountAnimationCreator.ViewModels.AttachPointViewModel,,True,,previewed,,,
+MountTool_Editor,Drop,editor,editor/reorder,AnimationEditor.MountAnimationCreator.MountAnimationCreatorViewModel,"target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+MountTool_Editor,Redo,history,history/redo,,,False,,previewed,,,
+MountTool_Editor,Undo,history,history/undo,,,False,,previewed,,,
+MountTool_Editor,BatchProcessUsingFragmentsAction,method,panel/@BatchProcessUsingFragmentsAction,AnimationEditor.MountAnimationCreator.MountAnimationCreatorViewModel,,True,,previewed,,,
+MountTool_Editor,CopyAnimation,method,panel/@CopyAnimation,AnimationEditor.MountAnimationCreator.MountAnimationCreatorViewModel,,True,,previewed,,,
+MountTool_Editor,CreateMountAnimationAction,method,panel/@CreateMountAnimationAction,AnimationEditor.MountAnimationCreator.MountAnimationCreatorViewModel,,True,,previewed,,,
+MountTool_Editor,ResetTool,method,panel/@ResetTool,AnimationEditor.MountAnimationCreator.MountAnimationCreatorViewModel,,True,,previewed,,,
+MountTool_Editor,SaveCurrentAnimationAction,method,panel/@SaveCurrentAnimationAction,AnimationEditor.MountAnimationCreator.MountAnimationCreatorViewModel,,True,,previewed,,,
+MountTool_Editor,SetMountVertex,method,panel/@SetMountVertex,AnimationEditor.MountAnimationCreator.MountAnimationCreatorViewModel,,True,,previewed,,,
+MountTool_Editor,FocusCameraCommand,binding,panel/FocusCameraCommand,AnimationEditor.MountAnimationCreator.MountAnimationCreatorViewModel,parameter? System.Object,True,,previewed,,,
+MountTool_Editor,RedoCommand,binding,panel/RedoCommand,AnimationEditor.MountAnimationCreator.MountAnimationCreatorViewModel,parameter? System.Object,True,,previewed,,,
+MountTool_Editor,ResetCameraCommand,binding,panel/ResetCameraCommand,AnimationEditor.MountAnimationCreator.MountAnimationCreatorViewModel,parameter? System.Object,True,,previewed,,,
+MountTool_Editor,UndoCommand,binding,panel/UndoCommand,AnimationEditor.MountAnimationCreator.MountAnimationCreatorViewModel,parameter? System.Object,True,,previewed,,,
+MountTool_Editor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+MountTool_Editor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+MountTool_Editor,BoneSelectionCommand,service,service/GameWorld.Core.Commands.Bone.BoneSelectionCommand/0,,"selectedBones System.Collections.Generic.List`1[System.Int32], isAdd System.Boolean, isRemove System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Bone 1
+MountTool_Editor,TransformBoneCommand,service,service/GameWorld.Core.Commands.Bone.TransformBoneCommand/0,,"selectedBones System.Collections.Generic.List`1[System.Int32], state GameWorld.Core.Components.Selection.BoneSelectionState",True,,requiresInput,,已执行,已入栈，模式和选中数 Bone 1，未模拟手柄拖动
+MountTool_Editor,FaceSelectionCommand,service,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/0,,"selectedFace System.Int32, isAdd? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Face 1
+MountTool_Editor,FaceSelectionCommand,service,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/1,,"selectedFaces System.Collections.Generic.List`1[System.Int32], isAdd? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Face 2
+MountTool_Editor,ObjectSelectionCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/0,,"item GameWorld.Core.SceneNodes.ISelectable, isModification? System.Boolean, removeSelection? System.Boolean",True,,requiresInput,,已执行,已入栈，模式和选中数 Object 1
+MountTool_Editor,ObjectSelectionCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/1,,"items System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.ISelectable], isModification? System.Boolean, removeSelection? System.Boolean",True,,requiresInput,,已执行,已入栈，模式和选中数 Object 1
+MountTool_Editor,ObjectSelectionModeCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/0,,newMode GameWorld.Core.Components.Selection.GeometrySelectionMode,True,,typedPreview,,已执行,已入栈，模式和选中数 Object 0
+MountTool_Editor,ObjectSelectionModeCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/1,,"selectedItem GameWorld.Core.SceneNodes.ISelectable, newMode GameWorld.Core.Components.Selection.GeometrySelectionMode",True,,requiresInput,,已执行,已入栈，模式和选中数 Bone 0
+MountTool_Editor,TransformVertexCommand,service,service/GameWorld.Core.Commands.Vertex.TransformVertexCommand/0,,"geometryList System.Collections.Generic.List`1[GameWorld.Core.Rendering.Geometry.MeshObject], pivotPoint Microsoft.Xna.Framework.Vector3",True,,requiresInput,,已执行,AE 撤销栈已记录单位变换，未拖动手柄
+MountTool_Editor,VertexSelectionCommand,service,service/GameWorld.Core.Commands.Vertex.VertexSelectionCommand/0,,"selectedVertices System.Collections.Generic.List`1[System.Int32], isAdd System.Boolean, isRemove System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Vertex 2
+MountTool_Editor,BrowseAnimation,method,view/{modelId}/@BrowseAnimation,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+MountTool_Editor,BrowseMesh,method,view/{modelId}/@BrowseMesh,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+MountTool_Editor,BrowseMetaFile,method,view/{modelId}/@BrowseMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+MountTool_Editor,BrowsePersistMetaFile,method,view/{modelId}/@BrowsePersistMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+MountTool_Editor,ClearMetaFile,method,view/{modelId}/@ClearMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+MountTool_Editor,ClearPersistMetaFile,method,view/{modelId}/@ClearPersistMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+MountTool_Editor,ViewFragment,method,view/{modelId}/@ViewFragment,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+MountTool_Editor,SetAnimationFirstFrame,method,view/{modelId}/@SetAnimationFirstFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+MountTool_Editor,SetAnimationLastFrame,method,view/{modelId}/@SetAnimationLastFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+MountTool_Editor,SetAnimationNextFrame,method,view/{modelId}/@SetAnimationNextFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+MountTool_Editor,SetAnimationPrivFrame,method,view/{modelId}/@SetAnimationPrivFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+MountTool_Editor,ToggleAnimationPausePlay,method,view/{modelId}/@ToggleAnimationPausePlay,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+MountTool_Editor,TimelineItemClickCommand,binding,view/{modelId}/TimelineItemClickCommand,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,parameter? System.Object,True,,previewed,,,
+MountTool_Editor,BrowseAnimation,method,view/{modelId}/@BrowseAnimation,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+MountTool_Editor,BrowseMesh,method,view/{modelId}/@BrowseMesh,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+MountTool_Editor,BrowseMetaFile,method,view/{modelId}/@BrowseMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+MountTool_Editor,BrowsePersistMetaFile,method,view/{modelId}/@BrowsePersistMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+MountTool_Editor,ClearMetaFile,method,view/{modelId}/@ClearMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+MountTool_Editor,ClearPersistMetaFile,method,view/{modelId}/@ClearPersistMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+MountTool_Editor,ViewFragment,method,view/{modelId}/@ViewFragment,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+MusicDat_Editor,ReloadFile,editor,editor/reload,Editors.MusicDatEditor.ViewModels.MusicDatEditorViewModel,file Shared.Core.PackFiles.Models.PackFile,True,,typedPreview,,已执行,命令正常返回
+MusicDat_Editor,Drop,editor,editor/reorder,Editors.MusicDatEditor.ViewModels.MusicDatEditorViewModel,"target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+MusicDat_Editor,Redo,history,history/redo,,,False,,previewed,,,
+MusicDat_Editor,Undo,history,history/undo,,,False,,previewed,,,
+MusicDat_Editor,FindInAudioExplorerCommand,binding,panel/FindInAudioExplorerCommand,Editors.MusicDatEditor.ViewModels.MusicDatEditorViewModel,parameter? System.Object,True,,previewed,,,
+MusicDat_Editor,OpenCommand,binding,panel/OpenCommand,Editors.MusicDatEditor.ViewModels.MusicDatEditorViewModel,parameter? System.Object,True,,previewed,,,
+MusicDat_Editor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+MusicDat_Editor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+MusicProject_Editor,ReloadFile,editor,editor/reload,Editors.MusicProjectEditor.ViewModels.MusicProjectEditorViewModel,file Shared.Core.PackFiles.Models.PackFile,False,,typedPreview,,已执行,命令正常返回
+MusicProject_Editor,Drop,editor,editor/reorder,Editors.MusicProjectEditor.ViewModels.MusicProjectEditorViewModel,"target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+MusicProject_Editor,Redo,history,history/redo,,,False,,previewed,,,
+MusicProject_Editor,Undo,history,history/undo,,,False,,previewed,,,
+MusicProject_Editor,AddAudioCommand,binding,panel/AddAudioCommand,Editors.MusicProjectEditor.ViewModels.MusicProjectEditorViewModel,parameter? System.Object,True,,previewed,,,
+MusicProject_Editor,AddBranchCommand,binding,panel/AddBranchCommand,Editors.MusicProjectEditor.ViewModels.MusicProjectEditorViewModel,parameter? System.Object,True,,previewed,,,
+MusicProject_Editor,AddCultureCommand,binding,panel/AddCultureCommand,Editors.MusicProjectEditor.ViewModels.MusicProjectEditorViewModel,parameter? System.Object,True,,previewed,,,
+MusicProject_Editor,BuildCommand,binding,panel/BuildCommand,Editors.MusicProjectEditor.ViewModels.MusicProjectEditorViewModel,parameter? System.Object,True,,previewed,,,
+MusicProject_Editor,EditCultureCommand,binding,panel/EditCultureCommand,Editors.MusicProjectEditor.ViewModels.MusicProjectEditorViewModel,parameter? System.Object,True,,previewed,,,
+MusicProject_Editor,NewCommand,binding,panel/NewCommand,Editors.MusicProjectEditor.ViewModels.MusicProjectEditorViewModel,parameter? System.Object,True,,previewed,,,
+MusicProject_Editor,OpenCommand,binding,panel/OpenCommand,Editors.MusicProjectEditor.ViewModels.MusicProjectEditorViewModel,parameter? System.Object,True,,previewed,,,
+MusicProject_Editor,RedoCommand,binding,panel/RedoCommand,Editors.MusicProjectEditor.ViewModels.MusicProjectEditorViewModel,parameter? System.Object,True,,previewed,,,
+MusicProject_Editor,RemoveAudioCommand,binding,panel/RemoveAudioCommand,Editors.MusicProjectEditor.ViewModels.MusicProjectEditorViewModel,parameter? System.Object,True,,previewed,,,
+MusicProject_Editor,RemoveBranchCommand,binding,panel/RemoveBranchCommand,Editors.MusicProjectEditor.ViewModels.MusicProjectEditorViewModel,parameter? System.Object,True,,previewed,,,
+MusicProject_Editor,RemoveCultureCommand,binding,panel/RemoveCultureCommand,Editors.MusicProjectEditor.ViewModels.MusicProjectEditorViewModel,parameter? System.Object,True,,previewed,,,
+MusicProject_Editor,SaveProjectCommand,binding,panel/SaveProjectCommand,Editors.MusicProjectEditor.ViewModels.MusicProjectEditorViewModel,parameter? System.Object,True,,previewed,,,
+MusicProject_Editor,UndoCommand,binding,panel/UndoCommand,Editors.MusicProjectEditor.ViewModels.MusicProjectEditorViewModel,parameter? System.Object,True,,previewed,,,
+MusicProject_Editor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+MusicProject_Editor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+SuperView_Editor,ReloadFile,editor,editor/reload,Editors.SuperView.SuperViewViewModel,file Shared.Core.PackFiles.Models.PackFile,False,,typedPreview,,已执行,命令正常返回
+SuperView_Editor,Drop,editor,editor/reorder,Editors.SuperView.SuperViewViewModel,"target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+SuperView_Editor,Redo,history,history/redo,,,False,,previewed,,,
+SuperView_Editor,Undo,history,history/undo,,,False,,previewed,,,
+SuperView_Editor,CreateAnimationMetaFile,method,panel/@CreateAnimationMetaFile,Editors.SuperView.SuperViewViewModel,,True,,previewed,,,
+SuperView_Editor,CreatePersistentMetaFile,method,panel/@CreatePersistentMetaFile,Editors.SuperView.SuperViewViewModel,,True,,previewed,,,
+SuperView_Editor,RefreshAction,method,panel/@RefreshAction,Editors.SuperView.SuperViewViewModel,,True,,previewed,,,
+SuperView_Editor,BrowseAuraVfxCommand,binding,panel/BrowseAuraVfxCommand,Editors.SuperView.SuperViewViewModel,parameter? System.Object,True,,previewed,,,
+SuperView_Editor,BrowseWeaponVfxCommand,binding,panel/BrowseWeaponVfxCommand,Editors.SuperView.SuperViewViewModel,parameter? System.Object,True,,previewed,,,
+SuperView_Editor,ClearAuraVfxCommand,binding,panel/ClearAuraVfxCommand,Editors.SuperView.SuperViewViewModel,parameter? System.Object,True,,previewed,,,
+SuperView_Editor,ClearWeaponVfxCommand,binding,panel/ClearWeaponVfxCommand,Editors.SuperView.SuperViewViewModel,parameter? System.Object,True,,previewed,,,
+SuperView_Editor,FocusCameraCommand,binding,panel/FocusCameraCommand,Editors.SuperView.SuperViewViewModel,parameter? System.Object,True,,previewed,,,
+SuperView_Editor,FocusSelectedTagCommand,binding,panel/FocusSelectedTagCommand,Editors.SuperView.SuperViewViewModel,parameter? System.Object,True,,previewed,,,
+SuperView_Editor,RedoCommand,binding,panel/RedoCommand,Editors.SuperView.SuperViewViewModel,parameter? System.Object,True,,previewed,,,
+SuperView_Editor,RedoEditIn3DCommand,binding,panel/RedoEditIn3DCommand,Editors.SuperView.SuperViewViewModel,parameter? System.Object,True,,previewed,,,
+SuperView_Editor,ResetCameraCommand,binding,panel/ResetCameraCommand,Editors.SuperView.SuperViewViewModel,parameter? System.Object,True,,previewed,,,
+SuperView_Editor,UndoCommand,binding,panel/UndoCommand,Editors.SuperView.SuperViewViewModel,parameter? System.Object,True,,previewed,,,
+SuperView_Editor,UndoEditIn3DCommand,binding,panel/UndoEditIn3DCommand,Editors.SuperView.SuperViewViewModel,parameter? System.Object,True,,previewed,,,
+SuperView_Editor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+SuperView_Editor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+SuperView_Editor,BoneSelectionCommand,service,service/GameWorld.Core.Commands.Bone.BoneSelectionCommand/0,,"selectedBones System.Collections.Generic.List`1[System.Int32], isAdd System.Boolean, isRemove System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Bone 1
+SuperView_Editor,TransformBoneCommand,service,service/GameWorld.Core.Commands.Bone.TransformBoneCommand/0,,"selectedBones System.Collections.Generic.List`1[System.Int32], state GameWorld.Core.Components.Selection.BoneSelectionState",True,,requiresInput,,已执行,已入栈，模式和选中数 Bone 1，未模拟手柄拖动
+SuperView_Editor,FaceSelectionCommand,service,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/0,,"selectedFace System.Int32, isAdd? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Face 1
+SuperView_Editor,FaceSelectionCommand,service,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/1,,"selectedFaces System.Collections.Generic.List`1[System.Int32], isAdd? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Face 2
+SuperView_Editor,ObjectSelectionCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/0,,"item GameWorld.Core.SceneNodes.ISelectable, isModification? System.Boolean, removeSelection? System.Boolean",True,,requiresInput,,已执行,已入栈，模式和选中数 Object 1
+SuperView_Editor,ObjectSelectionCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/1,,"items System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.ISelectable], isModification? System.Boolean, removeSelection? System.Boolean",True,,requiresInput,,已执行,已入栈，模式和选中数 Object 1
+SuperView_Editor,ObjectSelectionModeCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/0,,newMode GameWorld.Core.Components.Selection.GeometrySelectionMode,True,,typedPreview,,已执行,已入栈，模式和选中数 Object 0
+SuperView_Editor,ObjectSelectionModeCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/1,,"selectedItem GameWorld.Core.SceneNodes.ISelectable, newMode GameWorld.Core.Components.Selection.GeometrySelectionMode",True,,requiresInput,,已执行,已入栈，模式和选中数 Bone 0
+SuperView_Editor,TransformVertexCommand,service,service/GameWorld.Core.Commands.Vertex.TransformVertexCommand/0,,"geometryList System.Collections.Generic.List`1[GameWorld.Core.Rendering.Geometry.MeshObject], pivotPoint Microsoft.Xna.Framework.Vector3",True,,requiresInput,,已执行,AE 撤销栈已记录单位变换，未拖动手柄
+SuperView_Editor,VertexSelectionCommand,service,service/GameWorld.Core.Commands.Vertex.VertexSelectionCommand/0,,"selectedVertices System.Collections.Generic.List`1[System.Int32], isAdd System.Boolean, isRemove System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Vertex 2
+SuperView_Editor,BrowseAnimation,method,view/{modelId}/@BrowseAnimation,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+SuperView_Editor,BrowseMesh,method,view/{modelId}/@BrowseMesh,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+SuperView_Editor,BrowseMetaFile,method,view/{modelId}/@BrowseMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+SuperView_Editor,BrowsePersistMetaFile,method,view/{modelId}/@BrowsePersistMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+SuperView_Editor,ClearMetaFile,method,view/{modelId}/@ClearMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+SuperView_Editor,ClearPersistMetaFile,method,view/{modelId}/@ClearPersistMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+SuperView_Editor,ViewFragment,method,view/{modelId}/@ViewFragment,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+SuperView_Editor,SetAnimationFirstFrame,method,view/{modelId}/@SetAnimationFirstFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+SuperView_Editor,SetAnimationLastFrame,method,view/{modelId}/@SetAnimationLastFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+SuperView_Editor,SetAnimationNextFrame,method,view/{modelId}/@SetAnimationNextFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+SuperView_Editor,SetAnimationPrivFrame,method,view/{modelId}/@SetAnimationPrivFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+SuperView_Editor,ToggleAnimationPausePlay,method,view/{modelId}/@ToggleAnimationPausePlay,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+SuperView_Editor,TimelineItemClickCommand,binding,view/{modelId}/TimelineItemClickCommand,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,parameter? System.Object,True,,previewed,,,
+Texture_Editor-ViewModel,ShowTextureDetailsInfo,method,panel/@ShowTextureDetailsInfo,Editors.TextureEditor.ViewModels.TexturePreviewViewModel,,True,,contextDependent,,,
+Texture_Editor,ReloadFile,editor,editor/reload,Editors.TextureEditor.ViewModels.TextureEditorViewModel,file Shared.Core.PackFiles.Models.PackFile,True,,typedPreview,,已执行,命令正常返回
+Texture_Editor,Drop,editor,editor/reorder,Editors.TextureEditor.ViewModels.TextureEditorViewModel,"target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+Texture_Editor,Redo,history,history/redo,,,False,,previewed,,,
+Texture_Editor,Undo,history,history/undo,,,False,,previewed,,,
+Texture_Editor,ShowTextureDetailsInfo,method,panel/@ShowTextureDetailsInfo,Editors.TextureEditor.ViewModels.TextureEditorViewModel,,True,,previewed,,,
+Texture_Editor,OpenCommand,binding,panel/OpenCommand,Editors.TextureEditor.ViewModels.TextureEditorViewModel,parameter? System.Object,True,,previewed,,,
+Texture_Editor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+Texture_Editor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+Vfx_Editor-Rows-13-Curve,AddChannelCommand,binding,panel/AddChannelCommand,Editors.VfxEditor.ViewModels.CurveEditor,parameter? System.Object,True,,previewed,,,
+Vfx_Editor-Rows-13-Curve,AddKeyCommand,binding,panel/AddKeyCommand,Editors.VfxEditor.ViewModels.CurveEditor,parameter? System.Object,True,,previewed,,,
+Vfx_Editor-Rows-13-Curve,DeleteKeyCommand,binding,panel/DeleteKeyCommand,Editors.VfxEditor.ViewModels.CurveEditor,parameter? System.Object,True,,previewed,,,
+Vfx_Editor-Rows-13-Curve,RemoveChannelCommand,binding,panel/RemoveChannelCommand,Editors.VfxEditor.ViewModels.CurveEditor,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,ReloadFile,editor,editor/reload,Editors.VfxEditor.ViewModels.VfxEditorViewModel,file Shared.Core.PackFiles.Models.PackFile,False,,typedPreview,,已执行,命令正常返回
+Vfx_Editor,Drop,editor,editor/reorder,Editors.VfxEditor.ViewModels.VfxEditorViewModel,"target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+Vfx_Editor,Redo,history,history/redo,,,False,,previewed,,,
+Vfx_Editor,Undo,history,history/undo,,,False,,previewed,,,
+Vfx_Editor,AddModifierCommand,binding,panel/AddModifierCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,AddOverrideCommand,binding,panel/AddOverrideCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,AddPropertyCommand,binding,panel/AddPropertyCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,AddReferenceCommand,binding,panel/AddReferenceCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,AllOverridesOffCommand,binding,panel/AllOverridesOffCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,AllOverridesOnCommand,binding,panel/AllOverridesOnCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,BrowseFileCommand,binding,panel/BrowseFileCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? Editors.VfxEditor.ViewModels.PropertyRow,True,,previewed,,,
+Vfx_Editor,ClearModelCommand,binding,panel/ClearModelCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,CopyUltraBlockCommand,binding,panel/CopyUltraBlockCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,DuplicateEmitterCommand,binding,panel/DuplicateEmitterCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,LoadModelCommand,binding,panel/LoadModelCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,NewEmitterCommand,binding,panel/NewEmitterCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,NewFileCommand,binding,panel/NewFileCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,OpenFileCommand,binding,panel/OpenFileCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,OpenPathCommand,binding,panel/OpenPathCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? Editors.VfxEditor.ViewModels.PropertyRow,True,,previewed,,,
+Vfx_Editor,OpenRenderSettingsCommand,binding,panel/OpenRenderSettingsCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,RedoCommand,binding,panel/RedoCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,RemoveEmitterCommand,binding,panel/RemoveEmitterCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,RemoveModifierCommand,binding,panel/RemoveModifierCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,RemoveOverrideCommand,binding,panel/RemoveOverrideCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,RemovePropertyCommand,binding,panel/RemovePropertyCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? Editors.VfxEditor.ViewModels.PropertyRow,True,,previewed,,,
+Vfx_Editor,RemoveReferenceCommand,binding,panel/RemoveReferenceCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,RenameEmitterCommand,binding,panel/RenameEmitterCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,SaveFileAsCommand,binding,panel/SaveFileAsCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,SaveFileCommand,binding,panel/SaveFileCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,TakeScreenshotCommand,binding,panel/TakeScreenshotCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,UndoCommand,binding,panel/UndoCommand,Editors.VfxEditor.ViewModels.VfxEditorViewModel,parameter? System.Object,True,,previewed,,,
+Vfx_Editor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+Vfx_Editor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+Vfx_Editor,BoneSelectionCommand,service,service/GameWorld.Core.Commands.Bone.BoneSelectionCommand/0,,"selectedBones System.Collections.Generic.List`1[System.Int32], isAdd System.Boolean, isRemove System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Bone 1
+Vfx_Editor,TransformBoneCommand,service,service/GameWorld.Core.Commands.Bone.TransformBoneCommand/0,,"selectedBones System.Collections.Generic.List`1[System.Int32], state GameWorld.Core.Components.Selection.BoneSelectionState",True,,requiresInput,,已执行,已入栈，模式和选中数 Bone 1，未模拟手柄拖动
+Vfx_Editor,FaceSelectionCommand,service,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/0,,"selectedFace System.Int32, isAdd? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Face 1
+Vfx_Editor,FaceSelectionCommand,service,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/1,,"selectedFaces System.Collections.Generic.List`1[System.Int32], isAdd? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Face 2
+Vfx_Editor,ObjectSelectionCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/0,,"item GameWorld.Core.SceneNodes.ISelectable, isModification? System.Boolean, removeSelection? System.Boolean",True,,requiresInput,,已执行,已入栈，模式和选中数 Object 1
+Vfx_Editor,ObjectSelectionCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/1,,"items System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.ISelectable], isModification? System.Boolean, removeSelection? System.Boolean",True,,requiresInput,,已执行,已入栈，模式和选中数 Object 1
+Vfx_Editor,ObjectSelectionModeCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/0,,newMode GameWorld.Core.Components.Selection.GeometrySelectionMode,True,,typedPreview,,已执行,已入栈，模式和选中数 Object 0
+Vfx_Editor,ObjectSelectionModeCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/1,,"selectedItem GameWorld.Core.SceneNodes.ISelectable, newMode GameWorld.Core.Components.Selection.GeometrySelectionMode",True,,requiresInput,,已执行,已入栈，模式和选中数 Bone 0
+Vfx_Editor,TransformVertexCommand,service,service/GameWorld.Core.Commands.Vertex.TransformVertexCommand/0,,"geometryList System.Collections.Generic.List`1[GameWorld.Core.Rendering.Geometry.MeshObject], pivotPoint Microsoft.Xna.Framework.Vector3",True,,requiresInput,,已执行,AE 撤销栈已记录单位变换，未拖动手柄
+Vfx_Editor,VertexSelectionCommand,service,service/GameWorld.Core.Commands.Vertex.VertexSelectionCommand/0,,"selectedVertices System.Collections.Generic.List`1[System.Int32], isAdd System.Boolean, isRemove System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Vertex 2
+VisualSkeletonEditor,ReloadFile,editor,editor/reload,Editor.VisualSkeletonEditor.SkeletonEditor.SkeletonEditorViewModel,file Shared.Core.PackFiles.Models.PackFile,False,,typedPreview,,已执行,命令正常返回
+VisualSkeletonEditor,Drop,editor,editor/reorder,Editor.VisualSkeletonEditor.SkeletonEditor.SkeletonEditorViewModel,"target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+VisualSkeletonEditor,Redo,history,history/redo,,,False,,previewed,,,
+VisualSkeletonEditor,Undo,history,history/undo,,,False,,previewed,,,
+VisualSkeletonEditor,BakeSkeletonAction,method,panel/@BakeSkeletonAction,Editor.VisualSkeletonEditor.SkeletonEditor.SkeletonEditorViewModel,,True,,previewed,,,
+VisualSkeletonEditor,CopyBoneAction,method,panel/@CopyBoneAction,Editor.VisualSkeletonEditor.SkeletonEditor.SkeletonEditorViewModel,,True,,previewed,,,
+VisualSkeletonEditor,CreateBoneAction,method,panel/@CreateBoneAction,Editor.VisualSkeletonEditor.SkeletonEditor.SkeletonEditorViewModel,,True,,previewed,,,
+VisualSkeletonEditor,DeleteBoneAction,method,panel/@DeleteBoneAction,Editor.VisualSkeletonEditor.SkeletonEditor.SkeletonEditorViewModel,,True,,previewed,,,
+VisualSkeletonEditor,DuplicateBoneAction,method,panel/@DuplicateBoneAction,Editor.VisualSkeletonEditor.SkeletonEditor.SkeletonEditorViewModel,,True,,previewed,,,
+VisualSkeletonEditor,FocusSelectedBoneAction,method,panel/@FocusSelectedBoneAction,Editor.VisualSkeletonEditor.SkeletonEditor.SkeletonEditorViewModel,,True,,previewed,,,
+VisualSkeletonEditor,LoadRefMeshAction,method,panel/@LoadRefMeshAction,Editor.VisualSkeletonEditor.SkeletonEditor.SkeletonEditorViewModel,,True,,previewed,,,
+VisualSkeletonEditor,LoadSkeletonAction,method,panel/@LoadSkeletonAction,Editor.VisualSkeletonEditor.SkeletonEditor.SkeletonEditorViewModel,,True,,previewed,,,
+VisualSkeletonEditor,PasteBoneAction,method,panel/@PasteBoneAction,Editor.VisualSkeletonEditor.SkeletonEditor.SkeletonEditorViewModel,,True,,previewed,,,
+VisualSkeletonEditor,RedoAction,method,panel/@RedoAction,Editor.VisualSkeletonEditor.SkeletonEditor.SkeletonEditorViewModel,,True,,previewed,,,
+VisualSkeletonEditor,SaveSkeletonAction,method,panel/@SaveSkeletonAction,Editor.VisualSkeletonEditor.SkeletonEditor.SkeletonEditorViewModel,,True,,previewed,,,
+VisualSkeletonEditor,UndoAction,method,panel/@UndoAction,Editor.VisualSkeletonEditor.SkeletonEditor.SkeletonEditorViewModel,,True,,previewed,,,
+VisualSkeletonEditor,FocusCameraCommand,binding,panel/FocusCameraCommand,Editor.VisualSkeletonEditor.SkeletonEditor.SkeletonEditorViewModel,parameter? System.Object,True,,previewed,,,
+VisualSkeletonEditor,RedoCommand,binding,panel/RedoCommand,Editor.VisualSkeletonEditor.SkeletonEditor.SkeletonEditorViewModel,parameter? System.Object,True,,previewed,,,
+VisualSkeletonEditor,ResetCameraCommand,binding,panel/ResetCameraCommand,Editor.VisualSkeletonEditor.SkeletonEditor.SkeletonEditorViewModel,parameter? System.Object,True,,previewed,,,
+VisualSkeletonEditor,UndoCommand,binding,panel/UndoCommand,Editor.VisualSkeletonEditor.SkeletonEditor.SkeletonEditorViewModel,parameter? System.Object,True,,previewed,,,
+VisualSkeletonEditor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+VisualSkeletonEditor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+VisualSkeletonEditor,BoneSelectionCommand,service,service/GameWorld.Core.Commands.Bone.BoneSelectionCommand/0,,"selectedBones System.Collections.Generic.List`1[System.Int32], isAdd System.Boolean, isRemove System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Bone 1
+VisualSkeletonEditor,TransformBoneCommand,service,service/GameWorld.Core.Commands.Bone.TransformBoneCommand/0,,"selectedBones System.Collections.Generic.List`1[System.Int32], state GameWorld.Core.Components.Selection.BoneSelectionState",True,,requiresInput,,已执行,已入栈，模式和选中数 Bone 1，未模拟手柄拖动
+VisualSkeletonEditor,FaceSelectionCommand,service,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/0,,"selectedFace System.Int32, isAdd? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Face 1
+VisualSkeletonEditor,FaceSelectionCommand,service,service/GameWorld.Core.Commands.Face.FaceSelectionCommand/1,,"selectedFaces System.Collections.Generic.List`1[System.Int32], isAdd? System.Boolean, removeSelection? System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Face 2
+VisualSkeletonEditor,ObjectSelectionCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/0,,"item GameWorld.Core.SceneNodes.ISelectable, isModification? System.Boolean, removeSelection? System.Boolean",True,,requiresInput,,已执行,已入栈，模式和选中数 Object 1
+VisualSkeletonEditor,ObjectSelectionCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionCommand/1,,"items System.Collections.Generic.List`1[GameWorld.Core.SceneNodes.ISelectable], isModification? System.Boolean, removeSelection? System.Boolean",True,,requiresInput,,已执行,已入栈，模式和选中数 Object 1
+VisualSkeletonEditor,ObjectSelectionModeCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/0,,newMode GameWorld.Core.Components.Selection.GeometrySelectionMode,True,,typedPreview,,已执行,已入栈，模式和选中数 Object 0
+VisualSkeletonEditor,ObjectSelectionModeCommand,service,service/GameWorld.Core.Commands.Object.ObjectSelectionModeCommand/1,,"selectedItem GameWorld.Core.SceneNodes.ISelectable, newMode GameWorld.Core.Components.Selection.GeometrySelectionMode",True,,requiresInput,,已执行,已入栈，模式和选中数 Bone 0
+VisualSkeletonEditor,TransformVertexCommand,service,service/GameWorld.Core.Commands.Vertex.TransformVertexCommand/0,,"geometryList System.Collections.Generic.List`1[GameWorld.Core.Rendering.Geometry.MeshObject], pivotPoint Microsoft.Xna.Framework.Vector3",True,,requiresInput,,已执行,AE 撤销栈已记录单位变换，未拖动手柄
+VisualSkeletonEditor,VertexSelectionCommand,service,service/GameWorld.Core.Commands.Vertex.VertexSelectionCommand/0,,"selectedVertices System.Collections.Generic.List`1[System.Int32], isAdd System.Boolean, isRemove System.Boolean",True,,typedPreview,,已执行,已入栈，模式和选中数 Vertex 2
+VisualSkeletonEditor,SetAnimationFirstFrame,method,view/{modelId}/@SetAnimationFirstFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+VisualSkeletonEditor,SetAnimationLastFrame,method,view/{modelId}/@SetAnimationLastFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+VisualSkeletonEditor,SetAnimationNextFrame,method,view/{modelId}/@SetAnimationNextFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+VisualSkeletonEditor,SetAnimationPrivFrame,method,view/{modelId}/@SetAnimationPrivFrame,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+VisualSkeletonEditor,ToggleAnimationPausePlay,method,view/{modelId}/@ToggleAnimationPausePlay,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,,True,,previewed,,,
+VisualSkeletonEditor,TimelineItemClickCommand,binding,view/{modelId}/TimelineItemClickCommand,Editors.Shared.Core.Common.AnimationPlayer.AnimationPlayerViewModel,parameter? System.Object,True,,previewed,,,
+VisualSkeletonEditor,BrowseAnimation,method,view/{modelId}/@BrowseAnimation,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+VisualSkeletonEditor,BrowseMesh,method,view/{modelId}/@BrowseMesh,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+VisualSkeletonEditor,BrowseMetaFile,method,view/{modelId}/@BrowseMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+VisualSkeletonEditor,BrowsePersistMetaFile,method,view/{modelId}/@BrowsePersistMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+VisualSkeletonEditor,ClearMetaFile,method,view/{modelId}/@ClearMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+VisualSkeletonEditor,ClearPersistMetaFile,method,view/{modelId}/@ClearPersistMetaFile,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+VisualSkeletonEditor,ViewFragment,method,view/{modelId}/@ViewFragment,Editors.Shared.Core.Common.ReferenceModel.SceneObjectViewModel,,True,,previewed,,,
+XML_Anim_Editor,ReloadFile,editor,editor/reload,"Editors.Shared.Core.Editors.TextEditor.TextEditorViewModel`1[[Editors.AnimationFragmentEditor.AnimationFilePreviewEditor.AnimFileToTextConverter, Editors.AnimationFragmentEditor, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",file Shared.Core.PackFiles.Models.PackFile,False,,typedPreview,,已执行,命令正常返回
+XML_Anim_Editor,Drop,editor,editor/reorder,"Editors.Shared.Core.Editors.TextEditor.TextEditorViewModel`1[[Editors.AnimationFragmentEditor.AnimationFilePreviewEditor.AnimFileToTextConverter, Editors.AnimationFragmentEditor, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]","target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+XML_Anim_Editor,Redo,history,history/redo,,,False,,previewed,,,
+XML_Anim_Editor,Undo,history,history/undo,,,False,,previewed,,,
+XML_Anim_Editor,OpenCommand,binding,panel/OpenCommand,"Editors.Shared.Core.Editors.TextEditor.TextEditorViewModel`1[[Editors.AnimationFragmentEditor.AnimationFilePreviewEditor.AnimFileToTextConverter, Editors.AnimationFragmentEditor, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",parameter? System.Object,True,,previewed,,,
+XML_Anim_Editor,SaveCommand,binding,panel/SaveCommand,"Editors.Shared.Core.Editors.TextEditor.TextEditorViewModel`1[[Editors.AnimationFragmentEditor.AnimationFilePreviewEditor.AnimFileToTextConverter, Editors.AnimationFragmentEditor, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",parameter? System.Object,True,,previewed,,,
+XML_Anim_Editor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+XML_Anim_Editor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+XML_CampaginBin_Edtior-Statuses-0,AddActionCommand,binding,panel/AddActionCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? System.Object,True,,contextDependent,,,
+XML_CampaginBin_Edtior-Statuses-0,AddDockCommand,binding,panel/AddDockCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? System.Object,True,,contextDependent,,,
+XML_CampaginBin_Edtior-Statuses-0,AddIdleCommand,binding,panel/AddIdleCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? System.Object,True,,contextDependent,,,
+XML_CampaginBin_Edtior-Statuses-0,AddLocomotionCommand,binding,panel/AddLocomotionCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? System.Object,True,,contextDependent,,,
+XML_CampaginBin_Edtior-Statuses-0,AddPersistentMetaDataCommand,binding,panel/AddPersistentMetaDataCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? System.Object,True,,contextDependent,,,
+XML_CampaginBin_Edtior-Statuses-0,AddPortholeCommand,binding,panel/AddPortholeCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? System.Object,True,,contextDependent,,,
+XML_CampaginBin_Edtior-Statuses-0,AddPoseCommand,binding,panel/AddPoseCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? System.Object,True,,contextDependent,,,
+XML_CampaginBin_Edtior-Statuses-0,AddSelectionCommand,binding,panel/AddSelectionCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? System.Object,True,,contextDependent,,,
+XML_CampaginBin_Edtior-Statuses-0,AddTransitionCommand,binding,panel/AddTransitionCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? System.Object,True,,contextDependent,,,
+XML_CampaginBin_Edtior-Statuses-0,AddUnknownCommand,binding,panel/AddUnknownCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? System.Object,True,,contextDependent,,,
+XML_CampaginBin_Edtior-Statuses-0,RemoveActionCommand,binding,panel/RemoveActionCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? Shared.GameFormats.AnimationPack.CampaignAnimationBin+ActionEntry,True,,contextDependent,,,
+XML_CampaginBin_Edtior-Statuses-0,RemoveDockCommand,binding,panel/RemoveDockCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? Shared.GameFormats.AnimationPack.CampaignAnimationBin+PersistentMeta_Dock,True,,contextDependent,,,
+XML_CampaginBin_Edtior-Statuses-0,RemoveIdleCommand,binding,panel/RemoveIdleCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? Shared.GameFormats.AnimationPack.CampaignAnimationBin+AnimationEntry,True,,contextDependent,,,
+XML_CampaginBin_Edtior-Statuses-0,RemoveLocomotionCommand,binding,panel/RemoveLocomotionCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? Shared.GameFormats.AnimationPack.CampaignAnimationBin+LocomotionEntry,True,,contextDependent,,,
+XML_CampaginBin_Edtior-Statuses-0,RemovePersistentMetaDataCommand,binding,panel/RemovePersistentMetaDataCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? Shared.GameFormats.AnimationPack.CampaignAnimationBin+PersistentMeta,True,,contextDependent,,,
+XML_CampaginBin_Edtior-Statuses-0,RemovePortholeCommand,binding,panel/RemovePortholeCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? Shared.GameFormats.AnimationPack.CampaignAnimationBin+PortholeEntry,True,,contextDependent,,,
+XML_CampaginBin_Edtior-Statuses-0,RemovePoseCommand,binding,panel/RemovePoseCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? Shared.GameFormats.AnimationPack.CampaignAnimationBin+PersistentMeta_Pose,True,,contextDependent,,,
+XML_CampaginBin_Edtior-Statuses-0,RemoveSelectionCommand,binding,panel/RemoveSelectionCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? Shared.GameFormats.AnimationPack.CampaignAnimationBin+AnimationEntry,True,,contextDependent,,,
+XML_CampaginBin_Edtior-Statuses-0,RemoveTransitionCommand,binding,panel/RemoveTransitionCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? Shared.GameFormats.AnimationPack.CampaignAnimationBin+TransitionEntry,True,,contextDependent,,,
+XML_CampaginBin_Edtior-Statuses-0,RemoveUnknownCommand,binding,panel/RemoveUnknownCommand,Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,parameter? Shared.GameFormats.AnimationPack.CampaignAnimationBin+UnknownEntry,True,,contextDependent,,,
+XML_CampaginBin_Edtior,ReloadFile,editor,editor/reload,Editors.CampaignAnimationSetEditor.ViewModels.CampaignAnimationSetEditorViewModel,file Shared.Core.PackFiles.Models.PackFile,False,,typedPreview,,已执行,命令正常返回
+XML_CampaginBin_Edtior,Drop,editor,editor/reorder,Editors.CampaignAnimationSetEditor.ViewModels.CampaignAnimationSetEditorViewModel,"target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+XML_CampaginBin_Edtior,Redo,history,history/redo,,,False,,previewed,,,
+XML_CampaginBin_Edtior,Undo,history,history/undo,,,False,,previewed,,,
+XML_CampaginBin_Edtior,AddStatusCommand,binding,panel/AddStatusCommand,Editors.CampaignAnimationSetEditor.ViewModels.CampaignAnimationSetEditorViewModel,parameter? System.Object,True,,previewed,,,
+XML_CampaginBin_Edtior,FreezeAnimRootInAnimationCommand,binding,panel/FreezeAnimRootInAnimationCommand,Editors.CampaignAnimationSetEditor.ViewModels.CampaignAnimationSetEditorViewModel,parameter? System.Object,True,,previewed,,,
+XML_CampaginBin_Edtior,GenerateFromBattleSetCommand,binding,panel/GenerateFromBattleSetCommand,Editors.CampaignAnimationSetEditor.ViewModels.CampaignAnimationSetEditorViewModel,parameter? System.Object,True,,previewed,,,
+XML_CampaginBin_Edtior,OpenCommand,binding,panel/OpenCommand,Editors.CampaignAnimationSetEditor.ViewModels.CampaignAnimationSetEditorViewModel,parameter? System.Object,True,,previewed,,,
+XML_CampaginBin_Edtior,RedoCommand,binding,panel/RedoCommand,Editors.CampaignAnimationSetEditor.ViewModels.CampaignAnimationSetEditorViewModel,parameter? System.Object,True,,previewed,,,
+XML_CampaginBin_Edtior,RemoveStatusCommand,binding,panel/RemoveStatusCommand,Editors.CampaignAnimationSetEditor.ViewModels.CampaignAnimationSetEditorViewModel,parameter? Editors.CampaignAnimationSetEditor.ViewModels.StatusItemViewModel,True,,previewed,,,
+XML_CampaginBin_Edtior,SaveAsClickedCommand,binding,panel/SaveAsClickedCommand,Editors.CampaignAnimationSetEditor.ViewModels.CampaignAnimationSetEditorViewModel,parameter? System.Object,True,,previewed,,,
+XML_CampaginBin_Edtior,SaveClickedCommand,binding,panel/SaveClickedCommand,Editors.CampaignAnimationSetEditor.ViewModels.CampaignAnimationSetEditorViewModel,parameter? System.Object,True,,previewed,,,
+XML_CampaginBin_Edtior,UndoCommand,binding,panel/UndoCommand,Editors.CampaignAnimationSetEditor.ViewModels.CampaignAnimationSetEditorViewModel,parameter? System.Object,True,,previewed,,,
+XML_CampaginBin_Edtior,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+XML_CampaginBin_Edtior,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+XML_Editor,ReloadFile,editor,editor/reload,"Editors.Shared.Core.Editors.TextEditor.TextEditorViewModel`1[[Editors.Shared.Core.Editors.TextEditor.DefaultTextConverter, Editors.Shared.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",file Shared.Core.PackFiles.Models.PackFile,False,,typedPreview,,已执行,命令正常返回
+XML_Editor,Drop,editor,editor/reorder,"Editors.Shared.Core.Editors.TextEditor.TextEditorViewModel`1[[Editors.Shared.Core.Editors.TextEditor.DefaultTextConverter, Editors.Shared.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]","target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+XML_Editor,Redo,history,history/redo,,,False,,previewed,,,
+XML_Editor,Undo,history,history/undo,,,False,,previewed,,,
+XML_Editor,OpenCommand,binding,panel/OpenCommand,"Editors.Shared.Core.Editors.TextEditor.TextEditorViewModel`1[[Editors.Shared.Core.Editors.TextEditor.DefaultTextConverter, Editors.Shared.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",parameter? System.Object,True,,previewed,,,
+XML_Editor,SaveCommand,binding,panel/SaveCommand,"Editors.Shared.Core.Editors.TextEditor.TextEditorViewModel`1[[Editors.Shared.Core.Editors.TextEditor.DefaultTextConverter, Editors.Shared.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",parameter? System.Object,True,,previewed,,,
+XML_Editor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+XML_Editor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+XML_InvBoneEditor,ReloadFile,editor,editor/reload,"Editors.Shared.Core.Editors.TextEditor.TextEditorViewModel`1[[Editors.AnimationFragmentEditor.AnimationFilePreviewEditor.InvMatrixToTextConverter, Editors.AnimationFragmentEditor, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",file Shared.Core.PackFiles.Models.PackFile,False,,typedPreview,,已执行,命令正常返回
+XML_InvBoneEditor,Drop,editor,editor/reorder,"Editors.Shared.Core.Editors.TextEditor.TextEditorViewModel`1[[Editors.AnimationFragmentEditor.AnimationFilePreviewEditor.InvMatrixToTextConverter, Editors.AnimationFragmentEditor, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]","target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+XML_InvBoneEditor,Redo,history,history/redo,,,False,,previewed,,,
+XML_InvBoneEditor,Undo,history,history/undo,,,False,,previewed,,,
+XML_InvBoneEditor,OpenCommand,binding,panel/OpenCommand,"Editors.Shared.Core.Editors.TextEditor.TextEditorViewModel`1[[Editors.AnimationFragmentEditor.AnimationFilePreviewEditor.InvMatrixToTextConverter, Editors.AnimationFragmentEditor, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",parameter? System.Object,True,,previewed,,,
+XML_InvBoneEditor,SaveCommand,binding,panel/SaveCommand,"Editors.Shared.Core.Editors.TextEditor.TextEditorViewModel`1[[Editors.AnimationFragmentEditor.AnimationFilePreviewEditor.InvMatrixToTextConverter, Editors.AnimationFragmentEditor, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",parameter? System.Object,True,,previewed,,,
+XML_InvBoneEditor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+XML_InvBoneEditor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消
+XML_VariantMesh_Editor,ReloadFile,editor,editor/reload,"Editors.Shared.Core.Editors.TextEditor.TextEditorViewModel`1[[Editors.Shared.Core.Editors.VariantMeshDefinition.VariantMeshToXmlConverter, Editors.Shared.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",file Shared.Core.PackFiles.Models.PackFile,False,,typedPreview,,已执行,命令正常返回
+XML_VariantMesh_Editor,Drop,editor,editor/reorder,"Editors.Shared.Core.Editors.TextEditor.TextEditorViewModel`1[[Editors.Shared.Core.Editors.VariantMeshDefinition.VariantMeshToXmlConverter, Editors.Shared.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]","target Shared.Core.ToolCreation.IEditorInterface, after? System.Boolean",False,,typedPreview,,已执行,已核对排序结果
+XML_VariantMesh_Editor,Redo,history,history/redo,,,False,,previewed,,,
+XML_VariantMesh_Editor,Undo,history,history/undo,,,False,,previewed,,,
+XML_VariantMesh_Editor,OpenCommand,binding,panel/OpenCommand,"Editors.Shared.Core.Editors.TextEditor.TextEditorViewModel`1[[Editors.Shared.Core.Editors.VariantMeshDefinition.VariantMeshToXmlConverter, Editors.Shared.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",parameter? System.Object,True,,previewed,,,
+XML_VariantMesh_Editor,SaveCommand,binding,panel/SaveCommand,"Editors.Shared.Core.Editors.TextEditor.TextEditorViewModel`1[[Editors.Shared.Core.Editors.VariantMeshDefinition.VariantMeshToXmlConverter, Editors.Shared.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",parameter? System.Object,True,,previewed,,,
+XML_VariantMesh_Editor,DisplayExportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Exporting.DisplayExportFileToolCommand/0,,packFile Shared.Core.PackFiles.Models.PackFile,True,ExportWindow,typedPreview,,已打开窗口,ExportWindow
+XML_VariantMesh_Editor,DisplayImportFileToolCommand,service,service/Editors.Shared.Core.ImportExport.Importing.DisplayImportFileToolCommand/0,,"packFileContainer Shared.Core.PackFiles.Models.IPackFileContainer, packPath System.String, exchangeFile? System.String",True,ImportWindow,typedPreview,,已打开窗口,传入交换目录 GLB，直接初始化 AE 导入向导，另测启动和取消

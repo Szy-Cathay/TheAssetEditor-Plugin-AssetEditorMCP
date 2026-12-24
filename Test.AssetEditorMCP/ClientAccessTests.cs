@@ -160,7 +160,7 @@ public sealed partial class HostTests
             Assert.That(reader.Call("ae_read_text", new { packId, path }).GetProperty("text").GetString(), Is.EqualTo("profile-specific"));
             var restrictions = writer.Call("ae_get_capabilities").GetProperty("tools").EnumerateArray()
                 .Where(t => !t.GetProperty("permitted").GetBoolean()).Select(t => t.GetProperty("name").GetString()).ToArray();
-            Assert.That(restrictions, Is.EquivalentTo(new[] { "ae_git_action", "ae_plugin_market", "ae_load_pack", "ae_export_asset", "ae_import_asset",
+            Assert.That(restrictions, Is.EquivalentTo(new[] { "ae_open_project", "ae_project_action", "ae_native_call", "ae_git_action", "ae_plugin_market", "ae_load_pack", "ae_export_asset", "ae_import_asset",
                 "ae_gltf_inspect", "ae_gltf_export", "ae_gltf_import", "ae_exchange_prepare", "ae_animation_batch_export", "ae_gltf_export_rigged", "ae_gltf_import_rigged", BuildMod }));
             Assert.That(writer.Reject("ae_exchange_prepare", new { confirm = true }), Does.Contain("exchange folder access"));
             Assert.That(writer.Reject(BuildMod, new { packId, receipt, fileName = "test.pack" }), Does.Contain("exchange folder access"));
@@ -170,6 +170,7 @@ public sealed partial class HostTests
             const string fileName = "credential-test.txt";
             Assert.That(writer.Reject("ae_export_asset", new { packId, path, fileName }), Does.Contain("exchange folder access"));
             Assert.That(writer.Reject("ae_import_asset", new { packId, path, fileName }), Does.Contain("exchange folder access"));
+            Assert.That(writer.Reject("ae_open_project", new { path = exchange }), Does.Contain("exchange folder access"));
             Assert.That(writer.Reject("ae_load_pack", new { fileName = "x.pack" }), Does.Contain("exchange folder access"));
             Assert.That(writer.Reject("ae_save_pack", new { packId, fileName = "x.pack", confirm = true }), Does.Contain("exchange folder access"));
             Assert.That(File.Exists(Path.Combine(exchange, fileName)), Is.False);
