@@ -1,19 +1,22 @@
 # 技术手册
 
-正式版 2.5.0 适配 AE 0.81.0，提供 128 个 MCP 工具。[工程和原生命令调用](MCP-2.5.md) · [验证范围](MCP-2.5-validation.md)。下文按对应的已发布版本查阅。
+正式版 2.6.0 的第 129 个工具是 [`ae_session`](MCP-2.6.md)。连接分配见 [Instances.cs](AssetEditorMCP.Server/Instances.cs) 和 [Bridge.cs](AssetEditorMCP.Server/Bridge.cs)。工具刷新见 [ToolCatalog.cs](AssetEditorMCP.Server/ToolCatalog.cs)。会话的编辑保护见 [SessionCoordination.cs](Editors.AssetEditorMCP/SessionCoordination.cs)。
+
+正式版 2.6.0 适配 AE 0.81.0，提供 129 个 MCP 工具。[工程和原生命令调用](MCP-2.5.md) · [验证范围](MCP-2.6-validation.md)。下文按对应的已发布版本查阅。
 
 相关版本参阅[2.4 本地 Git](MCP-2.4.md)、[逐项实测](MCP-2.4-validation.md)、[2.3 工具指南](MCP-2.3.md)、[2.2 工具](MCP-2.2.md)及[2.1 大工程工具](MCP-2.1.md)。
 
-[正式包](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.5.0)下载后置于 `packages\release\2.5.0`。以下命令在仓库根目录运行。测试源码前先完成下方构建。
+[正式包](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.6.0)下载后置于 `packages\release\2.6.0`。以下命令在仓库根目录运行。测试源码前先完成下方构建。
 
 ## 本地 Git 接口复验
 
-`ae_git_action` 的 41 个本地动作和错误处理见[操作清单](MCP-2.4.md)。无 Git Manager 的默认回归包含 `LocalGitRequiresGitManager`。另在空的测试目录下放一份 `git-manager` 0.3.5 插件副本，令 `AE_MCP_PEER_PLUGINS` 指向它的父目录，再运行下面的专项。测试创建临时仓库，校验面板和嵌套工程的作用范围、过期确认及提交草稿。
+`ae_git_action` 的 41 个本地动作和错误处理见[操作清单](MCP-2.4.md)。无 Git Manager 的默认回归包含 `LocalGitRequiresGitManager`。2.6.0 检查已加载的插件 ID、程序集名和所需的接口。版本号仅用于显示。分别在独立测试目录放一份 `git-manager` 插件副本（0.3.5、0.6.0 或 0.6.1），令 `AE_MCP_PEER_PLUGINS` 指向它的父目录，再运行下面的专项。测试创建临时仓库，校验面板和嵌套工程的作用范围、过期确认及提交草稿。`NativeGitUnknownVersion` 在隔离宿主内临时改变插件报告的版本号，复验独立仓库初始化与工程操作。两项测试分别执行。
 
 ```powershell
-$env:AE_MCP_PEER_PLUGINS = (Resolve-Path .\.local\v240\peer).Path
-$env:AE_MCP_TEST_ARCHIVE = (Resolve-Path .\packages\release\2.5.0\asset-editor-mcp-2.5.0.zip).Path
+$env:AE_MCP_PEER_PLUGINS = (Resolve-Path .\.local\v260\peer).Path
+$env:AE_MCP_TEST_ARCHIVE = (Resolve-Path .\packages\release\2.6.0\asset-editor-mcp-2.6.0.zip).Path
 dotnet test Test.AssetEditorMCP -c Release --filter FullyQualifiedName~NativeGitProjectScopeAndDraft
+dotnet test Test.AssetEditorMCP -c Release --filter FullyQualifiedName~NativeGitUnknownVersion
 Remove-Item Env:AE_MCP_PEER_PLUGINS, Env:AE_MCP_TEST_ARCHIVE
 ```
 
@@ -41,7 +44,7 @@ pwsh -File .\scripts\Start-AssetEditorMCP.ps1 -CheckOnly
 
 ```powershell
 pwsh -File .\scripts\Pack-Test.ps1 -CheckOnly
-pwsh -File .\scripts\Test-PluginArchive.ps1 -Archive .\packages\release\2.5.0\asset-editor-mcp-2.5.0.zip -ExpectedVersion 2.5.0 -ExpectedAssetEditorVersion 0.81.0
+pwsh -File .\scripts\Test-PluginArchive.ps1 -Archive .\packages\release\2.6.0\asset-editor-mcp-2.6.0.zip -ExpectedVersion 2.6.0 -ExpectedAssetEditorVersion 0.81.0
 ```
 
 ## 客户端与安装回归
@@ -59,7 +62,7 @@ pwsh -File .\scripts\Test-PluginArchive.ps1 -Archive .\packages\release\2.5.0\as
 - [其他 SDK 联调](scripts/Test-McpClients.ps1) 使用 uv、Python 3.12、Node.js 和 npm，在 `.local` 中安装固定版本的 Python 与 TypeScript MCP SDK。仅测试需要这些工具。两个客户端各自启动独立服务进程，通过同一个测试宿主核对握手、工具描述、错误、UTF-8 读写和 PNG 哈希。以下命令在已构建的源码目录中运行。设置页截图使用单独的 WPF 测试进程。两项测试均无需桌面键鼠。
 
 ```powershell
-$zip = (Resolve-Path .\packages\release\2.5.0\asset-editor-mcp-2.5.0.zip).Path
+$zip = (Resolve-Path .\packages\release\2.6.0\asset-editor-mcp-2.6.0.zip).Path
 pwsh -File .\scripts\Test-McpClients.ps1 -PluginArchive $zip
 $oldArchive = $env:AE_MCP_TEST_ARCHIVE
 try {

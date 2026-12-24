@@ -85,7 +85,23 @@ internal sealed partial class EditorTools
         if (r.Query is "removeFolder" or "renameFolder") return FolderAction(r,pack,path,handles);
         var source = pack.FindFile(path) ?? throw new ArgumentException("Missing file.");
         if (handles.Contains(source)) throw new InvalidOperationException("Close this file first.");
-        if (folder) Paths.CheckProject(pack,path,source);
+        var gitFile = folder && r.Query == "exclude" && Paths.GitMetadata(path);
+        if (folder) Paths.CheckProject(pack,path,source,gitFile);
+        if (gitFile)
+        {
+            if (r.TargetPath != null || r.FileName != null || editors.HasUnsavedChanges() || packs.HasUnsavedChanges(pack))
+                throw new InvalidOperationException("Save changes first and supply only the Git file path.");
+            var bridge = new GitManagerBridge(catalog,services);
+            var settings = Path.Combine(pack.SystemFilePath!,"aeproject.json");
+            Paths.Local(settings);
+            var fingerprint = bridge.MetadataFingerprint(pack,path);
+            var preview = new { r.PackId,action=r.Query,path,settings,settingsSha256=fingerprint,packOnly=true };
+            var stamp = DigestPlan(preview);
+            if (!r.Confirm) return new { plan=preview,planSha256=stamp,applied=false };
+            ConfirmPlan(r,stamp);
+            bridge.ExcludeMetadata(pack,path,fingerprint);
+            return new { plan=preview,planSha256=stamp,applied=true,excluded=true,pack=PackInfo(pack) };
+        }
         var ignored = pack.PackFileSettings.IgnoredFilesWhenSerializing;
         var hidden = ignored.Where(x => !string.IsNullOrWhiteSpace(x) &&
             PathNormalization.NormalizeFileName(x).Equals(path,StringComparison.OrdinalIgnoreCase)).ToArray();

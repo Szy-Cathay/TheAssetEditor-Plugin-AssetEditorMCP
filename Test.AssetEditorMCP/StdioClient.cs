@@ -13,6 +13,7 @@ internal sealed class StdioClient : IDisposable
     private readonly bool stringIds;
     private int id;
     internal JsonElement Hello { get; }
+    internal int ListChanges { get; private set; }
 
     internal StdioClient(string folder, bool pin = true, string? key = null,
         string protocolVersion = "2025-11-25", bool stringIds = false, string? cleanHome = null)
@@ -54,13 +55,21 @@ internal sealed class StdioClient : IDisposable
         ++id;
         object requestId = stringIds ? $"ae-{id}" : id;
         process.StandardInput.WriteLine(JsonSerializer.Serialize(new { jsonrpc = "2.0", id = requestId, method, @params = args }));
-        var line = process.StandardOutput.ReadLineAsync().WaitAsync(TimeSpan.FromSeconds(Environment.GetEnvironmentVariable("AE_MCP_WH3_DATA") == null ? 45 : 960)).GetAwaiter().GetResult();
-        if (line == null)
-            throw new IOException(errors.GetAwaiter().GetResult());
-        var response = JsonSerializer.Deserialize<JsonElement>(line);
-        Assert.That(response.GetProperty("id").GetRawText(), Is.EqualTo(JsonSerializer.Serialize(requestId)));
-        Assert.That(response.TryGetProperty("result", out var result), Is.True, line);
-        return result;
+        while (true)
+        {
+            var line = process.StandardOutput.ReadLineAsync().WaitAsync(TimeSpan.FromSeconds(Environment.GetEnvironmentVariable("AE_MCP_WH3_DATA") == null ? 45 : 960)).GetAwaiter().GetResult();
+            if (line == null)
+                throw new IOException(errors.GetAwaiter().GetResult());
+            var response = JsonSerializer.Deserialize<JsonElement>(line);
+            if (response.TryGetProperty("method", out var notification) && notification.GetString() == "notifications/tools/list_changed")
+            {
+                ListChanges++;
+                continue;
+            }
+            Assert.That(response.GetProperty("id").GetRawText(), Is.EqualTo(JsonSerializer.Serialize(requestId)));
+            Assert.That(response.TryGetProperty("result", out var result), Is.True, line);
+            return result;
+        }
     }
 
     internal JsonElement Call(string name, object? arguments = null)

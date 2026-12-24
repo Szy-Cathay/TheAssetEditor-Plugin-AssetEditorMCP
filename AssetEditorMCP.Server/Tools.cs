@@ -6,6 +6,14 @@ namespace AssetEditorMCP;
 
 internal static partial class Tools
 {
+    [McpServerTool(Name = "ae_session", ReadOnly = false, Destructive = false, OpenWorld = false)]
+    [Description("Manage this MCP connection. list discovers AE processes without opening a project. select with instanceId from list previews a switch, confirm=true applies it unless PID-pinned. refresh reloads the installed tool catalog and asks the client to list tools again. locks inspects reservations. reserve or release with confirm=true protects a tabId, an editable packId or the entire editor (omit both). Reserve expires after 15-600 seconds or client exit. Release before switching. Never reuse pack/tab IDs across instances.")]
+    public static Task<CallToolResult> Session(CancellationToken ct, string action = "list",
+        string? instanceId = null, string? packId = null, string? tabId = null, int seconds = 120, bool confirm = false) =>
+        action is "locks" or "reserve" or "release"
+            ? Bridge.Call(new("session", Query: action, PackId: packId, TabId: tabId, Limit: seconds, Confirm: confirm), ct)
+            : Bridge.Manage(action, instanceId, confirm, ct);
+
     [McpServerTool(Name = "ae_status", ReadOnly = true, OpenWorld = false)]
     [Description("Return connected AssetEditor process, game, plugin version, permissions and unsaved state.")]
     public static Task<CallToolResult> Status(CancellationToken ct) => Bridge.Call(new("status"), ct);

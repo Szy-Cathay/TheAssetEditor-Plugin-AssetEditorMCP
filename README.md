@@ -1,8 +1,8 @@
 # AssetEditorMCP
 
-> **2.5.0 · AssetEditor 0.81.0**　共 128 个工具。现在可以[直接打开已有文件夹工程](MCP-2.5.md)，也可以创建、导入和构建工程，查询并调用 AE 原生命令。见[更新说明](CHANGELOG.md)和[实测范围](MCP-2.5-validation.md)。如果市场仍显示旧版，请使用下方的 ZIP 安装步骤。
+> **2.6.0 · AssetEditor 0.81.0 · 129 个工具**　现在可以让[一个会话工作，另一个会话测试](MCP-2.6.md)。升级后完整重启 AE，重连各自的 MCP 服务，再用 `ae_status` 核对实例。见[更新说明](CHANGELOG.md)和[实测范围](MCP-2.6-validation.md)。如果市场仍显示旧版，请使用下方的 ZIP 安装步骤。
 
-[English](README.en.md) · [下载 2.5.0](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.5.0) · [连接说明](#在-ae-中连接智能体) · [常见问题](#常见问题) · [更多用法](#可直接交给智能体的任务) · [工具清单](TECHNICAL.md)
+[English](README.en.md) · [下载 2.6.0](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.6.0) · [连接说明](#在-ae-中连接智能体) · [常见问题](#常见问题) · [更多用法](#可直接交给智能体的任务) · [工具清单](TECHNICAL.md)
 
 想知道游戏里某件盔甲的模型放在哪儿？装好这个插件，就能直接问 AI。**AssetEditor（下面简称 AE）负责打开游戏文件，AI 负责听你的要求，插件把它们连起来。**
 
@@ -13,21 +13,21 @@
 - 用 **64 位 Windows（x64）**。在同一台电脑、同一个 Windows 账户下运行 AE 和 AI 软件。
 - 已经能打开 **AE v0.81**？直接去[装插件](#第一步-装插件)。还没装的话，下载 [AssetEditor_081.rar](https://github.com/donkeyProgramming/TheAssetEditor/releases/download/v0.81/AssetEditor_081.rar)，把里面的文件**全部解压到同一个文件夹**，打开里面的 `AssetEditor.exe`。如果提示缺少 .NET，去[微软下载页](https://dotnet.microsoft.com/zh-cn/download/dotnet/10.0)找到 **.NET Desktop Runtime 10.0**，点 **Windows → x64**，安装后再打开 AE。
 - 准备一个能在本机启动程序的 AI 软件，例如 Codex 或 Claude Desktop。这个功能叫 **本地 MCP（stdio）**。如果添加工具时只能填网址，就不能直接连接。插件自带连接程序，无需另装 Python 或 Node.js。
-- 如需通过 AI 管理本地 Git，请安装 **Git for Windows** 和 **Git Manager 0.3.5**，再看[41 个本地动作及其权限](MCP-2.4.md)。其他工具不依赖 Git Manager。
+- 如需通过 AI 管理本地 Git，请安装 **Git for Windows** 和 Git Manager。2.6.0 按接口识别功能，已验证 0.3.5、0.6.0 和 0.6.1。参见[41 个本地动作](MCP-2.4.md)和[升级说明](MCP-2.6.md#git-manager)。其他工具不依赖 Git Manager。
 
 ## 第一步 装插件
 
 如果 AE 是英文界面，点 **File → Settings → General**，在 **Selected language** 里选中文，点 **Save**，按提示重启。
 
 1. 在 AE 左上角点 **文件 → 设置 → 插件 → 浏览**。
-2. 在搜索框输入 `AssetEditorMCP`，点一下搜到的插件。在右边核对作者 **Szy-Cathay** 和版本 **2.5.0**，点 **安装**。已安装旧版的用户请先看[升级说明](#升级和移除)。
+2. 在搜索框输入 `AssetEditorMCP`，点一下搜到的插件。在右边核对作者 **Szy-Cathay** 和版本 **2.6.0**，点 **安装**。已安装旧版的用户请先看[升级说明](#升级和移除)。
 3. 看到 **需要重启** 后，点 **保存**。保存手头的工作，完全退出 AE，再打开 `AssetEditor.exe`。
 4. 点 **文件 → 设置 → 插件设置**。能看到 **AssetEditorMCP** 就装好了。点它，留在这一页。
 
 <details>
 <summary>搜不到插件？点这里看怎样用 ZIP 安装</summary>
 
-1. 下载 [asset-editor-mcp-2.5.0.zip](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/download/v2.5.0/asset-editor-mcp-2.5.0.zip)。保留整个 ZIP，**不要解压**。下载页里的 `Source code` 和 `plugin.json` 都不用选。
+1. 下载 [asset-editor-mcp-2.6.0.zip](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/download/v2.6.0/asset-editor-mcp-2.6.0.zip)。保留整个 ZIP，**不要解压**。下载页里的 `Source code` 和 `plugin.json` 都不用选。
 2. 回到 AE 的 **文件 → 设置 → 插件 → 浏览**，点 **从文件安装...**，选刚下载的 ZIP。
 3. 按上面第 3、4 小步重启并检查。两种安装方法选一种就够了。
 
@@ -127,7 +127,7 @@ tool_timeout_sec = 990
 再用 ae_list_packs 告诉我加载了几个游戏资源包。只查看，不打开标签，不改文件。调用失败就告诉我报错原文。
 ```
 
-**怎样知道接通了？** AI 能读出版本 `2.5.0` 和游戏名。按上面的设置，`allowUi` 和 `allowWrite` 都是 `false`。也可以回到 AE 的 **插件设置 → AssetEditorMCP → 最近调用**，点 **刷新**，看看 `ae_status` 旁边是否写着 **成功**。
+**怎样知道接通了？** AI 能读出版本 `2.6.0` 和游戏名。按上面的设置，`allowUi` 和 `allowWrite` 都是 `false`。也可以回到 AE 的 **插件设置 → AssetEditorMCP → 最近调用**，点 **刷新**，看看 `ae_status` 旁边是否写着 **成功**。
 
 **显示 0 个包也可能已经接通。** Pack 是用来装模型、贴图等游戏文件的包。要让 AI 找东西，先让 AE 打开这些包。
 
@@ -168,7 +168,7 @@ tool_timeout_sec = 990
 | 没有“插件设置”或找不到 AssetEditorMCP | 确认打开的是 [AE v0.81](https://github.com/donkeyProgramming/TheAssetEditor/releases/tag/v0.81)。在 **插件 → 已安装** 检查插件是否启用。若显示“需要重启”，退出 AE 再打开。 |
 | AI 找不到 `ae_status` | 检查文件名和配置格式，确认没多出 `.txt`。回 AE 重新复制配置，检查路径，再重启 AI 软件。 |
 | 有工具，但连接失败或拒绝访问 | 开着 AE，检查读取权限是否勾选并保存。启用独立密钥后要用对应配置。只看到工具清单还不能证明连上了 AE。 |
-| 提示有多个 AE | 保存工作，先只留目标窗口。需要同时运行多个时，给客户端启动的服务设置 `ASSETEDITOR_MCP_PID` 为目标进程编号。重启后重新核对。 |
+| 提示有多个 AE | 在 2.6.0 中用 `ae_session` 的 `list` 和 `select` 指定目标。旧版或固定用途的客户端可在 MCP 服务环境设置 `ASSETEDITOR_MCP_PID`，重启后重新核对。 |
 | 能读版本，却搜不到模型 | 检查游戏和资源包。搜游戏包要在**文件名**里给出至少 3 个字母或数字，例如 `sword`。只填扩展名会报错。 |
 | 预览只有文字 | 确认 AI 软件能显示 MCP 返回的 PNG 图片。 |
 | 写入超时或冲突 | 先别再点保存。上一次操作可能已经完成，让 AI 重新读取目标文件和摘要，再检查差异。 |
@@ -179,7 +179,7 @@ tool_timeout_sec = 990
 
 先保存工作，退出连接 AE 的 AI 软件。在 **文件 → 设置 → 插件** 里操作，完成后保存设置并重启 AE。
 
-- **升级**。先保存工作，退出已连接的 MCP 客户端。在 AE v0.81 的 **浏览** 里找到 AssetEditorMCP，点 **更新**。重启 AE，再重启或重新连接 AI 客户端，检查 `ae_status` 返回的版本为 `2.5.0`，并核对授权。若客户端仍缺少新版参数，请刷新工具清单。AE v0.80 用户可继续使用 [2.0.1](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.0.1)。
+- **升级**。先保存工作，退出已连接的 MCP 客户端。在 AE v0.81 的 **浏览** 里找到 AssetEditorMCP，点 **更新**。重启 AE，再重启或重新连接 AI 客户端，检查 `ae_status` 返回的版本为 `2.6.0`，并核对授权。若客户端仍缺少新版参数，请刷新工具清单。AE v0.80 用户可继续使用 [2.0.1](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.0.1)。
 - **移除**。在 **已安装** 里选中插件，点 **移除**。再从 AI 软件的配置中删掉 `asseteditor` 对应的条目和密钥，保留其他设置。
 - **以前用过开发版**。关闭 AE，先从 `ASSETEDITOR_PLUGIN_PATHS` 中移除旧版对应路径，避免同时加载两份 `asset-editor-mcp`。
 
@@ -222,7 +222,7 @@ tool_timeout_sec = 990
 pwsh -File .\scripts\Start-AssetEditorMCP.ps1 -CheckOnly
 ```
 
-若同时开启多个带插件的 AE，服务会列出 PID 并拒绝自动选择。在客户端给 MCP 服务设置 `ASSETEDITOR_MCP_PID`，值为目标进程的数字编号。重启 AE 后重新确认编号。
+2.6.0 的标准安装默认选择唯一的工作实例。多个候选需要明确选择。2.5.0 及更早的服务遇到多个实例会要求提供 `ASSETEDITOR_MCP_PID`。见[多会话说明](MCP-2.6.md)。
 
 ## 选择本次会话权限
 

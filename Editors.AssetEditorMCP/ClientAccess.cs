@@ -96,8 +96,10 @@ internal sealed partial class EditorTools
                 r.SessionId is Guid key && scratch.TryGetValue(key, out var folder))
                 current = current with { Folder = folder };
             outcome = "Failed";
+            using var pendingWrite = CheckReservations(r);
             var result = r.Tool switch
             {
+                "session" => SessionAction(r),
                 "gitAction" => await GitActionAsync(r,token),
                 "gitPanel" => await GitPanelAsync(r,token),
                 _ => Dispatch(r)

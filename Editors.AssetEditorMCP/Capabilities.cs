@@ -13,6 +13,7 @@ internal sealed partial class EditorTools
     // One policy for dispatch and discovery. Unknown operations fail before dispatch.
     private static readonly Dictionary<string, Tool> Tools = new(StringComparer.Ordinal)
     {
+        ["session"] = new("ae_session"),
         ["bind"] = new("ae_editor_bind", Grant.Both),
         ["frames"] = new("ae_animation_frames", Grant.Write),
         ["openProject"] = new("ae_open_project", Grant.Both | Grant.Exchange),
@@ -175,7 +176,7 @@ internal sealed partial class EditorTools
             cscPluginLoaded = BuiltinAssembly(CscPlugin) != null,
             gltfPluginLoaded = NativeGltf.Available(catalog),
             retargetPluginLoaded = BuiltinAssembly(RemapPlugin) != null, riderPluginLoaded = BuiltinAssembly(RiderPlugin) != null,
-            transport = new { connectionSlots = Listener.Slots, serializedEditorCalls = true, maxFrameBytes = Protocol.MaxFrame },
+            transport = new { connectionSlots = Listener.Slots, serializedEditorCalls = true, sessionReservations = true, instanceRole = Listener.Role, maxFrameBytes = Protocol.MaxFrame },
             directPackEditing = settings.CurrentSettings.EnableDirectPackEditing,
             tools = Tools.Values.Select(t => new
             {

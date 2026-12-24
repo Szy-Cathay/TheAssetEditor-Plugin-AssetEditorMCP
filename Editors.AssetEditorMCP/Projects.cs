@@ -204,9 +204,13 @@ internal sealed partial class EditorTools
         var backup = File.Exists(path) ? Paths.Exchange(exchange,r.FileName,true) : null;
         if (backup != null && (!backup.EndsWith(".bak",StringComparison.OrdinalIgnoreCase) || backup.StartsWith(root+"\\",StringComparison.OrdinalIgnoreCase)))
             throw new ArgumentException("Use a new .bak in the exchange directory outside this project.");
-        var files = pack.GetAllFiles().OrderBy(x => x.Key,StringComparer.Ordinal).Select(kv =>
+        var ignored = pack.PackFileSettings.IgnoredFilesWhenSerializing.Where(x=>!string.IsNullOrWhiteSpace(x))
+            .Select(PathNormalization.NormalizeFileName).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var files = pack.GetAllFiles().Where(kv => !ignored.Contains(kv.Key)).OrderBy(x => x.Key,StringComparer.Ordinal).Select(kv =>
         {
             var name = Paths.Asset(kv.Key);
+            if (Paths.GitMetadata(name))
+                throw new InvalidOperationException($"Exclude {name} from this Pack with Git Manager before building.");
             Paths.CheckProject(pack,name,kv.Value);
             var file = new FileInfo(Path.Combine(root,name));
             return new { name,file.Length,file.LastWriteTimeUtc };

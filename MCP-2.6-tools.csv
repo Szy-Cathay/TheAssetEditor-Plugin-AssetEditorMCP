@@ -1,0 +1,130 @@
+﻿工具,15 组回归成功响应,其中带确认,实测分组,结果
+ae_animation_batch_export,2,1,data,通过
+ae_animation_frames,6,3,bind,通过
+ae_animation_keyframes,2,1,data,通过
+ae_animation_retarget,2,1,assets,通过
+ae_animation_rider,2,1,assets,通过
+ae_animation_sample,2,0,data,通过
+ae_animation_trim,2,1,assets,通过
+ae_animpack_edit,2,1,assets,通过
+ae_animpack_entries,2,0,assets data,通过
+ae_asset_info,22,0,assets bind more panels tracks,通过
+ae_audio_convert,2,1,assets,通过
+ae_audio_inspect,1,0,assets,通过
+ae_audio_play,3,1,more,通过
+ae_bmd_inspect,1,0,assets,通过
+ae_bmd_move,2,1,assets,通过
+ae_check_model_dependencies,1,0,assets,通过
+ae_close_tab,39,39,assets bind extras lower model more panels tracks ui,通过
+ae_copy_asset,1,0,assets,通过
+ae_create_pack,6,0,assets bind data model more panels,通过
+ae_csc_edit,2,1,assets,通过
+ae_csc_inspect,1,0,assets,通过
+ae_data_edit,2,1,data,通过
+ae_data_inspect,3,0,data,通过
+ae_editor_bind,18,7,bind,通过
+ae_editor_capabilities,23,0,catalog tracks,通过
+ae_editor_control,64,32,bind lower panels,通过
+ae_editor_controls,36,0,extras panels,通过
+ae_editor_snapshot,10,5,bind panels,通过
+ae_editor_state,38,0,bind extras lower model panels tracks ui,通过
+ae_exchange_prepare,14,9,admin assets bind commands data model more panels projects,通过
+ae_export_asset,2,0,assets more,通过
+ae_get_capabilities,15,0,admin assets bind catalog commands data extras lower model more native panels projects tracks ui,通过
+ae_git_action,142,59,admin native,通过
+ae_git_status,50,0,data native,通过
+ae_gltf_export,2,1,assets,通过
+ae_gltf_export_rigged,2,1,data,通过
+ae_gltf_import,2,1,assets,通过
+ae_gltf_import_rigged,2,1,data,通过
+ae_gltf_inspect,1,0,data,通过
+ae_import_asset,6,0,assets more,通过
+ae_import_into_tab,1,0,model,通过
+ae_inspect_asset,1,0,more,通过
+ae_kitbash_animation,6,0,lower ui,通过
+ae_kitbash_arrange,24,12,lower,通过
+ae_kitbash_copy,2,0,model,通过
+ae_kitbash_edit_faces,2,1,model,通过
+ae_kitbash_edit_vertices,2,1,model,通过
+ae_kitbash_generate_lods,1,1,model,通过
+ae_kitbash_geometry,5,0,model ui,通过
+ae_kitbash_material,2,0,model ui,通过
+ae_kitbash_merge,1,1,model,通过
+ae_kitbash_objects,1,1,ui,通过
+ae_kitbash_pin,2,1,ui,通过
+ae_kitbash_preview,1,0,ui,通过
+ae_kitbash_redo,2,0,lower model,通过
+ae_kitbash_save_model,2,1,model,通过
+ae_kitbash_scene,13,0,lower model ui,通过
+ae_kitbash_select,2,0,lower model,通过
+ae_kitbash_selection,17,0,lower,通过
+ae_kitbash_set_material,1,0,model,通过
+ae_kitbash_set_weights,2,1,model,通过
+ae_kitbash_shader,3,1,ui,通过
+ae_kitbash_skin,5,0,ui,通过
+ae_kitbash_skin_wrap,2,1,ui,通过
+ae_kitbash_surface,2,1,ui,通过
+ae_kitbash_sync_material,2,1,model,通过
+ae_kitbash_transform,1,0,model,通过
+ae_kitbash_undo,30,0,lower model ui,通过
+ae_kitbash_weight_rows,2,1,ui,通过
+ae_list_editors,2,0,catalog tracks,通过
+ae_list_packs,24,0,admin assets bind catalog commands data extras lower model more native panels projects tracks ui,通过
+ae_list_plugins,2,0,catalog tracks,通过
+ae_list_tabs,1,0,tracks,通过
+ae_load_pack,1,0,assets,通过
+ae_meta_edit,2,1,more,通过
+ae_meta_inspect,2,0,more,通过
+ae_model_rerig,2,1,more,通过
+ae_native_call,22,11,commands extras,通过
+ae_native_commands,24,0,commands extras,通过
+ae_open_asset,14,0,bind extras lower model more panels tracks ui,通过
+ae_open_editor,25,0,assets bind extras tracks ui,通过
+ae_open_project,7,3,native projects,通过
+ae_pack_action,26,13,commands native projects,通过
+ae_pack_report,1,0,data,通过
+ae_plugin_configure,14,2,data,通过
+ae_plugin_market,18,6,admin,通过
+ae_project_action,27,12,commands native projects,通过
+ae_project_copy,2,1,assets,通过
+ae_project_verify,1,0,assets,通过
+ae_read_bytes,1,0,assets,通过
+ae_read_text,3,0,assets projects,通过
+ae_replace_text,1,0,assets,通过
+ae_resolve_asset,2,0,assets commands,通过
+ae_save_pack,7,7,assets bind data model more panels projects,通过
+ae_scene_element,6,2,panels,通过
+ae_scene_playback,3,0,tracks ui,通过
+ae_scene_preview,1,0,more,通过
+ae_search_assets,3,0,assets data extras,通过
+ae_select_tab,1,0,assets,通过
+ae_session,15,0,admin assets bind catalog commands data extras lower model more native panels projects tracks ui,通过
+ae_skeleton_edit,2,1,assets,通过
+ae_skeleton_inspect,2,0,more,通过
+ae_skeleton_rebuild,2,1,more,通过
+ae_soundbank_event,2,1,more,通过
+ae_soundbank_extract,2,1,assets,通过
+ae_soundbank_extract_raw,2,1,more,通过
+ae_soundbank_inspect,1,0,more,通过
+ae_soundbank_object,4,1,more,通过
+ae_soundbank_trace,1,0,more,通过
+ae_status,28,0,admin assets bind catalog commands data extras lower model more native panels projects tracks ui,通过
+ae_superview_tracks,18,8,tracks,通过
+ae_texture_compress,4,2,more,通过
+ae_texture_convert,2,1,assets,通过
+ae_texture_preview,2,0,more,通过
+ae_vfx_edit,2,1,assets,通过
+ae_vfx_inspect,1,0,assets,通过
+ae_viewport_camera,15,0,extras lower,通过
+ae_viewport_capture,3,0,tracks,通过
+ae_viewport_render,27,0,extras,通过
+ae_vmd_composition,1,0,assets,通过
+ae_vmd_edit,2,1,assets,通过
+ae_vmd_issues,1,0,assets,通过
+ae_vmd_preview,1,0,assets,通过
+ae_vmd_save_composition,2,1,assets,通过
+ae_vmd_tree,1,0,assets,通过
+ae_workflow_build,4,2,data,通过
+ae_workflow_inspect,3,0,data,通过
+ae_workflow_run,2,1,assets,通过
+ae_write_text,3,0,assets projects,通过

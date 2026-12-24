@@ -1,16 +1,16 @@
 # AssetEditorMCP 兼容性与覆盖范围
 
-## 2.5.0 · AssetEditor 0.81.0
+## 2.6.0 · AssetEditor 0.81.0
 
-宿主为 [AssetEditor v0.81](https://github.com/donkeyProgramming/TheAssetEditor/releases/tag/v0.81)，对应提交 [55ccbcb](https://github.com/donkeyProgramming/TheAssetEditor/commit/55ccbcb58f4a58337b276973e9e2cffe086cc429)。插件 ID 仍为 `asset-editor-mcp`。新版客户端应发现 128 个工具。升级后需重新连接客户端以刷新参数。访问权限由宿主和各客户端授权共同决定。
+宿主为 [AssetEditor v0.81](https://github.com/donkeyProgramming/TheAssetEditor/releases/tag/v0.81)，对应提交 [55ccbcb](https://github.com/donkeyProgramming/TheAssetEditor/commit/55ccbcb58f4a58337b276973e9e2cffe086cc429)。插件 ID 仍为 `asset-editor-mcp`。新版客户端应发现 129 个工具。升级后需重新连接客户端以刷新参数。访问权限由宿主和各客户端授权共同决定。
 
 | 范围 | 当前支持与验证入口 |
 | --- | --- |
-| 安装与升级 | [2.5.0 下载](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.5.0) · [中英文安装说明](README.md) · [发布流程](.github/workflows/build.yml) |
-| MCP | Python、TypeScript 和 Codex 本地 stdio，见[实测范围](MCP-2.5-validation.md)和[128 项调用记录](MCP-2.5-tools.csv) |
+| 安装与升级 | [2.6.0 下载](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-AssetEditorMCP/releases/tag/v2.6.0) · [中英文安装说明](README.md) · [发布流程](.github/workflows/build.yml) |
+| MCP | Python、TypeScript 和 Codex 本地 stdio，见[实测范围](MCP-2.6-validation.md)和[129 项调用记录](MCP-2.6-test.3-tools.csv)及[多会话指南](MCP-2.6.md) |
 | 文件夹工程与原生命令 | [打开已有工程](MCP-2.5.md) · [21 项控件](MCP-2.5-controls.csv) · [带参命令与文件树](MCP-2.5-parameters.csv) · [源码对照](MCP-2.5-commands.csv) |
 | 资产与编辑器 | [工程与资产](MCP-2.1.md) · [场景、音频与插件](MCP-2.2.md) · [编辑器控制](MCP-2.3.md) · [命令映射](MCP-2.3-commands.csv) |
-| Git | [本地 41 项](MCP-2.4.md)依赖可选的 Git Manager 0.3.5 和 Git for Windows。Git Manager 的远端管理尚未接入 |
+| Git | [本地 41 项](MCP-2.6-test.3-git.csv)依赖 Git Manager 和 Git for Windows。已验证 0.3.5、0.6.0 和 0.6.1，按接口判断兼容性。Git Manager 的远端管理尚未接入 |
 | 测试边界 | 核验了本地调用、工程结果和 Git 面板视图模型。未逐项验收所有客户端界面、全部资产组合或游戏内表现 |
 
 ## 2.0.1 历史兼容性记录

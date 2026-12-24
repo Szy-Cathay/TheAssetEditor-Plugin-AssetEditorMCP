@@ -15,8 +15,12 @@ AssetEditorMCP  |  Local MCP over stdio
    Merge the entry into your client's existing settings. Keep other servers intact.
    JSON clients using mcpServers include Claude Desktop and Gemini CLI.
    VS Code uses the servers object in mcp.json. Codex uses config.toml.
-3. Reconnect and run ae_status, then ae_list_packs. With multiple running AE instances
-   set ASSETEDITOR_MCP_PID on the client-launched server to the intended AE process ID.
+3. Use one MCP server per client. Run ae_session with action=list, then ae_status.
+   The installed server binds to the work AE. Launch isolated AE with ASSETEDITOR_MCP_ROLE=test.
+   Switch with action=select and the listed instanceId, then confirm=true. Refresh pack and tab IDs.
+   ASSETEDITOR_MCP_PID pins a server to one process. On restart verify the new ID.
+   Use reserve and release with packId or tabId and confirm=true for coordinated edits.
+   Action refresh asks clients to reload tools. Reconnect clients that ignore the notification.
    Up to four requests can connect at once. Editor calls run one at a time.
    On a timeout or write conflict, read the target again before retrying.
 4. Use ae_get_capabilities and ae_editor_capabilities before opening a tab.
@@ -76,7 +80,7 @@ AssetEditorMCP  |  Local MCP over stdio
     Check the plan before confirming. Verify the receipt after an interruption.
     Use ae_workflow_inspect for the whole project, then ae_workflow_build with
     its manifestSha256 and a fresh .pack name. A build needs exchange access.
-17. Version 2.5.0 targets AE 0.81.0. Use 990 seconds for the client tool timeout.
+17. Version 2.6.0 targets AE 0.81.0. Use 990 seconds for the client tool timeout.
     If no exchange folder was configured, ae_exchange_prepare can create a
     session directory after confirmation with write and exchange permissions.
     Output files remain after disconnect. Always use new names.
@@ -90,8 +94,10 @@ AssetEditorMCP  |  Local MCP over stdio
     controls affect preview only. Inspect BNK objects with ae_soundbank_object.
 20. ae_plugin_market stages plugin changes for restart. Use isolated=true in a
     temporary exchange for installer and ae_plugin_configure tests. Local ae_git_action requires
-    Git Manager 0.3.5. Call action=actions for the native operations. Use the active
-    folder packId for panel synchronization. An exchange repository is separate.
+    Git Manager. Compatibility depends on available interfaces. Call action=actions for the native operations.
+    Use the active folder packId for panel synchronization. Exchange repositories are separate.
+    When supportsPackExclusions is true, use ae_pack_action exclude for Git metadata before building the Pack.
+    Review the plan, then confirm with expectedSha256. Git keeps the file on disk.
     Check paths, scope and staged changes before confirming. Verify panelSynchronized
     and refresh ae_git_status if needed. Existing remote commands are separate.
 
@@ -124,8 +130,12 @@ first. Use AssetEditor's plugin manager and restart AE. Remove unused client ent
    停用并保存后，下一次调用即被拒绝。丢失密钥时重新生成并更新配置，再重连。
    “最近调用”列出本次 AE 进程最近 50 条调用，不含资产内容。
    共享模式也可直接指定 server\AssetEditorMCP.Server.exe 的绝对路径，启动参数留空。
-3. 重新连接后调用 ae_status 和 ae_list_packs。多开时在服务端环境变量
-   ASSETEDITOR_MCP_PID 指定目标 AssetEditor 的进程编号。
+3. 每个客户端启动独立 MCP 服务。用 ae_session 的 list 查看实例，再用 ae_status 核对。
+   日常安装默认连接工作实例。启动隔离 AE 时设置 ASSETEDITOR_MCP_ROLE=test。
+   用 select 和清单中的 instanceId 预览切换，确认后加 confirm=true。切换后重新获取工程和标签 ID。
+   给服务设置 ASSETEDITOR_MCP_PID 可固定进程。重启后重新核对编号。
+   协作编辑时用 reserve 和 release，传入 packId 或 tabId 及 confirm=true。
+   refresh 会通知客户端刷新工具。若客户端未响应，请重连。
 4. 先用 ae_get_capabilities 和 ae_editor_capabilities 查询可用入口。
    打开已有文件夹工程时，给 ae_open_project 传入含 aeproject.json 的本机目录绝对路径。
    先查看计划，再传 confirm=true 和 expectedSha256，后者填入返回的 planSha256。
@@ -175,7 +185,7 @@ first. Use AssetEditor's plugin manager and restart AE. Remove unused client ent
     用 ae_workflow_inspect 清点整个工程，再用完整清单和新文件名调用
     ae_workflow_build。构建需要写入和交换目录权限。
 
-17. 2.5.0 适配 AE 0.81.0，大型任务的客户端超时建议设为 990 秒。
+17. 2.6.0 适配 AE 0.81.0，大型任务的客户端超时建议设为 990 秒。
     未设置目录时，可在有写入和交换权限的会话中预检 ae_exchange_prepare，
     确认后创建临时交换目录。断开不会清理输出文件。
 18. 带蒙皮的 Blender 交换用 ae_gltf_export_rigged 和 ae_gltf_import_rigged。
@@ -186,7 +196,9 @@ first. Use AssetEditor's plugin manager and restart AE. Remove unused client ent
     先查 ae_kitbash_shader 再修改字段，部分仅影响预览。BNK 对象用 ae_soundbank_object。
 20. ae_plugin_market 将变更排到重启时应用，在临时交换目录用 isolated=true
     可隔离测试安装器和 ae_plugin_configure，隔离配置从默认值开始。
-    ae_git_action 本地操作依赖 Git Manager 0.3.5。用 action=actions 查看调用清单。
+    ae_git_action 按 Git Manager 的实际接口工作，不限制版本号。用 action=actions 查看操作清单。
+    当 supportsPackExclusions 为 true 时，可在构建前用 ae_pack_action 的 exclude 排除 Git 管理文件。
+    先预览，确认时传入 expectedSha256。磁盘上的原文件保留。
     用活动文件夹工程的 packId 同步面板。交换目录仓库独立执行。确认前检查路径、
     范围和暂存内容，执行后核对 panelSynchronized，可用 ae_git_status 刷新。
     既有远端命令独立保留。

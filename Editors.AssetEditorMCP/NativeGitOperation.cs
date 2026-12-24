@@ -20,9 +20,9 @@ internal sealed partial class EditorTools
     private static readonly string[] GitReads = ["actions","status","author","review","diff","history","details",
         "branches","tags","stashes","conflicts","compare","conflict"];
     private static readonly string[] PanelWrites = ["init","stage","unstage","stageVisible","unstageAll","commit","setScope","setMessage"];
-    private static object GitActionsList(string version) => new
+    private static object GitActionsList(string version,bool supportsPackExclusions) => new
     {
-        backend = "git-manager", version, reads = GitReads, writes = PanelWrites.Concat(GitOperations.Keys),
+        backend = "git-manager", version, supportsPackExclusions, reads = GitReads, writes = PanelWrites.Concat(GitOperations.Keys),
         parameters = new
         {
             repository = "Use active packId for panel sync. repository is a separate exchange directory, without panel binding.",

@@ -58,9 +58,14 @@ internal static class Paths
         return path;
     }
 
-    internal static void CheckProject(IPackFileContainer pack, string path, PackFile? existing)
+    // Only a pack exclusion may refer to one of these control files. Do not relax content writes.
+    internal static bool GitMetadata(string path) =>
+        path is ".gitattributes" or ".gitignore" or ".gitmodules" or ".lfsconfig" ||
+        path.StartsWith(@".github\",StringComparison.OrdinalIgnoreCase) && !path.Split('\\').Skip(1).Any(x=>x.StartsWith('.'));
+
+    internal static void CheckProject(IPackFileContainer pack, string path, PackFile? existing, bool excludeGit = false)
     {
-        if (path.Split('\\').Any(p => p.StartsWith('.')) || path is "aeproject.json" or "project_ignore.json"
+        if (path.Split('\\').Any(p => p.StartsWith('.')) && !(excludeGit && GitMetadata(path)) || path is "aeproject.json" or "project_ignore.json"
             || pack.PackFileSettings.IsExcluded(path))
             throw new InvalidDataException("Project metadata or excluded path.");
         var full = Path.Combine(pack.SystemFilePath!, path);

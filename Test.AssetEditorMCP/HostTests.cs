@@ -37,7 +37,9 @@ public sealed partial class HostTests
     private static readonly string BuildFolder = Path.Combine(
         Environment.GetEnvironmentVariable("AE_MCP_DEV_PLUGINS") ?? Path.Combine(Root, "DevPlugins"), "asset-editor-mcp");
     private string Plugin = Environment.GetEnvironmentVariable("AE_MCP_TEST_FOLDER") ?? BuildFolder;
-    private readonly string exchange = Path.Combine(Root, ".local", Guid.NewGuid().ToString("N"));
+    // Local Git peer tests need a standalone exchange outside the source repository.
+    private readonly string exchange = Path.Combine(Environment.GetEnvironmentVariable("AE_MCP_PEER_PLUGINS") == null
+        ? Path.Combine(Root, ".local") : Path.GetTempPath(), "mcp_" + Guid.NewGuid().ToString("N"));
     private Dispatcher ui = null!;
     private Thread thread = null!;
     private IServiceProvider host = null!;
@@ -569,7 +571,7 @@ public sealed partial class HostTests
         using var auto = new StdioClient(Plugin, pin: false);
         var result = auto.Send("tools/list", new { });
         var tools = result.GetProperty("tools").EnumerateArray().ToArray();
-        Assert.That(tools.Select(t => t.GetProperty("name").GetString()).Distinct().Count(), Is.EqualTo(128));
+        Assert.That(tools.Select(t => t.GetProperty("name").GetString()).Distinct().Count(), Is.EqualTo(129));
         var policy = client.Call("ae_get_capabilities").GetProperty("tools").EnumerateArray().ToArray();
         Assert.That(policy.Select(t => t.GetProperty("name").GetString()), Is.EquivalentTo(tools.Select(t => t.GetProperty("name").GetString())));
         Assert.That(policy.All(t => t.GetProperty("permitted").GetBoolean()), Is.True);
@@ -578,25 +580,15 @@ public sealed partial class HostTests
             var definition = tools.Single(t => t.GetProperty("name").GetString() == item.GetProperty("name").GetString());
             var annotations = definition.GetProperty("annotations");
             var readOnly = annotations.TryGetProperty("readOnlyHint", out var hint) && hint.GetBoolean();
-            Assert.That(readOnly, Is.EqualTo(!item.GetProperty("requiresUi").GetBoolean() && !item.GetProperty("requiresWrite").GetBoolean()),
+            Assert.That(readOnly, Is.EqualTo(item.GetProperty("name").GetString() != "ae_session" && !item.GetProperty("requiresUi").GetBoolean() && !item.GetProperty("requiresWrite").GetBoolean()),
                 item.GetProperty("name").GetString());
         }
-        // A real AE session may be running alongside the fixture. Require explicit selection in that case.
-        using var account = System.Security.Principal.WindowsIdentity.GetCurrent();
-        var prefix = $"AssetEditorMCP.v1.{account.User!.Value}.";
-        var instances = Directory.EnumerateFiles(@"\\.\pipe\").Select(Path.GetFileName)
-            .Where(n => n!.StartsWith(prefix, StringComparison.Ordinal) && int.TryParse(n[prefix.Length..], out _))
-            .Select(n => n![prefix.Length..]).ToArray();
-        Assert.That(instances, Does.Contain(Environment.ProcessId.ToString()));
-        if (instances.Length > 1)
-        {
-            var message = auto.Reject("ae_status", new { });
-            Assert.That(message, Does.Contain("Multiple instances").And.Contain("ASSETEDITOR_MCP_PID"));
-            foreach (var pid in instances)
-                Assert.That(message, Does.Contain(pid));
-            TestContext.Out.WriteLine($"Auto-selection refused for {instances.Length} AE instances. Checking the pinned process.");
-        }
-        var status = (instances.Length == 1 ? auto : client).Call("ae_status");
+        // This server lives next to the fixture plug-in. Never call an unrelated personal AE from tests.
+        var sessions = auto.Call("ae_session").GetProperty("instances").EnumerateArray().ToArray();
+        var test = sessions.Single(i => i.GetProperty("processId").GetInt32() == Environment.ProcessId);
+        Assert.That(test.GetProperty("role").GetString(), Is.EqualTo("test"));
+        Assert.That(test.GetProperty("sameInstallation").GetBoolean(), Is.True);
+        var status = auto.Call("ae_status");
         Assert.That(status.GetProperty("processId").GetInt32(), Is.EqualTo(Environment.ProcessId));
         Assert.That(status.GetProperty("game").GetString(), Is.EqualTo("Warhammer3"));
         var editorList = client.Call("ae_list_editors").GetProperty("editors").EnumerateArray().ToArray();

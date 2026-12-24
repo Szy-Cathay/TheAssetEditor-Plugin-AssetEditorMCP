@@ -5,12 +5,39 @@ using Shared.Core.Games;
 using Shared.Core.PackFiles.Models.Containers;
 using Shared.Core.PackFiles.Utility;
 using Shared.Core.Services;
+using Shared.Core.Plugins;
 
 namespace Test.AssetEditorMCP;
 
 public sealed partial class HostTests
 {
-    [Test, Explicit("Requires AE_MCP_PEER_PLUGINS containing Git Manager 0.3.5 and Git for Windows")]
+    [Test, Explicit("Requires an isolated Git Manager peer and Git for Windows")]
+    public void NativeGitUnknownVersion()
+    {
+        var peer=host.GetRequiredService<PluginCatalog>().Plugins.Single(p=>p.Id=="git-manager");
+        var version=typeof(PluginRecord).GetProperty(nameof(PluginRecord.Version))!;
+        var original=peer.Version;
+        // Simulate a future manifest in the isolated host without changing the installed plugin or files.
+        var before=client.Call("ae_git_action",new { action="actions" });
+        try
+        {
+            const string future="42.123.0-preview.8";
+            version.SetValue(peer,future);
+            var after=client.Call("ae_git_action",new { action="actions" });
+            Assert.That(after.GetProperty("version").GetString(),Is.EqualTo(future));
+            foreach(var key in new[]{"reads","writes","supportsPackExclusions"})
+                Assert.That(after.GetProperty(key).GetRawText(),Is.EqualTo(before.GetProperty(key).GetRawText()));
+            var folder=Directory.CreateDirectory(Path.Combine(exchange,"future-"+Guid.NewGuid().ToString("N")));
+            var plan=client.Call("ae_git_action",new {action="init",repository=folder.Name});
+            client.Call("ae_git_action",new {action="init",repository=folder.Name,confirm=true,
+                expectedSha256=plan.GetProperty("planSha256").GetString()});
+            Assert.That(Directory.Exists(Path.Combine(folder.FullName,".git")),Is.True);
+            NativeGitProjectScopeAndDraft();
+        }
+        finally { version.SetValue(peer,original); }
+    }
+
+    [Test, Explicit("Requires AE_MCP_PEER_PLUGINS containing a compatible Git Manager and Git for Windows")]
     public void NativeGitProjectScopeAndDraft()
     {
         EnsureGameFixture();
@@ -33,6 +60,28 @@ public sealed partial class HostTests
             return result;
         }
         var api=client.Call(tool,new {action="actions"});
+        if (api.GetProperty("supportsPackExclusions").GetBoolean())
+        {
+            var check=Directory.CreateTempSubdirectory("mcp_git_pack_").FullName;
+            var meta=Path.Combine(check,"aeproject.json");
+            File.WriteAllText(meta,"{}");
+            File.WriteAllText(Path.Combine(check,".gitattributes"),"*.dds filter=lfs");
+            File.WriteAllText(Path.Combine(check,"unit.lua"),"return 1");
+            var id=ApplyProject("ae_open_project",new{path=check}).GetProperty("packId").GetString()!;
+            var build=new{action="build",packId=id,outputPath=check+".pack"};
+            Assert.That(client.Reject("ae_project_action",build),Does.Contain("Exclude"));
+            var exclude=new{action="exclude",packId=id,path=".gitattributes"};
+            var old=client.Call("ae_pack_action",exclude).GetProperty("planSha256").GetString();
+            File.AppendAllText(meta,"\n");
+            client.Reject("ae_pack_action",new{action="exclude",packId=id,path=".gitattributes",confirm=true,expectedSha256=old});
+            ApplyProject("ae_pack_action",exclude);
+            Assert.That(File.ReadAllText(meta), Does.Contain(".gitattributes"));
+            Assert.That(File.ReadAllText(Path.Combine(check,".gitattributes")),Is.EqualTo("*.dds filter=lfs"));
+            ApplyProject("ae_project_action",build);
+            var saved=System.Text.Encoding.ASCII.GetString(File.ReadAllBytes(check+".pack"));
+            Assert.That(saved,Does.Contain("unit.lua").And.Not.Contain(".gitattributes"));
+            ApplyProject("ae_pack_action",new{action="unload",packId=id});
+        }
         Assert.That(api.GetProperty("reads").GetArrayLength(),Is.EqualTo(13));
         Assert.That(api.GetProperty("writes").GetArrayLength(),Is.EqualTo(28));
         var rootId=Attach(temp);

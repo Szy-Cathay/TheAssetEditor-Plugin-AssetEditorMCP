@@ -56,7 +56,7 @@ internal static class CodexProbe
             var threadId = thread.GetProperty("thread").GetProperty("id").GetString();
             var inventory = Ask(3, "mcpServerStatus/list", new { threadId, serverName = "asseteditor" });
             var tools = inventory.GetProperty("data")[0].GetProperty("tools");
-            Assert.That(tools.EnumerateObject().Count(), Is.EqualTo(128), inventory.GetRawText());
+            Assert.That(tools.EnumerateObject().Count(), Is.EqualTo(129), inventory.GetRawText());
             var nextId = 3;
             JsonElement Call(string tool, object arguments)
             {

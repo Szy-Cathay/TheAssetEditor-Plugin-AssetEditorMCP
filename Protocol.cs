@@ -98,6 +98,22 @@ internal static class Protocol
         }
     }
 
+    internal static bool StandardPlugin(string? folder) => folder != null &&
+        Path.TrimEndingDirectorySeparator(folder).Equals(Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "AssetEditor", "Plugins", "asset-editor-mcp"),
+            StringComparison.OrdinalIgnoreCase);
+
+    internal static string RoleMarker(int pid, long start, string role) =>
+        $@"Local\{Prefix}role.{pid}.{start}.{role}";
+
+    internal static string ClientMarker(Guid id) => $@"Local\{Prefix}client.{id:N}";
+
+    internal static bool Signalled(string marker)
+    {
+        if (!EventWaitHandle.TryOpenExisting(marker, out var handle)) return false;
+        using (handle) return handle.WaitOne(0);
+    }
+
     internal const int MaxFrame = 2 * 1024 * 1024;
 
     internal static async Task SendAsync<T>(Stream stream, T value, CancellationToken token)

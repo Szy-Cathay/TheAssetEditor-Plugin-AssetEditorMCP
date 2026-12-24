@@ -1,5 +1,16 @@
 # 更新记录 · Release notes
 
+## AssetEditorMCP 2.6.0
+
+- 新增 [`ae_session`](MCP-2.6.md)，共 129 个工具。工作和测试会话可以分别绑定到不同的 AE。目标退出后停止发送操作，用户可明确切换到另一个实例。
+- 支持查询和刷新工具清单。编辑器、工程和标签可以限时占用，避免多个会话同时写入同一资源。
+- Git Manager 按接口判断兼容性，保留 41 个本地操作。已验证 0.3.5、0.6.0 和 0.6.1。配合 0.6.1 可查看待处理的 LFS 数量，并将 Git 元数据排除在 Pack 外。见[验证记录](MCP-2.6-validation.md)。
+
+### English · 2.6.0
+
+- Use [`ae_session`](MCP-2.6.md#english) to bind separate work and test clients, switch instances explicitly, refresh the tool list and reserve resources for edits. The server stops routing operations when its target exits. The catalog now contains 129 tools.
+- Local Git operations use the available Git Manager interfaces. Tested with 0.3.5, 0.6.0 and 0.6.1. With 0.6.1, check pending LFS items and exclude Git metadata from Pack builds.
+
 ## AssetEditorMCP 2.5.0
 
 **AssetEditor v0.81 (0.81.0) · Windows x64 · 128 个 MCP 工具**

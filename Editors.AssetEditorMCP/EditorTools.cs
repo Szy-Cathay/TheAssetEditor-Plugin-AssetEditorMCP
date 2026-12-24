@@ -146,7 +146,7 @@ internal sealed partial class EditorTools(IPackFileService packs, ApplicationSet
 
     private object Status() => new
     {
-        processId = Environment.ProcessId,
+        processId = Environment.ProcessId, instanceRole = Listener.Role,
         pluginVersion = typeof(Plugin).Assembly.GetName().Version!.ToString(3),
         assetEditorVersion = catalog.Plugins.FirstOrDefault(p => p.Source == PluginSource.BuiltIn)?.Version,
         game = settings.CurrentSettings.CurrentGame.ToString(),

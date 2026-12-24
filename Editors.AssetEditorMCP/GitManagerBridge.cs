@@ -15,27 +15,96 @@ internal sealed partial class EditorTools
     // Its model and domain objects are internal. Member names are fixed here and never supplied by a client.
     internal sealed class GitManagerBridge
     {
-        internal readonly object Panel, Process, Probe;
+        private readonly IServiceProvider services;
+        private object? panel, process, probe;
+        internal object Panel => panel ??= Service("GitPanelModel");
+        internal object Process => process ??= Service("IGitProcess");
+        internal object Probe => probe ??= Service("ProjectProbe");
         internal readonly string Version;
         private readonly Assembly assembly;
         private const BindingFlags Members = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
         internal GitManagerBridge(PluginCatalog catalog, IServiceProvider services)
         {
             var plugin = catalog.Plugins.SingleOrDefault(p => p.Id == "git-manager" && p.Status == PluginStatus.Loaded);
-            assembly = plugin?.Assembly ?? throw new InvalidOperationException("Load Git Manager 0.3.5 before using local Git.");
+            assembly = plugin?.Assembly ?? throw new InvalidOperationException("Load Git Manager before using local Git.");
+            if (assembly.GetName().Name != "Editors.GitManager")
+                throw new InvalidOperationException("Unexpected Git Manager assembly.");
             Version = plugin!.Version ?? "";
-            if (Version != "0.3.5" || assembly.GetName().Name != "Editors.GitManager")
-                throw new InvalidOperationException($"Unsupported Git Manager interface {Version}. Expected 0.3.5.");
-            object Service(string name) => services.GetService(TypeOf(name)) ?? throw new InvalidOperationException($"Missing Git Manager {name}.");
-            Panel = Service("GitPanelModel");
-            Process = Service("IGitProcess");
-            Probe = Service("ProjectProbe");
+            this.services = services;
         }
 
-        private Type TypeOf(string name) => assembly.GetType("Editors.GitManager."+name,true)!;
+        // Version is diagnostic only. Resolve each service when an operation actually needs it.
+        private object Service(string name) => services.GetService(TypeOf(name))
+            ?? throw new InvalidOperationException($"Missing Git Manager {name}.");
+        private Type TypeOf(string name) => assembly.GetType("Editors.GitManager."+name)
+            ?? throw new InvalidOperationException($"Git Manager does not provide {name}.");
+
+        private const BindingFlags StaticMembers = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
+        internal bool SupportsPackExclusions =>
+            assembly.GetType("Editors.GitManager.PackExclusions") is { } exclusions &&
+            Supports(exclusions,StaticMembers,"Pending",typeof(string[]),typeof(IPackFileContainer)) &&
+            Supports(exclusions,StaticMembers,"Fingerprint",typeof(string),typeof(IPackFileContainer)) &&
+            Supports(exclusions,StaticMembers,"Apply",typeof(void),typeof(IPackFileContainer),typeof(string[]),typeof(string)) &&
+            assembly.GetType("Editors.GitManager.GitPanelModel") is { } model &&
+            Supports(model,Members,"Refresh",typeof(void));
+
+        private static bool Supports(Type type,BindingFlags flags,string name,Type result,params Type[] types) =>
+            type.GetMethods(flags).Any(m => m.Name == name && m.ReturnType == result && Compatible(m,types));
+
+        private Type Exclusions()
+        {
+            if (!SupportsPackExclusions)
+                throw new InvalidOperationException("This Git Manager does not expose the Pack exclusion interface.");
+            _ = Panel;
+            return TypeOf("PackExclusions");
+        }
+
+        public string MetadataFingerprint(IPackFileContainer pack, string path)
+        {
+            var type = Exclusions();
+            if (!((string[])Call(type,"Pending",pack)!).Contains(path))
+                throw new InvalidOperationException("Choose an unexcluded Git metadata file in this project.");
+            return (string)Call(type,"Fingerprint",pack)!;
+        }
+        public void ExcludeMetadata(IPackFileContainer pack, string path, string expected)
+        {
+            Call(Exclusions(),"Apply",pack,new[]{path},expected);
+            Call(Panel,"Refresh");
+        }
         public object EnumValue(string type, string name) => Enum.Parse(TypeOf(type),name);
-        public object Make(string type, params object?[] args) =>
-            Activator.CreateInstance(TypeOf(type),Members,null,args,null) ?? throw new InvalidOperationException($"Cannot construct {type}.");
+        // A new overload or trailing optional argument must not disable an existing operation.
+        // Resolve once before invoking. Never retry a Git operation after it has started.
+        private static bool Compatible(MethodBase method,Type?[] types)
+        {
+            var parameters = method.GetParameters();
+            if (method.ContainsGenericParameters || parameters.Length < types.Length) return false;
+            for (var i=0; i<types.Length; i++)
+            {
+                var expected = parameters[i].ParameterType;
+                if (types[i] is { } actual ? !expected.IsAssignableFrom(actual) :
+                    expected.IsValueType && Nullable.GetUnderlyingType(expected) == null) return false;
+            }
+            return parameters.Skip(types.Length).All(p => p.HasDefaultValue);
+        }
+
+        private static T Bind<T>(IEnumerable<T> candidates,string name,ref object?[] args) where T:MethodBase
+        {
+            var types = args.Select(a => a?.GetType()).ToArray();
+            var matches = candidates.Where(m => Compatible(m,types))
+                .OrderBy(m => m.GetParameters().Length).Take(2).ToArray();
+            if (matches.Length == 0) throw new InvalidOperationException($"Missing compatible Git Manager {name}.");
+            var parameters = matches[0].GetParameters();
+            if (matches.Length > 1 && parameters.Length == matches[1].GetParameters().Length)
+                throw new InvalidOperationException($"Ambiguous Git Manager {name}.");
+            args = args.Concat(parameters.Skip(args.Length).Select(p => p.DefaultValue)).ToArray();
+            return matches[0];
+        }
+
+        public object Make(string type, params object?[] args)
+        {
+            var constructor = Bind(TypeOf(type).GetConstructors(Members),type,ref args);
+            return constructor.Invoke(args);
+        }
         public Array Changes(IEnumerable<object> files)
         {
             var list = files.ToArray();
@@ -57,9 +126,8 @@ internal sealed partial class EditorTools
         public static object? Call(object obj,string method, params object?[] args)
         {
             var t = obj as Type ?? obj.GetType();
-            var flags = obj is Type ? BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static : Members;
-            var action = t.GetMethods(flags).SingleOrDefault(m => m.Name == method && m.GetParameters().Length == args.Length)
-                ?? throw new MissingMethodException(t.Name,method);
+            var flags = obj is Type ? StaticMembers : Members;
+            var action = Bind(t.GetMethods(flags).Where(m => m.Name == method),t.Name+"."+method,ref args);
             try { return action.Invoke(obj is Type ? null : obj,args); }
             catch (TargetInvocationException e) when (e.InnerException != null)
             {
@@ -91,7 +159,8 @@ internal sealed partial class EditorTools
             var branch = name ?? "main";
             if (string.IsNullOrWhiteSpace(branch) || branch.StartsWith('-') || branch.Contains('\0'))
                 throw new ArgumentException("Invalid initial branch.");
-            var request = Make("GitRequest",new string[] { "init","--quiet","--initial-branch="+branch },null,true,32*1024*1024,true);
+            string[] args = ["init","--quiet","--initial-branch="+branch];
+            var request = Make("GitRequest",args,null,true,32*1024*1024,true);
             var result = await Invoke(Process,"Run",Executable,folder,token,request);
             if ((int)Get(result,"Code")! != 0) throw new InvalidOperationException("Git Manager rejected repository initialization.");
         }
@@ -126,6 +195,10 @@ internal sealed partial class EditorTools
             result["hasDraft"] = Str(Panel,"Message").Length != 0;
             result["backend"] = "git-manager";
             result["gitManagerVersion"] = Version;
+            if (Panel.GetType().GetProperty("PendingLfs",Members) is { CanRead:true } pending)
+                result["pendingLfs"] = pending.GetValue(Panel);
+            if (Panel.GetType().GetProperty("HasPackMetadata",Members) is { CanRead:true } metadata)
+                result["hasPackMetadata"] = metadata.GetValue(Panel);
             return result;
         }
         public async Task<object> Perform(Func<Task<object>> operation, CancellationToken token)
@@ -159,7 +232,7 @@ internal sealed partial class EditorTools
         if (r.Query is "push" or "fetch" or "pull") return RemoteGitAction(r,o);
         if (o.Remote != null) throw new ArgumentException("No remote option for a local operation.");
         var bridge = new GitManagerBridge(catalog,services);
-        if (r.Query == "actions") return GitActionsList(bridge.Version);
+        if (r.Query == "actions") return GitActionsList(bridge.Version,bridge.SupportsPackExclusions);
         if ((o.Repository == null) == (r.PackId == null)) throw new ArgumentException("Choose one folder project or exchange repository.");
         var project = r.PackId == null ? null : Editable(r.PackId);
         if (project != null && project.ContainerType != PackFileContainerType.SystemFolder)

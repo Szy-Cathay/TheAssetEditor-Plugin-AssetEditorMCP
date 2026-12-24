@@ -39,6 +39,14 @@ internal sealed class Listener(EditorTools tools) : IDisposable
     private readonly CancellationTokenSource shutdown = new();
     private readonly SemaphoreSlim editor = new(1, 1);
     private Task? loop;
+    private EventWaitHandle? roleMarker;
+    internal static readonly string Role = Environment.GetEnvironmentVariable("ASSETEDITOR_MCP_ROLE") switch
+    {
+        "work" => "work",
+        null or "" when Protocol.StandardPlugin(Path.GetDirectoryName(typeof(Plugin).Assembly.Location)) &&
+            string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("ASSETEDITOR_PLUGIN_PATHS")) => "work",
+        _ => "test"
+    };
 
     internal void Start(Dispatcher dispatcher)
     {
@@ -58,6 +66,9 @@ internal sealed class Listener(EditorTools tools) : IDisposable
                 pipe.Dispose();
             throw;
         }
+        using var process = System.Diagnostics.Process.GetCurrentProcess();
+        roleMarker = new(true, EventResetMode.ManualReset,
+            Protocol.RoleMarker(process.Id, process.StartTime.ToUniversalTime().Ticks, Role));
         var token = shutdown.Token;
         loop = Task.WhenAll(pipes.Select(pipe => Task.Run(() => ListenAsync(pipe, dispatcher, token))));
     }
@@ -158,6 +169,7 @@ internal sealed class Listener(EditorTools tools) : IDisposable
     public void Dispose()
     {
         shutdown.Cancel();
+        roleMarker?.Dispose();
         void Release()
         {
             shutdown.Dispose();
